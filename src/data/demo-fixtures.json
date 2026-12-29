@@ -1,0 +1,145 @@
+{
+  "disclaimer": "تمام نام‌ها، عددها، سفارش‌ها، مشتریان و لاگ‌ها در این بخش کاملاً ساختگی و صرفاً برای آموزش هستند.",
+  "factoryName": "کارخانه آرد نمونه (داده نمایشی)",
+  "sampleCustomers": [
+    { "id": "CUST-01", "name": "نانوایی سنگکی نمونه شرق", "city": "تهران", "tier": "عمده" },
+    { "id": "CUST-02", "name": "کارگاه شیرینی‌سازی بهار (نمونه)", "city": "اصفهان", "tier": "معمولی" },
+    { "id": "CUST-03", "name": "پخش مواد غذایی البرز (نمونه)", "city": "کرج", "tier": "عمده" }
+  ],
+  "sampleOrders": [
+    {
+      "id": "ORD-4021",
+      "customerId": "CUST-01",
+      "customerName": "نانوایی سنگکی نمونه شرق",
+      "product": "آرد کامل سبوس‌دار (کیسه ۴۰ کیلویی)",
+      "qtyBags": 120,
+      "shift": "شیفت صبح",
+      "status": "تأییدشده",
+      "date": "۱۴۰۵/۱۰/۰۸",
+      "ownerRole": "user-a"
+    },
+    {
+      "id": "ORD-4022",
+      "customerId": "CUST-02",
+      "customerName": "کارگاه شیرینی‌سازی بهار (نمونه)",
+      "product": "آرد نول قنادی (کیسه ۲۵ کیلویی)",
+      "qtyBags": 85,
+      "shift": "شیفت عصر",
+      "status": "در حال بسته‌بندی",
+      "date": "۱۴۰۵/۱۰/۰۸",
+      "ownerRole": "user-b"
+    },
+    {
+      "id": "ORD-4023",
+      "customerId": "CUST-03",
+      "customerName": "پخش مواد غذایی البرز (نمونه)",
+      "product": "آرد ستاره نانوایی (کیسه ۴۰ کیلویی)",
+      "qtyBags": 200,
+      "shift": "شیفت صبح",
+      "status": "ارسال‌شده",
+      "date": "۱۴۰۵/۱۰/۰۷",
+      "ownerRole": "user-a"
+    }
+  ],
+  "shiftReportSample": {
+    "shiftName": "شیفت صبح — خط آسیاب ۱ (داده نمونه)",
+    "wheatInputTons": 48,
+    "flourOutputTons": 37.4,
+    "downtimeMinutes": 18,
+    "note": "تعویض توری الک شماره ۲ در ساعت ۱۰:۱۵ انجام شد و خط بدون توقف بعدی ادامه داد."
+  },
+  "ideFiles": [
+    {
+      "path": "package.json",
+      "role": "فهرست نام پروژه، دستورهای اجرا (scripts) و کتابخانه‌های لازم",
+      "safePreview": "{\n  \"name\": \"factory-dashboard-sample\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  }\n}",
+      "warning": "وابستگی‌ها اینجا فهرست می‌شوند؛ خود کد کتابخانه‌ها داخل پوشه node_modules می‌رود."
+    },
+    {
+      "path": "index.html",
+      "role": "نقطه ورود صفحه وب و ساختار اولیه HTML",
+      "safePreview": "<!doctype html>\n<html lang=\"fa\" dir=\"rtl\">\n  <head><title>داشبورد نمونه کارخانه</title></head>\n  <body><div id=\"app\"></div><script type=\"module\" src=\"/src/main.js\"></script></body>\n</html>",
+      "warning": "بدون فایل CSS و JS متصل، فقط اسکلت متن نمایش داده می‌شود."
+    },
+    {
+      "path": "src/styles/main.css",
+      "role": "تعیین رنگ، تایپوگرافی، فاصله کارت‌ها و نمای موبایل",
+      "safePreview": ":root { --bg: #F7F8F5; --ink: #14212B; --accent: #176B58; }\n.order-card { padding: 16px; border: 1px solid #D3DBD5; border-radius: 10px; }",
+      "warning": "تغییر ظاهر را اینجا انجام دهید؛ داده‌های سفارش در فایل‌های منطق و API هستند."
+    },
+    {
+      "path": "src/main.js",
+      "role": "واکنش به کلیک دکمه‌ها، فیلتر کردن تاریخ و نمایش وضعیت بارگذاری",
+      "safePreview": "// شبیه‌سازی نمایش سفارش نمونه\nconst filterBtn = document.querySelector('#filter-date');\nfilterBtn?.addEventListener('click', () => {\n  console.log('فیلتر نمونه اعمال شد');\n});",
+      "warning": "هیچ کلید محرمانه سرور را در کدهای پوشه src که به مرورگر می‌روند نگذارید."
+    },
+    {
+      "path": ".env.example",
+      "role": "الگوی نام متغیرهای محیطی بدون قرار دادن کلید واقعی",
+      "safePreview": "PUBLIC_APP_NAME=Factory Dashboard Sample\nSERVER_API_SECRET=YOUR_SECRET_KEY_HERE",
+      "warning": "این فایل فقط راهنمای اسم متغیرهاست؛ مقدار واقعی فقط در .env محلی یا تنظیمات میزبان می‌ماند."
+    },
+    {
+      "path": ".gitignore",
+      "role": "فهرست پوشه‌ها و فایل‌های محرمانه یا سنگین که نباید وارد Git شوند",
+      "safePreview": "node_modules/\ndist/\n.env\n.env.*\n!.env.example\n*.pem",
+      "warning": "فایلی که قبلاً Commit شده با اضافه کردن به gitignore از تاریخچه پاک نمی‌شود."
+    }
+  ],
+  "apiResponses": {
+    "200": {
+      "status": 200,
+      "title": "موفق (200 OK)",
+      "payload": "{\n  \"ok\": true,\n  \"sample\": true,\n  \"order\": {\n    \"id\": \"ORD-4021\",\n    \"product\": \"آرد کامل سبوس‌دار\",\n    \"qtyBags\": 120,\n    \"status\": \"تأییدشده\"\n  }\n}",
+      "why": "سرور درخواست معتبر دریافت کرد، داده نمونه را از پایگاه داده خواند و با کد ۲۰۰ برگرداند.",
+      "action": "کارت سفارش با داده تازه در صفحه نمایش داده می‌شود."
+    },
+    "401": {
+      "status": 401,
+      "title": "کلید نامعتبر یا احراز هویت نشده (401 Unauthorized)",
+      "payload": "{\n  \"ok\": false,\n  \"error\": \"INVALID_OR_MISSING_CREDENTIALS\",\n  \"message\": \"توکن ورود معتبر نیست یا منقضی شده است.\"\n}",
+      "why": "سرور نمی‌تواند هویت درخواست‌کننده یا اعتبار کلید سمت سرور را تأیید کند.",
+      "action": "وضعیت ورود کاربر را بررسی کنید یا متغیر محیطی کلید را در تنظیمات امن سرور کنترل و بازسازی کنید."
+    },
+    "404": {
+      "status": 404,
+      "title": "سفارش پیدا نشد (404 Not Found)",
+      "payload": "{\n  \"ok\": false,\n  \"error\": \"ORDER_NOT_FOUND\",\n  \"message\": \"سفارشی با شناسه ORD-9999 ثبت نشده است.\"\n}",
+      "why": "ارتباط با سرور برقرار است، اما رکورد یا آدرس درخواستی وجود ندارد.",
+      "action": "مسیر Endpoint یا شناسه سفارش را بررسی کنید و پیام خالی قابل‌فهم به کاربر نشان دهید."
+    },
+    "429": {
+      "status": 429,
+      "title": "سهمیه یا محدودیت درخواست (429 Too Many Requests)",
+      "payload": "{\n  \"ok\": false,\n  \"error\": \"RATE_LIMIT_EXCEEDED\",\n  \"retryAfterSeconds\": 30\n}",
+      "why": "تعداد درخواست‌ها در بازه کوتاه از سقف مجاز API (به‌ویژه در APIهای هوش مصنوعی) فراتر رفته است.",
+      "action": "درخواست‌های تکراری را با تأخیر کنترل‌شده (Backoff) محدود کنید و سقف مصرف سرویس را ببینید."
+    }
+  },
+  "qaChecklistGroups": [
+    {
+      "group": "پیش از Commit محلی",
+      "items": [
+        { "id": "qa-1", "label": "هیچ کلید API، فایل .env یا داده واقعی کارخانه در git diff وجود ندارد.", "critical": true },
+        { "id": "qa-2", "label": "فایل‌های مربوط به تسک مستقل در شاخه کاری جداگانه (نه main) تغییر کرده‌اند.", "critical": false },
+        { "id": "qa-3", "label": "پیام Commit دقیقاً تغییر انجام‌شده را توضیح می‌دهد.", "critical": false }
+      ]
+    },
+    {
+      "group": "پیش از Preview و Review",
+      "items": [
+        { "id": "qa-4", "label": "صفحه در عرض موبایل (۳۹۰px) بدون اسکرول افقی و بریدگی متن باز می‌شود.", "critical": true },
+        { "id": "qa-5", "label": "حالت بارگذاری، حالت خالی و خطای شبکه برای کاربر قابل فهم‌اند.", "critical": false },
+        { "id": "qa-6", "label": "کنسول مرورگر و لاگ Build خطای بحرانی نمایش نمی‌دهند.", "critical": true }
+      ]
+    },
+    {
+      "group": "پیش از Production و Migration",
+      "items": [
+        { "id": "qa-7", "label": "قوانین دسترسی (RLS) با دو نقش متفاوت روی داده ساختگی آزمایش شده‌اند.", "critical": true },
+        { "id": "qa-8", "label": "پیش از اجرای تغییر ساختار پایگاه داده، نسخه پشتیبان (Backup) گرفته شده است.", "critical": true },
+        { "id": "qa-9", "label": "تأیید نهایی مالک محصول روی لینک Preview و معیار پذیرش ثبت شده است.", "critical": true }
+      ]
+    }
+  ]
+}

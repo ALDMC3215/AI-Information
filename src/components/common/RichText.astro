@@ -1,0 +1,31 @@
+---
+import { parseInlineSegments } from '../../utils/format-text';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const segments = parseInlineSegments(text);
+---
+{
+  segments.map((seg) => {
+    if (seg.type === 'code') {
+      return <code class="inline-code" dir="ltr">{seg.value}</code>;
+    }
+    if (seg.type === 'strong') {
+      return (
+        <strong>
+          {seg.children.map((ch) =>
+            ch.type === 'code' ? (
+              <code class="inline-code" dir="ltr">{ch.value}</code>
+            ) : (
+              <>{ch.value}</>
+            )
+          )}
+        </strong>
+      );
+    }
+    return <>{seg.value}</>;
+  })
+}

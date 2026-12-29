@@ -1,0 +1,23 @@
+---
+import BookLayout from '../layouts/BookLayout.astro';
+import { withBase } from '../utils/paths';
+---
+
+<BookLayout
+  title="صفحه یافت نشد (۴۰۴) | AI Information"
+  description="صفحه درخواستی یافت نشد؛ می‌توانید به صفحه اول یا فهرست فصل‌ها برگردید."
+  showSidebar={false}
+>
+  <div class="reading-measure" style="padding: 32px 0;">
+    <span class="badge badge-level-optional">خطای ۴۰۴ · نشانی یافت نشد</span>
+    <h1 style="margin-top: 12px;">این مسیر در کتابچه وجود ندارد</h1>
+    <p style="margin-top: 10px;">
+      ممکن است نشانی تغییر کرده باشد یا بخشی از مسیر اشتباه تایپ شده باشد. می‌توانید از صفحه اصلی، فصل ۰ یا جستجوی بالای صفحه استفاده کنید.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;">
+      <a href={withBase('')} class="btn btn-primary">بازگشت به صفحه اصلی</a>
+      <a href={withBase('learn/00-start/')} class="btn">شروع از فصل ۰</a>
+      <a href={withBase('resources/')} class="btn">کتابخانه ۹۴ منبع</a>
+    </div>
+  </div>
+</BookLayout>

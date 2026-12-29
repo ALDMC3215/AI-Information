@@ -1,0 +1,180 @@
+---
+import type { LessonBlock } from '../../data/types';
+import RichText from '../common/RichText.astro';
+import Icon from '../common/Icon.astro';
+import ConceptDiagram from '../visuals/ConceptDiagram.astro';
+import InteractiveDemo from '../demos/InteractiveDemo.astro';
+
+interface Props {
+  lesson: LessonBlock;
+}
+
+const { lesson } = Astro.props;
+const codeId = `code-${lesson.id}`;
+const promptId = `prompt-${lesson.id}`;
+---
+
+<section class="lesson-section" id={lesson.id} aria-labelledby={`heading-${lesson.id}`}>
+  <header class="lesson-header">
+    <div class="lesson-num">درس {lesson.number}</div>
+    <h2 id={`heading-${lesson.id}`}><RichText text={lesson.title} /></h2>
+    <p class="lesson-question">
+      <strong>پرسش محوری:</strong> <RichText text={lesson.question} />
+    </p>
+  </header>
+
+  <div class="lesson-body">
+    <div class="card-grid-2">
+      <div class="info-card">
+        <h4>۱. موقعیت واقعی</h4>
+        <p><RichText text={lesson.situation} /></p>
+      </div>
+      <div class="info-card">
+        <h4>۲. چه مشکلی را حل می‌کند؟</h4>
+        <p><RichText text={lesson.problemSolved} /></p>
+      </div>
+    </div>
+
+    {lesson.shortDefinitions && lesson.shortDefinitions.length > 0 && (
+      <div class="prose-block">
+        <h3 style="margin-bottom: 10px;">تعریف کوتاه اصطلاح‌ها</h3>
+        <div style="display: grid; gap: 10px;">
+          {lesson.shortDefinitions.map((def) => (
+            <div class="info-card">
+              <strong style="display: block; color: var(--accent-ink);"><RichText text={def.term} /></strong>
+              <p style="margin-top: 4px;"><RichText text={def.summary} /></p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {(lesson.analogyAndTechnical ?? []).map((block) => (
+      <div class="card-grid-2">
+        <div class="info-card">
+          <h4><RichText text={block.analogyTitle} /></h4>
+          <p><RichText text={block.analogy} /></p>
+        </div>
+        <div class="info-card">
+          <h4><RichText text={block.technicalTitle} /></h4>
+          <p><RichText text={block.technical} /></p>
+        </div>
+      </div>
+    ))}
+
+    {lesson.diagramId && <ConceptDiagram diagramId={lesson.diagramId} />}
+
+    {lesson.comparisonTable && (
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <caption style="padding: 10px 14px; text-align: start; font-weight: 700; color: var(--ink-primary); background: var(--bg-paper); border-block-end: 1px solid var(--border-functional);">
+            {lesson.comparisonTable.caption}
+          </caption>
+          <thead>
+            <tr>
+              {lesson.comparisonTable.headers.map((h) => <th>{h}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {lesson.comparisonTable.rows.map((row) => (
+              <tr>
+                {row.map((cell) => <td><RichText text={cell} /></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+
+    {lesson.beforeAfter && (
+      <div class="prose-block">
+        <h3 style="margin-bottom: 10px;">{lesson.beforeAfter.caption}</h3>
+        <div class="card-grid-2">
+          <div class="callout callout-danger" style="padding: 14px 16px;">
+            <strong style="display: block; margin-bottom: 4px;"><RichText text={lesson.beforeAfter.beforeLabel} /></strong>
+            <p><RichText text={lesson.beforeAfter.beforeText} /></p>
+          </div>
+          <div class="callout callout-success" style="padding: 14px 16px;">
+            <strong style="display: block; margin-bottom: 4px;"><RichText text={lesson.beforeAfter.afterLabel} /></strong>
+            <p><RichText text={lesson.beforeAfter.afterText} /></p>
+          </div>
+        </div>
+      </div>
+    )}
+
+    {lesson.demoId && <InteractiveDemo demoId={lesson.demoId} />}
+
+    {lesson.codeExample && (
+      <div class="code-panel">
+        <div class="code-panel-bar">
+          <span><RichText text={lesson.codeExample.title} /></span>
+          <button type="button" class="code-copy-btn" data-copy-text={codeId}>کپی</button>
+        </div>
+        <pre id={codeId}><code>{lesson.codeExample.code}</code></pre>
+        {lesson.codeExample.lineNotes.length > 0 && (
+          <ol class="code-notes">
+            {lesson.codeExample.lineNotes.map((note) => (
+              <li><RichText text={note} /></li>
+            ))}
+          </ol>
+        )}
+      </div>
+    )}
+
+    {lesson.promptSample && (
+      <div class="prompt-panel">
+        <div class="prompt-panel-head">
+          <div>
+            <strong style="display: block;"><RichText text={lesson.promptSample.title} /></strong>
+            <small><RichText text={lesson.promptSample.scenario} /></small>
+          </div>
+          <button type="button" class="btn btn-sm" data-copy-text={promptId}>
+            <Icon name="copy" size={15} />
+            <span>کپی پرامپت</span>
+          </button>
+        </div>
+        <pre class="prompt-text" id={promptId}>{lesson.promptSample.prompt}</pre>
+        <div class="prompt-annotations">
+          <strong style="font-size: 0.875rem;">اجزای مهم این پرامپت:</strong>
+          {lesson.promptSample.annotatedParts.map((ann) => (
+            <div class="prompt-ann-item">
+              <span class="badge badge-level-start" style="font-size: 0.8125rem;">{ann.part}</span>
+              <span>← <RichText text={ann.why} /></span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div class="callout callout-warn">
+      <div class="callout-title">
+        <Icon name="alert" size={18} />
+        <span>خطا یا سوءبرداشت متداول</span>
+      </div>
+      <p><strong>باور اشتباه:</strong> <RichText text={lesson.commonMistake.misconception} /></p>
+      <p style="margin-top: 6px;"><strong>واقعیت:</strong> <RichText text={lesson.commonMistake.reality} /></p>
+      <p style="margin-top: 6px;"><strong>چرا؟</strong> <RichText text={lesson.commonMistake.why} /></p>
+    </div>
+
+    <div class="callout callout-success">
+      <div class="callout-title">
+        <Icon name="check" size={18} />
+        <span>از کجا بفهمم درست انجام شده؟</span>
+      </div>
+      <p><RichText text={lesson.successCriterion} /></p>
+    </div>
+
+    <div class="info-card prose-block">
+      <h4>مرجع رسمی و پیوند به گام بعد</h4>
+      <p style="margin-bottom: 8px;"><RichText text={lesson.nextConnection.bridgeToNext} /></p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        {lesson.nextConnection.refs.map((ref) => (
+          <a href={ref.url} target="_blank" rel="noopener noreferrer" class="btn btn-sm">
+            <span>{ref.label}</span>
+            <Icon name="external" size={14} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

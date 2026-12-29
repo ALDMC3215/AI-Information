@@ -1,0 +1,314 @@
+---
+import BookLayout from '../layouts/BookLayout.astro';
+import Icon from '../components/common/Icon.astro';
+import RichText from '../components/common/RichText.astro';
+import { CHAPTERS } from '../data/chapters';
+import { BOOK_PARTS, READING_TRACKS } from '../data/parts';
+import { GLOSSARY_ENTRIES } from '../data/glossary';
+import resourcesRaw from '../data/resource-library.json';
+import type { ResourceRecord } from '../data/types';
+import { toFaDigits, withBase } from '../utils/paths';
+
+const resources = resourcesRaw as ResourceRecord[];
+const totalLessons = CHAPTERS.reduce((sum, ch) => sum + ch.lessons.length, 0);
+const clickableResources = resources.filter((r) => r.url !== null).length;
+
+const levelClass = (level: string) => {
+  if (level === 'شروع') return 'badge-level-start';
+  if (level === 'کاربردی') return 'badge-level-practical';
+  return 'badge-level-optional';
+};
+---
+
+<BookLayout
+  title="AI Information | از ایده تا محصول با هوش مصنوعی"
+  description="کتابچه آموزشی تعاملی فارسی از ایده تا محصول واقعی با هوش مصنوعی: ۱۹ فصل، بیش از ۲۰ دموی شبیه‌سازی‌شده، مطالعه موردی و ۹۴ منبع دسته‌بندی‌شده."
+  activeNav="home"
+  showSidebar={true}
+>
+  <section class="home-hero reading-measure">
+    <div class="chapter-meta">
+      <span class="badge badge-level-start">کتابچه دیجیتال تعاملی · نسخه ۱.۰</span>
+      <span class="badge">علی فرقانی | تهیه و آموزش</span>
+      <span class="badge">بدون نیاز به سابقه برنامه‌نویسی</span>
+    </div>
+
+    <h1>از ایده تا محصول با هوش مصنوعی</h1>
+    <p style="font-size: 1.15rem; margin-top: 12px; color: var(--ink-primary); font-weight: 500;">
+      راهنمای تصویری ساخت، توسعه و مدیریت وب‌سایت و ابزارهای هوشمند
+    </p>
+    <p style="margin-top: 12px;">
+      این کتابچه برای مدیران کسب‌وکار، صاحبان صنایع، طراحان و تصمیم‌گیرندگانی نوشته شده که می‌خواهند بدون حفظ کردن دستورهای پیچیده، مدل ذهنی درست بسازند، درخواست دقیق بنویسند، خروجی ابزارهای <bdi dir="ltr">AI</bdi> را ارزیابی کنند و تصمیم‌های امن بگیرند.
+    </p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px;">
+      <a href={withBase('learn/00-start/')} class="btn btn-primary">
+        <span>شروع از فصل ۰ (از اول بخوان)</span>
+        <Icon name="arrow-left" size={16} />
+      </a>
+      <a
+        href={withBase('learn/00-start/')}
+        class="btn btn-soft"
+        id="resume-reading-btn"
+        hidden
+      >
+        <Icon name="book" size={16} />
+        <span id="resume-reading-label">ادامه مطالعه آخرین فصل</span>
+      </a>
+      <a href={withBase('executive-review/')} class="btn">
+        <Icon name="compass" size={16} />
+        <span>مسیر کوتاه مرور مدیریتی</span>
+      </a>
+      <a href={withBase('resources/')} class="btn">
+        <Icon name="layers" size={16} />
+        <span>کتابخانه {toFaDigits(resources.length)} منبع</span>
+      </a>
+    </div>
+
+    <div class="home-stats" style="margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;">
+      <div class="info-card">
+        <strong class="num-fa" style="font-size: 1.3rem; display: block;">{toFaDigits(CHAPTERS.length)} فصل</strong>
+        <small>از فصل ۰ تا ۱۸ با ۳ سطح مشخص</small>
+      </div>
+      <div class="info-card">
+        <strong class="num-fa" style="font-size: 1.3rem; display: block;">{toFaDigits(totalLessons)} درس</strong>
+        <small>لینک مستقیم به تک‌تک مباحث</small>
+      </div>
+      <div class="info-card">
+        <strong class="num-fa" style="font-size: 1.3rem; display: block;">۲۱ دمو</strong>
+        <small>شبیه‌سازی امن بدون اجرای آزاد کد</small>
+      </div>
+      <div class="info-card">
+        <strong class="num-fa" style="font-size: 1.3rem; display: block;">{toFaDigits(resources.length)} منبع</strong>
+        <small>{toFaDigits(clickableResources)} لینک عمومی پاک‌سازی‌شده</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Interactive Product Lifecycle Blueprint -->
+  <section style="margin-top: 40px; padding-top: 32px; border-block-start: 1px solid var(--border-functional);" aria-labelledby="blueprint-title">
+    <h2 id="blueprint-title">نقشه زنده یک محصول واقعی: از نیاز کارخانه تا بهره‌برداری امن</h2>
+    <p class="reading-measure" style="margin-top: 8px;">
+      تمام فصل‌های این کتابچه روی یک مثال پیوسته («داشبورد نمونه کارخانه آرد») توضیح داده شده‌اند. روی هر مرحله بزنید تا فصل‌های مرتبط و نقطه تصمیم انسانی آن را ببینید:
+    </p>
+
+    <div class="demo-box" style="margin-top: 16px;" data-home-blueprint>
+      <div class="demo-controls" id="blueprint-tabs" role="tablist" aria-label="مراحل پنج‌گانه محصول">
+        <button type="button" class="btn btn-sm btn-primary" role="tab" aria-selected="true" data-bp="0">۱. ایده و مسئله</button>
+        <button type="button" class="btn btn-sm" role="tab" aria-selected="false" data-bp="1">۲. ساختار و طراحی</button>
+        <button type="button" class="btn btn-sm" role="tab" aria-selected="false" data-bp="2">۳. ساخت محلی و پرامپت</button>
+        <button type="button" class="btn btn-sm" role="tab" aria-selected="false" data-bp="3">۴. Git، PR و Preview</button>
+        <button type="button" class="btn btn-sm" role="tab" aria-selected="false" data-bp="4">۵. API، داده، QA و انتشار</button>
+      </div>
+
+      <div class="demo-stage" id="blueprint-stage" aria-live="polite">
+        <strong>مرحله ۱ · تعریف مسئله و مرز پروژه (فصل ۰ تا ۲)</strong>
+        <p style="margin-top: 6px;">پیش از باز کردن هر ابزار کدنویسی، مشخص می‌کنیم کاربر کیست، آیا پروژه سرور می‌خواهد یا ایستا است، و چطور از داده ساختگی کارخانه شروع کنیم.</p>
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <a href={withBase('learn/00-start/')} class="btn btn-sm">فصل ۰: شروع</a>
+          <a href={withBase('learn/01-files-browser/')} class="btn btn-sm">فصل ۱: فایل و مرورگر</a>
+          <a href={withBase('learn/02-how-web-works/')} class="btn btn-sm">فصل ۲: معماری وب</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Reading Paths -->
+  <section style="margin-top: 40px; padding-top: 32px; border-block-start: 1px solid var(--border-functional);" aria-labelledby="tracks-title">
+    <h2 id="tracks-title">سه مسیر مطالعه متناسب با نقش شما</h2>
+    <p class="reading-measure" style="margin-top: 8px;">
+      <RichText text="لازم نیست همه همه‌چیز را یکجا بخوانند؛ فصل‌های پیشرفته اختیاری (`۱۳` و `۱۴`) از مسیر اصلی شروع جدا شده‌اند." />
+    </p>
+
+    <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;" class="tracks-grid">
+      {READING_TRACKS.map((track) => (
+        <article class="info-card" style="display: flex; flex-direction: column; gap: 10px;">
+          <span class="badge badge-level-start" style="align-self: flex-start;">{track.badge}</span>
+          <h3>{track.title}</h3>
+          <p style="font-size: 0.9rem;"><strong>مخاطب:</strong> {track.audience}</p>
+          <p style="font-size: 0.9rem;">{track.goal}</p>
+          <div style="margin-top: auto; padding-top: 8px; border-block-start: 1px solid var(--border-functional);">
+            <small style="display: block; margin-bottom: 6px;">فصل‌های پیشنهادی:</small>
+            <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+              {track.chapterNumbers.map((num) => {
+                const ch = CHAPTERS.find((c) => c.number === num);
+                if (!ch) return null;
+                return (
+                  <a
+                    href={withBase(`learn/${ch.slug}/`)}
+                    class="badge"
+                    style="text-decoration: none; font-size: 0.8125rem;"
+                    title={ch.title}
+                  >
+                    فصل {ch.numberFa}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Full 19-Chapter Index -->
+  <section style="margin-top: 40px; padding-top: 32px; border-block-start: 1px solid var(--border-functional);" aria-labelledby="all-chapters-title">
+    <h2 id="all-chapters-title">فهرست کامل ۱۹ فصل در ۵ بخش</h2>
+    <div style="display: grid; gap: 24px; margin-top: 16px;">
+      {BOOK_PARTS.map((part) => {
+        const list = CHAPTERS.filter((c) => c.partId === part.id);
+        return (
+          <div class="info-card" style="padding: 20px;">
+            <h3>{part.title}</h3>
+            <p class="meta-text" style="margin-top: 4px; margin-bottom: 14px;">{part.subtitle}</p>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;" class="chapters-mini-grid">
+              {list.map((ch) => (
+                <a
+                  href={withBase(`learn/${ch.slug}/`)}
+                  style="display: block; padding: 14px; border: 1px solid var(--border-functional); border-radius: var(--radius-md); background: var(--bg-surface); text-decoration: none; color: inherit;"
+                >
+                  <div style="display: flex; justify-content: space-between; gap: 8px; align-items: center;">
+                    <strong style="color: var(--accent-forest);">فصل {ch.numberFa}</strong>
+                    <span class={`badge ${levelClass(ch.level)}`} style="font-size: 0.8rem;">{ch.level}</span>
+                  </div>
+                  <div style="font-weight: 700; color: var(--ink-primary); margin-top: 6px;">{ch.title}</div>
+                  <p style="font-size: 0.875rem; margin-top: 4px;">{ch.subtitle}</p>
+                  <small style="display: block; margin-top: 8px;">{toFaDigits(ch.lessons.length)} درس · حدود {toFaDigits(ch.readingMinutes)} دقیقه</small>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Quick Links to Glossary & Resource Library -->
+  <section style="margin-top: 40px; padding-top: 32px; border-block-start: 1px solid var(--border-functional);">
+    <div class="card-grid-2">
+      <div class="info-card">
+        <h3>کتابخانه {toFaDigits(resources.length)} منبع پاک‌سازی‌شده</h3>
+        <p style="margin-top: 6px;">
+          <RichText text="جستجوی دوزبانه و فیلتر بر پایه ۴ دسته اصلی (`AI`، `Design > Hub`، `Motion AI`، `3D websites`) و ۱۱ دسته کاربردی بدون ردیابی و لینک شخصی." />
+        </p>
+        <a href={withBase('resources/')} class="btn btn-sm" style="margin-top: 12px;">باز کردن کتابخانه منابع ←</a>
+      </div>
+      <div class="info-card">
+        <h3>واژه‌نامه ({toFaDigits(GLOSSARY_ENTRIES.length)} اصطلاح کلیدی)</h3>
+        <p style="margin-top: 6px;">
+          <RichText text="فراموش کردید `RLS`، `PR`، `CORS` یا `Migration` چه بود؟ تعریف دقیق فارسی و انگلیسی همراه لینک مستقیم به درس مربوطه را ببینید." />
+        </p>
+        <a href={withBase('glossary/')} class="btn btn-sm" style="margin-top: 12px;">باز کردن واژه‌نامه ←</a>
+      </div>
+    </div>
+  </section>
+</BookLayout>
+
+<style>
+  @media (max-width: 900px) {
+    .home-stats,
+    .tracks-grid,
+    .chapters-mini-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+</style>
+
+<script define:vars={{ base: import.meta.env.BASE_URL }}>
+  (function () {
+    var cleanBase = base.endsWith('/') ? base : base + '/';
+    try {
+      var lastSlug = localStorage.getItem('ai-info-last-chapter-v1');
+      var lastTitle = localStorage.getItem('ai-info-last-chapter-title-v1');
+      var btn = document.getElementById('resume-reading-btn');
+      var lbl = document.getElementById('resume-reading-label');
+      if (lastSlug && btn) {
+        btn.setAttribute('href', cleanBase + 'learn/' + lastSlug + '/');
+        if (lbl && lastTitle) lbl.textContent = 'ادامه مطالعه: ' + lastTitle;
+        btn.hidden = false;
+      }
+    } catch (e) {}
+
+    var data = [
+      {
+        title: 'مرحله ۱ · تعریف مسئله و مرز پروژه (فصل ۰ تا ۲)',
+        desc: 'پیش از باز کردن هر ابزار کدنویسی، مشخص می‌کنیم کاربر کیست، آیا پروژه سرور می‌خواهد یا ایستا است، و چطور از داده ساختگی کارخانه شروع کنیم.',
+        links: [
+          { label: 'فصل ۰: شروع', path: 'learn/00-start/' },
+          { label: 'فصل ۱: فایل و مرورگر', path: 'learn/01-files-browser/' },
+          { label: 'فصل ۲: معماری وب', path: 'learn/02-how-web-works/' },
+        ],
+      },
+      {
+        title: 'مرحله ۲ · اسکلت، ظاهر، فریم‌ورک و سیستم طراحی (فصل ۳، ۴ و ۷)',
+        desc: 'با HTML/CSS/JS و تفاوت کتابخانه با فریم‌ورک آشنا می‌شوید و طرح خطی و سیستم طراحی خوانا برای موبایل ۳۹۰px تعریف می‌کنید.',
+        links: [
+          { label: 'فصل ۳: HTML/CSS/JS', path: 'learn/03-html-css-js/' },
+          { label: 'فصل ۴: فریم‌ورک‌ها', path: 'learn/04-languages-frameworks/' },
+          { label: 'فصل ۷: UI/UX و سیستم طراحی', path: 'learn/07-ui-ux-design-system/' },
+        ],
+      },
+      {
+        title: 'مرحله ۳ · پرامپت دقیق، ابزارهای AI و اجرای محلی (فصل ۵، ۶ و ۸)',
+        desc: 'بریف ۱۰ جزئی بدون ابهام می‌نویسید، مجوز ابزارهای ایجنت را کنترل می‌کنید و اولین نسخه نمونه را روی سیستم خودتان آزمایش می‌کنید.',
+        links: [
+          { label: 'فصل ۵: ابزارهای AI', path: 'learn/05-ai-tools-ide/' },
+          { label: 'فصل ۶: مهندسی پرامپت', path: 'learn/06-prompt-engineering/' },
+          { label: 'فصل ۸: پروژه محلی', path: 'learn/08-first-local-project/' },
+        ],
+      },
+      {
+        title: 'مرحله ۴ · Git، شاخه‌های تیمی و نسخه آزمایشی Preview (فصل ۹ تا ۱۱ و ۱۵)',
+        desc: 'هر تسک را در Notion ثبت می‌کنید، روی Branch جدا کار را پیش می‌برید، PR می‌سازید و قبل از main روی لینک Preview می‌سنجید.',
+        links: [
+          { label: 'فصل ۹: Git از صفر', path: 'learn/09-git-github-basics/' },
+          { label: 'فصل ۱۰: کار تیمی PR', path: 'learn/10-git-daily-team/' },
+          { label: 'فصل ۱۱: انتشار وب', path: 'learn/11-hosting-deploy/' },
+        ],
+      },
+      {
+        title: 'مرحله ۵ · API، پایگاه داده ایمن، چرخه Dudly و QA نهایی (فصل ۱۲ تا ۱۸)',
+        desc: 'کلیدهای سرور را جدا می‌کنید، قوانین RLS و تایید انسانی ایجنت را می‌بندید و با چک‌لیست QA محصول امن تحویل می‌دهید.',
+        links: [
+          { label: 'فصل ۱۲: API', path: 'learn/12-api-basics/' },
+          { label: 'فصل ۱۳: دیتابیس و RLS', path: 'learn/13-database-supabase/' },
+          { label: 'فصل ۱۶: مطالعه موردی Dudly', path: 'learn/16-case-study-dudly/' },
+          { label: 'فصل ۱۷: کنترل کیفیت و امنیت', path: 'learn/17-qa-security-maintenance/' },
+        ],
+      },
+    ];
+
+    var tabs = document.querySelectorAll('#blueprint-tabs [data-bp]');
+    var stage = document.getElementById('blueprint-stage');
+    if (!tabs.length || !stage) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var idx = Number(tab.getAttribute('data-bp') || '0');
+        var item = data[idx];
+        if (!item) return;
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.classList.toggle('btn-primary', on);
+        });
+        stage.textContent = '';
+        var h = document.createElement('strong');
+        h.textContent = item.title;
+        var p = document.createElement('p');
+        p.style.marginTop = '6px';
+        p.textContent = item.desc;
+        var row = document.createElement('div');
+        row.style.cssText = 'margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;';
+        item.links.forEach(function (lnk) {
+          var a = document.createElement('a');
+          a.href = cleanBase + lnk.path;
+          a.className = 'btn btn-sm';
+          a.textContent = lnk.label;
+          row.appendChild(a);
+        });
+        stage.append(h, p, row);
+      });
+    });
+  })();
+</script>

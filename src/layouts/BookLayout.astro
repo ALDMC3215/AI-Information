@@ -1,0 +1,158 @@
+---
+import '../styles/tokens.css';
+import '../styles/typography.css';
+import '../styles/layout.css';
+import '../styles/print.css';
+
+import Header from '../components/navigation/Header.astro';
+import SidebarToc from '../components/navigation/SidebarToc.astro';
+import SearchModal from '../components/navigation/SearchModal.astro';
+import DiagramZoomModal from '../components/visuals/DiagramZoomModal.astro';
+import Icon from '../components/common/Icon.astro';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  title: string;
+  description: string;
+  activeNav?: 'home' | 'learn' | 'resources' | 'glossary' | 'executive';
+  activeSlug?: string;
+  showSidebar?: boolean;
+}
+
+const {
+  title,
+  description,
+  activeNav = 'home',
+  activeSlug = '',
+  showSidebar = true,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const fontFacesCss = `
+@font-face {
+  font-family: 'Vazirmatn Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('${base}fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0, U+D, U+20, U+A0, U+60C-60D, U+610-612, U+615, U+61B, U+61F, U+621-63A, U+63D, U+640-658, U+65A-65B, U+660-671, U+674, U+679, U+67C, U+67E, U+681, U+685-686, U+688-689, U+691, U+693, U+695-696, U+698, U+69A, U+6A0-6A1, U+6A4, U+6A9-6AD, U+6AF, U+6B5, U+6BA, U+6BC-6BE, U+6C0-6C3, U+6C6-6D0, U+6D2-6D5, U+6DC-6DE, U+6E9, U+6F0-6F9, U+762-763, U+200C-200E, U+2010-2011, U+FB50-FB51, U+FB56-FB59, U+FB66-FB6D, U+FB7A-FB7D, U+FB88-FB95, U+FB9E-FB9F, U+FBA5, U+FBA7-FBB1, U+FBBF-FBC0, U+FBD3-FBDC, U+FBDE-FBDF, U+FBE2-FBE3, U+FBE8-FBE9, U+FBFC-FBFF, U+FD3E-FD3F, U+FDF2, U+FDFC, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: 'Vazirmatn Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('${base}fonts/vazirmatn-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('${base}fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('${base}fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2');
+}
+`;
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link
+      rel="preload"
+      as="font"
+      href={withBase('fonts/vazirmatn-arabic-wght-normal.woff2')}
+      type="font/woff2"
+      crossorigin
+    />
+    <style set:html={fontFacesCss} />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('ai-info-theme-v1');
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+        var f = localStorage.getItem('ai-info-font-v1');
+        if (f === 'sm' || f === 'md' || f === 'lg') document.documentElement.dataset.fontSize = f;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
+
+    <Header activeNav={activeNav} hasSidebar={showSidebar} />
+
+    <div class={`book-shell ${showSidebar ? '' : 'no-sidebar'}`}>
+      {showSidebar && (
+        <aside class="book-sidebar" aria-label="فهرست فصل‌ها و بخش‌ها">
+          <SidebarToc activeSlug={activeSlug} idPrefix="sidebar" />
+        </aside>
+      )}
+
+      <main id="main-content" class="main-column">
+        <div class="reading-sheet">
+          <slot />
+        </div>
+      </main>
+    </div>
+
+    {showSidebar && (
+      <div
+        class="drawer-backdrop"
+        id="mobile-toc-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="فهرست فصل‌های کتابچه"
+        hidden
+      >
+        <div class="drawer-panel">
+          <div class="modal-head">
+            <strong>فهرست ۱۹ فصل</strong>
+            <button type="button" class="icon-btn" data-close-drawer aria-label="بستن فهرست">
+              <Icon name="close" size={18} />
+            </button>
+          </div>
+          <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
+            <a href={withBase('')} class="btn btn-sm" style="flex: 1 1 auto;">خانه</a>
+            <a href={withBase('glossary/')} class="btn btn-sm" style="flex: 1 1 auto;">واژه‌نامه</a>
+          </div>
+          <SidebarToc activeSlug={activeSlug} idPrefix="drawer" />
+        </div>
+      </div>
+    )}
+
+    <SearchModal />
+    <DiagramZoomModal />
+
+    <footer class="site-footer">
+      <div>
+        <strong>AI Information</strong> · از ایده تا محصول با هوش مصنوعی · علی فرقانی | تهیه و آموزش
+      </div>
+      <div>
+        کتابچه آموزشی مستقل و ایستا · تمام داده‌های مثال کارخانه ساختگی هستند · بدون ردیابی و تبلیغ
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/shell';
+      import '../scripts/demos';
+    </script>
+  </body>
+</html>

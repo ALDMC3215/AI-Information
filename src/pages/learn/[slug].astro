@@ -1,0 +1,159 @@
+---
+import BookLayout from '../../layouts/BookLayout.astro';
+import LessonView from '../../components/book/LessonView.astro';
+import ChapterQuiz from '../../components/book/ChapterQuiz.astro';
+import NextLesson from '../../components/book/NextLesson.astro';
+import RichText from '../../components/common/RichText.astro';
+import Icon from '../../components/common/Icon.astro';
+import { CHAPTERS, getAdjacentChapters } from '../../data/chapters';
+import { BOOK_PARTS } from '../../data/parts';
+import { GLOSSARY_ENTRIES } from '../../data/glossary';
+import type { ChapterData } from '../../data/types';
+import { toFaDigits, withBase } from '../../utils/paths';
+
+export function getStaticPaths() {
+  return CHAPTERS.map((chapter) => ({
+    params: { slug: chapter.slug },
+    props: { chapter },
+  }));
+}
+
+interface Props {
+  chapter: ChapterData;
+}
+
+const { chapter } = Astro.props;
+const part = BOOK_PARTS.find((p) => p.id === chapter.partId);
+const { prev, next } = getAdjacentChapters(chapter.number);
+const relatedGlossary = GLOSSARY_ENTRIES.filter((g) => chapter.glossaryTerms.includes(g.id));
+
+const levelBadgeClass =
+  chapter.level === 'شروع'
+    ? 'badge-level-start'
+    : chapter.level === 'کاربردی'
+      ? 'badge-level-practical'
+      : 'badge-level-optional';
+---
+
+<BookLayout
+  title={`فصل ${chapter.numberFa}: ${chapter.title} | AI Information`}
+  description={chapter.subtitle}
+  activeNav="learn"
+  activeSlug={chapter.slug}
+  showSidebar={true}
+>
+  <article aria-labelledby="chapter-title">
+    <header class="reading-measure">
+      <div class="chapter-meta">
+        {part && <span class="badge">{part.title}</span>}
+        <span class={`badge ${levelBadgeClass}`}>سطح: {chapter.level}</span>
+        <span class="badge">زمان مطالعه: حدود {toFaDigits(chapter.readingMinutes)} دقیقه</span>
+      </div>
+
+      <p class="meta-text" style="margin-bottom: 6px; font-weight: 700; color: var(--accent-forest);">
+        فصل {chapter.numberFa} از {toFaDigits(CHAPTERS.length - 1)}
+      </p>
+      <h1 id="chapter-title">{chapter.title}</h1>
+      <p style="font-size: 1.1rem; margin-top: 8px; color: var(--ink-primary);">{chapter.subtitle}</p>
+      <p class="meta-text" style="margin-top: 8px;">
+        <strong>پیش‌نیاز:</strong> {chapter.prerequisite}
+      </p>
+
+      <div class="callout" style="margin-top: 18px;">
+        <div class="callout-title">
+          <Icon name="info" size={18} />
+          <span>در امتداد مثال «داشبورد نمونه کارخانه» (داده ساختگی)</span>
+        </div>
+        <p><RichText text={chapter.factoryThread} /></p>
+      </div>
+    </header>
+
+    <!-- Executive Summary Path -->
+    <details class="exec-box" open={chapter.level === 'پیشرفته اختیاری'}>
+      <summary>
+        <span>نمای سریع مدیریتی (خلاصه ۲ دقیقه‌ای و آنچه امروز لازم نیست حفظ کنید)</span>
+        <Icon name="chevron-down" size={18} />
+      </summary>
+      <div class="exec-grid">
+        <div class="info-card">
+          <h4>ایده کلیدی فصل</h4>
+          <p><RichText text={chapter.executiveSummary.keyIdea} /></p>
+        </div>
+        <div class="info-card">
+          <h4>اقدام مدیریتی شما</h4>
+          <p><RichText text={chapter.executiveSummary.managerAction} /></p>
+        </div>
+        <div class="info-card">
+          <h4>نکات ضروری</h4>
+          <ul style="margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; font-size: 0.9375rem;">
+            {chapter.executiveSummary.takeaways.map((item) => (
+              <li><RichText text={item} /></li>
+            ))}
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>چه چیزی را امروز لازم نیست حفظ کنید؟</h4>
+          <p><RichText text={chapter.executiveSummary.skipTodayNote} /></p>
+        </div>
+      </div>
+    </details>
+
+    <!-- In-Chapter Outline -->
+    <nav class="chapter-jump" aria-label="درس‌های این فصل">
+      <strong style="font-size: 0.9375rem;">درس‌های مستقل این فصل (لینک مستقیم):</strong>
+      <ul class="chapter-jump-list">
+        {chapter.lessons.map((l) => (
+          <li>
+            <a href={`#${l.id}`}>{l.number} · <RichText text={l.title} /></a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Lessons -->
+    {chapter.lessons.map((lesson) => (
+      <LessonView lesson={lesson} />
+    ))}
+
+    <!-- Chapter Quiz -->
+    <ChapterQuiz questions={chapter.quiz} />
+
+    <!-- Related Glossary & Citations -->
+    <section style="margin-top: 36px; padding-top: 24px; border-block-start: 1px solid var(--border-functional);">
+      <div class="card-grid-2">
+        {relatedGlossary.length > 0 && (
+          <div class="info-card">
+            <h3>واژه‌های مرتبط با این فصل</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;">
+              {relatedGlossary.map((g) => (
+                <a href={`${withBase('glossary/')}#${g.id}`} class="btn btn-sm">
+                  <bdi dir="ltr">{g.termEn}</bdi>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="info-card">
+          <h3>منابع رسمی پیشنهادی فصل</h3>
+          <ul style="margin: 10px 0 0; padding-inline-start: 18px; display: grid; gap: 6px;">
+            {chapter.citations.map((c) => (
+              <li>
+                <a href={c.url} target="_blank" rel="noopener noreferrer">{c.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <NextLesson currentSlug={chapter.slug} prev={prev} next={next} />
+  </article>
+</BookLayout>
+
+<script define:vars={{ slug: chapter.slug, chTitle: `فصل ${chapter.numberFa}: ${chapter.title}` }}>
+  try {
+    localStorage.setItem('ai-info-last-chapter-v1', slug);
+    localStorage.setItem('ai-info-last-chapter-title-v1', chTitle);
+  } catch (e) {}
+</script>

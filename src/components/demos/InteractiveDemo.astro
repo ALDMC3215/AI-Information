@@ -1,0 +1,130 @@
+---
+import Icon from '../common/Icon.astro';
+import RichText from '../common/RichText.astro';
+import ResourceExplorer from '../resources/ResourceExplorer.astro';
+
+interface Props {
+  demoId: string;
+}
+
+const { demoId } = Astro.props;
+
+const demoMeta: Record<string, { title: string; fallbackSummary: string }> = {
+  'demo-00': {
+    title: 'دمو ۰ · از ایده خام کارخانه تا خروجی ۵ مرحله‌ای',
+    fallbackSummary: 'نمایش تفاوت درخواست اولیه («داشبورد روزانه سفارش‌های کارخانه») با خروجی پنج ایستگاه تصمیم: مسئله، معماری، نمونه، بازبینی و انتشار.',
+  },
+  'demo-01': {
+    title: 'دمو ۰۱ · فایل محلی در برابر نشانی آنلاین (File vs Online)',
+    fallbackSummary: 'انتخاب بین فایل روی سیستم شخصی (`file://` یا `localhost`) و نشانی منتشرشده (`https://`) برای مشاهده امکان دسترسی همکار.',
+  },
+  'demo-02': {
+    title: 'دمو ۰۲ · جریان Request و Response و خطاهای شبکه',
+    fallbackSummary: 'پیمایش گام‌به‌گام دکمه «نمایش سفارش» از مرورگر تا سرور و دیتابیس، به‌همراه ۳ سناریوی خطای ۴۰۴، قطع شبکه و ۴۰۳.',
+  },
+  'demo-03': {
+    title: 'دمو ۰۳ · سه لایه HTML، CSS و JavaScript روی دکمه گزارش شیفت',
+    fallbackSummary: 'مشاهده دکمه نمونه در سه حالت: بدون استایل، دارای ظاهر CSS و دارای تعامل JavaScript (پیام وضعیت و غیرفعال شدن).',
+  },
+  'demo-04': {
+    title: 'دمو ۰۴ · آزمایشگر مدل جعبه‌ای CSS (Box Model)',
+    fallbackSummary: 'تغییر Padding (فاصله داخلی) و Margin (فاصله بیرونی) و مشاهده تغییر ابعاد جعبه سفارش و دلیل آن.',
+  },
+  'demo-05': {
+    title: 'دمو ۰۵ · نمایش واکنش‌گرا در دسکتاپ و موبایل (Responsive)',
+    fallbackSummary: 'جابه‌جایی چیدمان سه‌ستونه دسکتاپ داشبورد کارخانه به چیدمان تک‌ستونه موبایل ۳۹۰ پیکسل بدون اسکرول افقی.',
+  },
+  'demo-06': {
+    title: 'دمو ۰۶ · انتخاب فناوری متناسب با نوع پروژه',
+    fallbackSummary: 'انتخاب نوع مسئله (صفحه معرفی، کتابچه، داشبورد چندصفحه، سامانه چندکاربره) و مشاهده پشته پیشنهادی با دلیل.',
+  },
+  'demo-tools-access': {
+    title: 'دمو ۰۵ب · نقش ابزارهای AI و محدوده دسترسی هر محیط',
+    fallbackSummary: 'مقایسه ورودی، خروجی و محدوده دسترسی فایل/ترمینال برای ChatGPT/Gemini، AI Studio، Antigravity و بیلدرهای بصری.',
+  },
+  'demo-07': {
+    title: 'دمو ۰۷ · مقایسه پرامپت مبهم با پرامپت ساختاریافته ۱۰ جزئی',
+    fallbackSummary: 'برجسته شدن اجزای کلیدی بریف حرفه‌ای و نمایش تفاوت خروجی روی داشبورد سفارش کارخانه.',
+  },
+  'demo-08': {
+    title: 'دمو ۰۸ · مقایسه قبل و بعد طراحی UI/UX داشبورد شیفت',
+    fallbackSummary: 'جابه‌جایی یک‌کلیکی بین نمای شلوغ/کم‌کنتراست و نمای اصلاح‌شده با تحلیل خوانایی، فاصله، فوکوس و هدف کاربر.',
+  },
+  'demo-09': {
+    title: 'دمو ۰۹ · کاوشگر امن ساختار پوشه IDE و شبیه‌ساز localhost',
+    fallbackSummary: 'کلیک روی فایل‌های نمونه پروژه برای دیدن نقش هر فایل و اجرای مجازی سرور توسعه بدون تغییر فایل واقعی.',
+  },
+  'demo-10': {
+    title: 'دمو ۱۰ · چرخه ثبت نسخه در Git (Edit ← Stage ← Commit ← Push)',
+    fallbackSummary: 'شبیه‌سازی مرحله‌ای تغییر دکمه ثبت سفارش و روشن شدن جایگاه تغییر در پوشه کاری، تاریخچه محلی و مخزن GitHub.',
+  },
+  'demo-11': {
+    title: 'دمو ۱۱ · نمودار شاخه کاری، مشاهده Diff و تصمیم Pull Request',
+    fallbackSummary: 'کلیک روی گره‌های شاخه `main` و `fix/dashboard-ui`، باز کردن تفاوت دو خط کد و آزمایش حالت‌های رد یا تایید PR.',
+  },
+  'demo-12': {
+    title: 'دمو ۱۲ · جریان استقرار: Preview، Production و خطای Build',
+    fallbackSummary: 'مقایسه Push شاخه کاری (لینک Preview)، Merge در main (لینک Production) و خواندن لاگ شکست Build.',
+  },
+  'demo-13': {
+    title: 'دمو ۱۳ · پاسخ‌های متفاوت API و کدهای وضعیت HTTP',
+    fallbackSummary: 'مشاهده بسته JSON نمونه و راه‌حل متفاوت برای کدهای ۲۰۰ موفق، ۴۰۱ کلید نامعتبر، ۴۰۴ یافت نشد و ۴۲۹ سهمیه تمام‌شده.',
+  },
+  'demo-14': {
+    title: 'دمو ۱۴ · عملیات CRUD پایگاه داده و یکپارچگی کلید خارجی',
+    fallbackSummary: 'ایجاد و تغییر وضعیت سفارش نمونه در جدول `orders` و مقایسه جدول بدون ارتباط با جدول متصل به `customers`.',
+  },
+  'demo-15': {
+    title: 'دمو ۱۵ · شبیه‌ساز قوانین دسترسی (RLS) بر اساس نقش کاربر',
+    fallbackSummary: 'مقایسه داده‌های قابل مشاهده برای مدیر کارخانه، کاربر عادی و بازدیدکننده ناشناس با داده ساختگی.',
+  },
+  'demo-16': {
+    title: 'دمو ۱۶ · گردش‌کار ایجنت گزارش شیفت و ایستگاه تایید انسانی',
+    fallbackSummary: 'اجرای مسیر پیش‌نویس عادی در برابر درخواست نیازمند تایید و نمایش توقف اجباری پیش از اقدام بیرونی.',
+  },
+  'demo-17': {
+    title: 'دمو ۱۷ · کارت تسک Notion، لینک PR، گزارش QA و معیار پذیرش',
+    fallbackSummary: 'باز کردن کارت تسک نمونه «فیلتر تاریخ سفارش‌ها» و بررسی شرط عبور از Review به Done.',
+  },
+  'demo-18': {
+    title: 'دمو ۱۸ · چرخه کامل ۶ مرحله‌ای مطالعه موردی Dudly',
+    fallbackSummary: 'کلیک روی تمام ۶ مرحله Plan تا Monitor، مسیر برگشت اصلاح روی همان شاخه و نمایش اثر روی محیط‌های مختلف.',
+  },
+  'demo-19': {
+    title: 'دمو ۱۹ · چک‌لیست کنترل کیفیت و آزمون ۳ سناریوی عیب‌یابی',
+    fallbackSummary: 'بررسی گروه‌های بازشونده چک‌لیست QA و تحلیل ۳ خطای بحرانی (سایت باز نمی‌شود، API، نشت دسترسی).',
+  },
+};
+
+const info = demoMeta[demoId];
+---
+
+{demoId === 'demo-20' ? (
+  <ResourceExplorer compact={true} />
+) : (
+  <section class="demo-box" data-demo-root={demoId} aria-label={info?.title ?? 'دموی تعاملی'}>
+    <div class="demo-head">
+      <div>
+        <strong style="display: block;">{info?.title ?? demoId}</strong>
+        <span class="meta-text">این یک شبیه‌سازی آموزشی با داده نمونه است و تغییری در سیستم واقعی ایجاد نمی‌کند.</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="badge badge-demo">شبیه‌سازی امن</span>
+        <button type="button" class="btn btn-sm" data-demo-reset={demoId}>
+          <Icon name="rotate-ccw" size={15} />
+          <span>بازگردانی</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="demo-controls" data-demo-controls={demoId}></div>
+
+    <div class="demo-stage" data-demo-stage={demoId}>
+      <p>{info?.fallbackSummary ? <RichText text={info.fallbackSummary} /> : null}</p>
+    </div>
+
+    <div class="demo-why" data-demo-why={demoId} aria-live="polite">
+      <strong>چرا؟</strong> {info?.fallbackSummary ? <RichText text={info.fallbackSummary} /> : null}
+    </div>
+  </section>
+)}

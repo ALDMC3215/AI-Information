@@ -1,0 +1,62 @@
+---
+import type { ChapterData } from '../../data/types';
+import { withBase } from '../../utils/paths';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  currentSlug: string;
+  prev: ChapterData | null;
+  next: ChapterData | null;
+}
+
+const { currentSlug, prev, next } = Astro.props;
+---
+
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+  <button type="button" class="btn" data-mark-read={currentSlug} aria-pressed="false">
+    <Icon name="check" size={16} />
+    <span data-mark-label>علامت‌گذاری پایان مطالعه این فصل</span>
+  </button>
+  <button type="button" class="btn no-print" onclick="window.print()">
+    <Icon name="print" size={16} />
+    <span>چاپ / ذخیره PDF فصل</span>
+  </button>
+</div>
+
+<nav class="chapter-pager" aria-label="پیمایش فصل قبلی و بعدی">
+  {prev ? (
+    <a href={withBase(`learn/${prev.slug}/`)} class="pager-link">
+      <span class="meta-text" style="display: inline-flex; align-items: center; gap: 6px;">
+        <Icon name="arrow-right" size={15} />
+        <span>فصل قبلی</span>
+      </span>
+      <strong>فصل {prev.numberFa}: {prev.title}</strong>
+    </a>
+  ) : (
+    <a href={withBase('')} class="pager-link">
+      <span class="meta-text" style="display: inline-flex; align-items: center; gap: 6px;">
+        <Icon name="arrow-right" size={15} />
+        <span>بازگشت</span>
+      </span>
+      <strong>صفحه آغاز کتابچه و نقشه مسیر</strong>
+    </a>
+  )}
+
+  {next ? (
+    <a href={withBase(`learn/${next.slug}/`)} class="pager-link" style="text-align: end; align-items: flex-end;">
+      <span class="meta-text" style="display: inline-flex; align-items: center; gap: 6px;">
+        <span>فصل بعدی</span>
+        <Icon name="arrow-left" size={15} />
+      </span>
+      <strong>فصل {next.numberFa}: {next.title}</strong>
+    </a>
+  ) : (
+    <a href={withBase('resources/')} class="pager-link" style="text-align: end; align-items: flex-end;">
+      <span class="meta-text" style="display: inline-flex; align-items: center; gap: 6px;">
+        <span>ادامه در مرجع</span>
+        <Icon name="arrow-left" size={15} />
+      </span>
+      <strong>مشاهده مستقل کتابخانه ۹۴ منبع</strong>
+    </a>
+  )}
+</nav>

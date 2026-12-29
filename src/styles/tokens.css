@@ -1,0 +1,92 @@
+:root {
+  /* Palette — Swiss Editorial Mineral Paper */
+  --bg-paper: #F7F8F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EEF1EC;
+  --bg-code: #14212B;
+  --ink-code: #ECF3EF;
+
+  --ink-primary: #14212B;
+  --ink-secondary: #3A4B57;
+  --ink-muted: #50616E;
+
+  --border-functional: #D3DBD5;
+  --border-strong: #9AA8A0;
+
+  --accent-forest: #176B58;
+  --accent-forest-hover: #115344;
+  --accent-mint: #DDF1E8;
+  --accent-ink: #0F4B3E;
+  --on-accent: #FFFFFF;
+
+  --status-warning: #9E5600;
+  --status-warning-bg: #FBF1E3;
+  --status-error: #B42338;
+  --status-error-bg: #FCEEEF;
+  --status-info: #1B4E8C;
+  --status-info-bg: #EAF1FA;
+
+  /* Spacing scale (4, 8, 12, 16, 24, 32, 48, 64, 96) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+
+  /* Geometry */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --header-h: 60px;
+  --sidebar-w: 296px;
+  --measure: 70ch;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 160ms;
+  --t-mid: 220ms;
+
+  /* Reader adjustable font scale */
+  --body-size: 17px;
+}
+
+html[data-font-size="sm"] {
+  --body-size: 15.5px;
+}
+
+html[data-font-size="lg"] {
+  --body-size: 19px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-paper: #0E161C;
+  --bg-surface: #152028;
+  --bg-subtle: #1C2A34;
+  --bg-code: #0A1116;
+  --ink-code: #E2EFE8;
+
+  --ink-primary: #ECF1F4;
+  --ink-secondary: #C5D2DB;
+  --ink-muted: #9AAAB6;
+
+  --border-functional: #2C3D49;
+  --border-strong: #4B6170;
+
+  --accent-forest: #55C8A9;
+  --accent-forest-hover: #72D6BB;
+  --accent-mint: #173830;
+  --accent-ink: #8EE2CA;
+  --on-accent: #091B16;
+
+  --status-warning: #F2AE52;
+  --status-warning-bg: #2E2314;
+  --status-error: #F48B98;
+  --status-error-bg: #33191E;
+  --status-info: #8BBBF8;
+  --status-info-bg: #18273A;
+}

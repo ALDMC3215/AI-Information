@@ -1,0 +1,118 @@
+html {
+  font-size: 16px;
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 20px);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: "Vazirmatn Variable", "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  font-size: var(--body-size);
+  line-height: 1.9;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--ink-primary);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(1.85rem, 3.3vw, 2.85rem);
+  line-height: 1.38;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  line-height: 1.48;
+}
+
+h3 {
+  font-size: clamp(1.15rem, 1.45vw, 1.35rem);
+  line-height: 1.55;
+}
+
+h4 {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+p + p {
+  margin-top: var(--s-3);
+}
+
+strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+a {
+  color: var(--accent-forest);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--accent-forest-hover);
+}
+
+small, .meta-text {
+  font-size: 0.875rem; /* >= 14px for readable Persian UI text */
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+code, pre, kbd, .mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-ligatures: none;
+}
+
+.ltr-inline, bdi[dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+code.inline-code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-size: 0.86em;
+  background: var(--bg-subtle);
+  color: var(--accent-ink);
+  border: 1px solid var(--border-functional);
+  border-radius: var(--radius-sm);
+  padding: 1px 6px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.num-fa {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

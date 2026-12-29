@@ -1,0 +1,34 @@
+---
+import Icon from '../common/Icon.astro';
+---
+
+<div
+  class="modal-backdrop"
+  id="diagram-zoom-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="diagram-zoom-title"
+  hidden
+>
+  <div class="modal-card" style="width: min(1040px, 100%);">
+    <div class="modal-head">
+      <h2 id="diagram-zoom-title" style="font-size: 1.2rem;">نمای بزرگ نمودار</h2>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+        <button type="button" class="btn btn-sm" id="zoom-out-btn" aria-label="کوچک‌نمایی">−</button>
+        <span id="zoom-level-label" class="meta-text num-fa" style="min-width: 52px; text-align: center;">۱۰۰٪</span>
+        <button type="button" class="btn btn-sm" id="zoom-in-btn" aria-label="بزرگ‌نمایی">+</button>
+        <button type="button" class="btn btn-sm" id="zoom-reset-btn">بازگردانی</button>
+        <button type="button" class="icon-btn" id="zoom-close-btn" aria-label="بستن نمای بزرگ">
+          <Icon name="close" size={18} />
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="diagram-zoom-viewport"
+      style="overflow: auto; max-height: 70vh; border: 1px solid var(--border-functional); border-radius: var(--radius-md); padding: 16px; background: var(--bg-paper);"
+    >
+      <div id="diagram-zoom-stage" style="transform-origin: top center; transition: transform 160ms ease;"></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,292 @@
+---
+import resourcesRaw from '../../data/resource-library.json';
+import type { ResourceRecord } from '../../data/types';
+import { toFaDigits } from '../../utils/paths';
+import Icon from '../common/Icon.astro';
+import RichText from '../common/RichText.astro';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const resources = resourcesRaw as ResourceRecord[];
+
+const totalCount = resources.length;
+const publicClickableCount = resources.filter((r) => r.url !== null).length;
+const personalOmittedCount = resources.filter((r) => r.url === null).length;
+
+const sourceCategories: Array<ResourceRecord['sourceCategory']> = [
+  'AI',
+  'Design > Hub',
+  'Motion AI',
+  '3D websites',
+];
+
+const sourceCounts = Object.fromEntries(
+  sourceCategories.map((cat) => [cat, resources.filter((r) => r.sourceCategory === cat).length])
+);
+
+const functionalCategories = Array.from(new Set(resources.map((r) => r.functionalCategory)));
+---
+
+<section class="demo-box" data-resource-explorer aria-label="جستجو و مرور ۹۴ منبع کتابخانه">
+  <div class="demo-head">
+    <div>
+      <strong style="display: block; font-size: 1.05rem;">کتابخانه جامع منابع ({toFaDigits(totalCount)} رکورد دسته‌بندی‌شده)</strong>
+      <small>
+        <span class="num-fa">AI: {toFaDigits(sourceCounts['AI'])}</span> ·
+        <span class="num-fa">Design &gt; Hub: {toFaDigits(sourceCounts['Design > Hub'])}</span> ·
+        <span class="num-fa">Motion AI: {toFaDigits(sourceCounts['Motion AI'])}</span> ·
+        <span class="num-fa">3D websites: {toFaDigits(sourceCounts['3D websites'])}</span>
+        <br />
+        لینک‌های عمومی قابل کلیک: <strong>{toFaDigits(publicClickableCount)}</strong> مورد · موارد سند شخصی بدون URL عمومی: <strong>{toFaDigits(personalOmittedCount)}</strong> مورد
+      </small>
+    </div>
+    <span class="badge badge-demo">۹۴ رکورد کامل · بدون ردیابی</span>
+  </div>
+
+  <div class="res-controls">
+    <div class="res-search-row">
+      <label for={compact ? 'res-q-compact' : 'res-q-main'} class="res-label">
+        جستجو در نام ابزار، کاربرد، دامنه یا مثال (فارسی و انگلیسی):
+      </label>
+      <div class="res-input-group">
+        <input
+          id={compact ? 'res-q-compact' : 'res-q-main'}
+          type="search"
+          class="res-search-input"
+          data-res-search
+          placeholder="مثلاً: صدا، OCR، کامپوننت، React، تغییر سایز..."
+        />
+        <button type="button" class="btn btn-sm" data-res-reset>
+          <Icon name="rotate-ccw" size={16} />
+          <span>نمایش همه ({toFaDigits(totalCount)})</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="res-filter-group">
+      <span class="meta-text" style="font-weight: 700;">دسته اصلی مرجع:</span>
+      <div class="res-chips" role="group" aria-label="فیلتر دسته اصلی">
+        <button type="button" class="btn btn-sm btn-soft" data-filter-source="ALL" aria-pressed="true">
+          همه ({toFaDigits(totalCount)})
+        </button>
+        {sourceCategories.map((cat) => (
+          <button type="button" class="btn btn-sm" data-filter-source={cat} aria-pressed="false">
+            <bdi dir="ltr">{cat}</bdi> ({toFaDigits(sourceCounts[cat])})
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="res-filter-group">
+      <span class="meta-text" style="font-weight: 700;">دسته کاربردی:</span>
+      <div class="res-chips" role="group" aria-label="فیلتر دسته کاربردی">
+        <button type="button" class="btn btn-sm btn-soft" data-filter-func="ALL" aria-pressed="true">
+          همه کاربردها
+        </button>
+        {functionalCategories.map((fn) => (
+          <button type="button" class="btn btn-sm" data-filter-func={fn} aria-pressed="false">
+            {fn}
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <p class="res-status" aria-live="polite" data-res-status>
+    نمایش {toFaDigits(totalCount)} از {toFaDigits(totalCount)} منبع · {toFaDigits(publicClickableCount)} لینک عمومی قابل کلیک
+  </p>
+
+  <div class="res-empty callout" data-res-empty hidden>
+    <strong>موردی با این فیلتر یا عبارت پیدا نشد.</strong>
+    <p style="margin-top: 6px;">می‌توانید عبارت کوتاه‌تری بنویسید یا با دکمه «نمایش همه» همه ۹۴ رکورد را برگردانید.</p>
+  </div>
+
+  <div class="res-grid" data-res-list>
+    {resources.map((item) => {
+      const searchBlob = [
+        item.id,
+        item.shortTitle,
+        item.originalName,
+        item.domain,
+        item.sourceCategory,
+        item.functionalCategory,
+        item.realUse,
+        item.audience,
+        item.example,
+        item.notes,
+      ].join(' ').replace(/`/g, '');
+      return (
+        <article
+          class="res-card"
+          data-res-card
+          data-source={item.sourceCategory}
+          data-func={item.functionalCategory}
+          data-has-url={item.url ? 'true' : 'false'}
+          data-search-blob={searchBlob}
+        >
+          <div class="res-card-top">
+            <span class="badge" style="font-size: 0.8125rem;"><bdi dir="ltr">{item.sourceCategory}</bdi></span>
+            <span class="badge badge-level-start" style="font-size: 0.8125rem;">{item.functionalCategory}</span>
+            <span class="meta-text" style="margin-inline-start: auto; font-size: 0.8125rem;"><bdi dir="ltr">{item.domain}</bdi></span>
+          </div>
+
+          <h3 class="res-card-title">{item.shortTitle}</h3>
+          <p class="res-orig-name"><bdi dir="ltr">{item.originalName}</bdi></p>
+
+          <p class="res-use">{item.realUse}</p>
+
+          <dl class="res-meta-list">
+            <div><dt>مخاطب:</dt><dd>{item.audience}</dd></div>
+            <div><dt>مثال کاربردی:</dt><dd><RichText text={item.example} /></dd></div>
+            <div><dt>وضعیت دسترسی:</dt><dd>{item.accessNote}</dd></div>
+            <div><dt>ملاحظات:</dt><dd><RichText text={item.notes} /></dd></div>
+          </dl>
+
+          <div class="res-card-foot">
+            <span class={`badge ${item.url ? '' : 'badge-level-optional'}`} style="font-size: 0.8125rem;">
+              {item.linkStatusLabel}
+            </span>
+            {item.url ? (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm"
+              >
+                <span>مشاهده منبع عمومی</span>
+                <Icon name="external" size={14} />
+              </a>
+            ) : (
+              <span class="meta-text" style="font-weight: 700;">بدون لینک عمومی</span>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .res-controls {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .res-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.9375rem;
+  }
+  .res-input-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .res-search-input {
+    flex: 1 1 280px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+  .res-filter-group {
+    display: grid;
+    gap: 6px;
+  }
+  .res-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .res-status {
+    margin: 0 0 14px;
+    font-weight: 700;
+    color: var(--accent-ink);
+    font-size: 0.9375rem;
+  }
+  .res-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .res-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-functional);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .res-card[hidden] {
+    display: none;
+  }
+  .res-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .res-card-title {
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+  .res-orig-name {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    overflow-wrap: anywhere;
+  }
+  .res-use {
+    font-size: 0.9375rem;
+    color: var(--ink-primary);
+  }
+  .res-meta-list {
+    margin: 4px 0;
+    display: grid;
+    gap: 4px;
+    font-size: 0.875rem;
+    background: var(--bg-paper);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-functional);
+  }
+  .res-meta-list > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .res-meta-list dt {
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+  .res-meta-list dd {
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+  .res-card-foot {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-block-start: 1px solid var(--border-functional);
+  }
+  @media (max-width: 820px) {
+    .res-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/resource-filter';
+</script>

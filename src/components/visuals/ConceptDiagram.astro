@@ -1,0 +1,451 @@
+---
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  diagramId: string;
+}
+
+const { diagramId } = Astro.props;
+
+const titles: Record<string, { title: string; alt: string; steps: string[] }> = {
+  'svg-project-map': {
+    title: 'نقشه ۵ نقطه تصمیم از مسئله تا محصول واقعی',
+    alt: 'نمودار پنج ایستگاه تصمیم انسانی: تعریف مسئله، انتخاب معماری، تایید طرح روی داده نمونه، بازبینی Preview و PR، و تایید امنیتی انتشار',
+    steps: [
+      '۱. تعریف مسئله و محدوده (چه چیزی لازم است؟)',
+      '۲. انتخاب ساختار ساده یا نیازمند سرور',
+      '۳. طراحی ظاهر و تایید با داده نمونه ساختگی',
+      '۴. آزمایش روی شاخه جدا و لینک Preview',
+      '۵. کنترل امنیت دسترسی و کلیدها پیش از داده واقعی',
+    ],
+  },
+  'svg-url-anatomy': {
+    title: 'آناتومی یک نشانی اینترنتی (URL)',
+    alt: 'تفکیک سه بخش یک نشانی وب: پروتکل امن https، نام دامنه اصلی و مسیر دقیق صفحه',
+    steps: [
+      'پروتکل رمزنگاری‌شده: https://',
+      'نام دامنه (نشانی میزبان): factory-demo.example',
+      'مسیر صفحه درخواستی: /orders/sample',
+    ],
+  },
+  'svg-web-architecture': {
+    title: 'ارتباط Front-end، API، Back-end و Database',
+    alt: 'جریان درخواست از مرورگر کاربر از طریق قرارداد API به سرور Back-end و خواندن از پایگاه داده و بازگشت پاسخ JSON',
+    steps: [
+      'مرورگر کاربر (Front-end): دکمه و نمایش کارت',
+      'قرارداد API (JSON): ارسال درخواست و دریافت پاسخ',
+      'سرور برنامه (Back-end): بررسی مجوز و منطق امن',
+      'پایگاه داده (Database): ذخیره و بازیابی پایدار جدول‌ها',
+    ],
+  },
+  'svg-dom-tree': {
+    title: 'درخت ساختار DOM برای فرم و کارت سفارش',
+    alt: 'ساختار درختی سند HTML از body به بخش اصلی main، فرم فیلتر و کارت سفارش دارای class و id یکتا',
+    steps: [
+      'ریشه صفحه: body',
+      'فرم جستجو (form) شامل برچسب و دکمه یکتا (id)',
+      'بخش فهرست که کارت‌های تکراری (class="order-card") را در بر دارد',
+    ],
+  },
+  'svg-box-model': {
+    title: 'مدل جعبه‌ای CSS (Box Model)',
+    alt: 'لایه درونی محتوا، فاصله داخلی padding، کادر مرزی border و فاصله بیرونی margin',
+    steps: [
+      'Content: متن و عدد داخل کارت سفارش',
+      'Padding: فضای تنفس بین متن و حاشیه کارت',
+      'Border: خط مرزی کارت',
+      'Margin: فاصله بیرونی کارت با کارت‌های مجاور',
+    ],
+  },
+  'svg-stack-decision': {
+    title: 'درخت تصمیم انتخاب ابزار و معماری',
+    alt: 'انتخاب ابزار بر اساس نیاز: صفحه معرفی ایستا با HTML/CSS، داشبورد چندصفحه با Vite یا فریم‌ورک، سامانه چندکاربره با سرور و پایگاه داده',
+    steps: [
+      'صفحه معرفی ساده ← HTML + CSS + JS سبک',
+      'کتابچه یا سایت محتوایی ← مولد استاتیک (Astro / Vite)',
+      'داشبورد چندصفحه‌ای ← React / Vue / Next.js',
+      'ورود کاربر و داده مشترک ← معماری سرور + دیتابیس + RLS',
+    ],
+  },
+  'svg-git-three-versions': {
+    title: 'سه محیط و سه وضعیت نسخه در Git و GitHub',
+    alt: 'مسیر تغییر فایل در پوشه کاری، انتخاب با Stage/Add، ثبت در تاریخچه محلی با Commit و ارسال به مخزن آنلاین با Push',
+    steps: [
+      '۱. پوشه کاری روی کامپیوتر (ویرایش‌های ثبت‌نشده)',
+      '۲. آماده ثبت (Stage / git add)',
+      '۳. تاریخچه محلی (git commit)',
+      '۴. مخزن آنلاین در GitHub (git push)',
+    ],
+  },
+  'svg-dns-deploy-path': {
+    title: 'مسیر بازدید کاربر از دامنه تا نسخه منتشرشده',
+    alt: 'مرورگر کاربر به DNS مراجعه می‌کند و سپس از طریق HTTPS به فایل‌های ساخته‌شده روی میزبان متصل می‌شود',
+    steps: [
+      'مرورگر کاربر آدرس دامنه را درخواست می‌کند',
+      'DNS نشانی سرور میزبان را پیدا می‌کند',
+      'ارتباط امن HTTPS برقرار و خروجی Build تحویل می‌شود',
+    ],
+  },
+  'svg-ai-api-proxy': {
+    title: 'معماری امن تماس با AI API از طریق سرور برنامه',
+    alt: 'مرورگر متن درخواست را به سرور برنامه می‌فرستد، سرور کلید مخفی را اضافه کرده به مدل AI می‌دهد و خروجی را اعتبارسنجی می‌کند',
+    steps: [
+      'مرورگر: فقط متن درخواست را می‌فرستد (بدون کلید API)',
+      'سرور برنامه: مجوز کاربر و Rate Limit را چک و Secret Key را اضافه می‌کند',
+      'مدل AI: پاسخ پیشنهادی را تولید می‌کند',
+      'اعتبارسنجی سرور: ساختار پاسخ پیش از نمایش بررسی می‌شود',
+    ],
+  },
+  'svg-db-tables': {
+    title: 'رابطه بین دو جدول نمونه customers و orders',
+    alt: 'جدول مشتریان با کلید اصلی id و جدول سفارش‌ها با کلید خارجی customer_id فقط با داده‌های ساختگی آموزشی',
+    steps: [
+      'جدول customers: شناسه یکتا (PK)، نام ساختگی، شهر',
+      'جدول orders: شناسه سفارش (PK)، کلید خارجی customer_id متصل به customers، نوع آرد و تعداد',
+    ],
+  },
+  'svg-agent-gate': {
+    title: 'گردش‌کار ایمن ایجنت گزارش شیفت با دروازه تایید انسانی',
+    alt: 'خواندن داده نمونه شیفت ← تحلیل و پیش‌نویس ← توقف اجباری پیش از هر ارسال یا تغییر واقعی برای تایید مدیر',
+    steps: [
+      '۱. ورودی محدود: فقط داده نمونه شیفت (خواندنی)',
+      '۲. ابزار تحلیل و تهیه پیش‌نویس گزارش',
+      '۳. دروازه توقف اجباری: بررسی و امضای انسانی پیش از هر اقدام بیرونی',
+    ],
+  },
+  'svg-dudly-runtime': {
+    title: 'تفکیک مسیر توسعه کد از مسیر اجرای روزمره کاربر و Migration',
+    alt: 'خط توسعه از Antigravity به GitHub و Vercel Build می‌رود؛ خط اجرای روزمره میان Browser، Next.js/Vercel و PostgreSQL/Supabase برقرار است و Migration مسیر جداگانه با Backup دارد',
+    steps: [
+      'مسیر توسعه کد: Antigravity ← شاخه Git ← GitHub PR ← Preview / Deploy',
+      'مسیر اجرای کاربر: مرورگر ↔ برنامه آنلاین (Next.js / Vercel) ↔ پایگاه داده (PostgreSQL / Supabase)',
+      'مسیر مستقل دیتابیس: فایل Migration در Git ≠ اجرا ← تست، Backup و تایید جداگانه',
+    ],
+  },
+};
+
+const meta = titles[diagramId] ?? {
+  title: 'نمودار مفهومی',
+  alt: 'نمودار مفهومی درس',
+  steps: [],
+};
+---
+
+<figure class="diagram-box" data-diagram-box={diagramId}>
+  <div class="diagram-head">
+    <strong>{meta.title}</strong>
+    <button
+      type="button"
+      class="btn btn-sm diagram-zoom-btn"
+      data-zoom-diagram={diagramId}
+      aria-label={`بزرگ‌نمایی نمودار ${meta.title}`}
+    >
+      <Icon name="zoom" size={16} />
+      <span>نمای بزرگ</span>
+    </button>
+  </div>
+
+  <div class="diagram-canvas" data-diagram-svg={diagramId} role="img" aria-label={meta.alt}>
+    {diagramId === 'svg-project-map' && (
+      <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="34" width="136" height="106" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="76" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-forest)">۱. مسئله</text>
+        <text x="76" y="90" text-anchor="middle" font-size="12" fill="var(--ink-primary)">نیاز کارخانه</text>
+        <text x="76" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">معیار پذیرش</text>
+
+        <path d="M148 87 H162" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="164" y="34" width="136" height="106" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="232" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-forest)">۲. معماری</text>
+        <text x="232" y="90" text-anchor="middle" font-size="12" fill="var(--ink-primary)">ایستا یا سرور؟</text>
+        <text x="232" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">انتخاب ساده</text>
+
+        <path d="M304 87 H318" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="320" y="34" width="136" height="106" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="388" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-forest)">۳. نمونه امن</text>
+        <text x="388" y="90" text-anchor="middle" font-size="12" fill="var(--ink-primary)">داده ساختگی</text>
+        <text x="388" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">تست محلی</text>
+
+        <path d="M460 87 H474" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="476" y="34" width="136" height="106" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="544" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-forest)">۴. بازبینی</text>
+        <text x="544" y="90" text-anchor="middle" font-size="12" fill="var(--ink-primary)">شاخه + Preview</text>
+        <text x="544" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">گزارش QA</text>
+
+        <path d="M616 87 H630" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="632" y="34" width="120" height="106" rx="10" fill="var(--accent-mint)" stroke="var(--accent-forest)" />
+        <text x="692" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-ink)">۵. انتشار</text>
+        <text x="692" y="90" text-anchor="middle" font-size="12" fill="var(--ink-primary)">تایید انسانی</text>
+        <text x="692" y="112" text-anchor="middle" font-size="11" fill="var(--accent-ink)">امنیت + پایش</text>
+      </svg>
+    )}
+
+    {diagramId === 'svg-url-anatomy' && (
+      <svg viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="24" width="688" height="58" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="360" y="59" text-anchor="middle" font-size="19" font-family="JetBrains Mono, monospace" fill="var(--ink-primary)" direction="ltr">https://factory-demo.example/orders/sample</text>
+
+        <rect x="70" y="102" width="140" height="50" rx="8" fill="var(--accent-mint)" stroke="var(--accent-forest)" />
+        <text x="140" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-ink)">پروتکل امن (HTTPS)</text>
+        <text x="140" y="142" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">ارتباط رمزنگاری‌شده</text>
+
+        <rect x="260" y="102" width="210" height="50" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+        <text x="365" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-primary)">نام دامنه (Domain)</text>
+        <text x="365" y="142" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">نشانی قابل‌خواندن میزبان</text>
+
+        <rect x="500" y="102" width="160" height="50" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+        <text x="580" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-primary)">مسیر صفحه (Path)</text>
+        <text x="580" y="142" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">بخش مشخص داخل سایت</text>
+      </svg>
+    )}
+
+    {diagramId === 'svg-web-architecture' && (
+      <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="34" width="165" height="118" rx="10" fill="var(--accent-mint)" stroke="var(--accent-forest)" />
+        <text x="96" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-ink)">Front-end</text>
+        <text x="96" y="88" text-anchor="middle" font-size="12" fill="var(--ink-primary)">مرورگر کاربر</text>
+        <text x="96" y="114" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">HTML · CSS · JS</text>
+
+        <path d="M184 82 H234 M234 106 H184" stroke="var(--accent-forest)" stroke-width="2" />
+        <text x="209" y="72" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Request</text>
+        <text x="209" y="126" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">Response</text>
+
+        <rect x="238" y="44" width="110" height="98" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="293" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink-primary)">API</text>
+        <text x="293" y="102" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">قرارداد JSON</text>
+        <text x="293" y="122" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">نه دیتابیس، نه AI</text>
+
+        <path d="M352 93 H396" stroke="var(--accent-forest)" stroke-width="2" />
+
+        <rect x="400" y="34" width="165" height="118" rx="10" fill="var(--status-info-bg)" stroke="var(--status-info)" />
+        <text x="482" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="var(--status-info)">Back-end</text>
+        <text x="482" y="88" text-anchor="middle" font-size="12" fill="var(--ink-primary)">سرور و منطق</text>
+        <text x="482" y="114" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">بررسی مجوز و کلیدها</text>
+
+        <path d="M569 93 H604" stroke="var(--status-warning)" stroke-width="2" />
+
+        <rect x="608" y="34" width="138" height="118" rx="10" fill="var(--status-warning-bg)" stroke="var(--status-warning)" />
+        <text x="677" y="64" text-anchor="middle" font-size="14" font-weight="700" fill="var(--status-warning)">Database</text>
+        <text x="677" y="88" text-anchor="middle" font-size="12" fill="var(--ink-primary)">ذخیره پایدار</text>
+        <text x="677" y="114" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">جدول سفارش و مشتری</text>
+      </svg>
+    )}
+
+    {diagramId === 'svg-dom-tree' && (
+      <svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg">
+        <rect x="285" y="16" width="150" height="44" rx="8" fill="var(--accent-mint)" stroke="var(--accent-forest)" />
+        <text x="360" y="43" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-ink)">body (ریشه صفحه)</text>
+
+        <path d="M360 60 V86 M190 86 H530 M190 86 V106 M530 86 V106" stroke="var(--border-strong)" stroke-width="2" fill="none" />
+
+        <rect x="95" y="106" width="190" height="46" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="190" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">form (فرم ثبت یا جستجو)</text>
+
+        <rect x="435" y="106" width="190" height="46" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="530" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">section.orders (فهرست)</text>
+
+        <path d="M190 152 V176 M530 152 V176" stroke="var(--border-strong)" stroke-width="2" />
+
+        <rect x="85" y="176" width="210" height="54" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+        <text x="190" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-primary)">button#submit-order</text>
+        <text x="190" y="218" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">شناسه یکتا + رویداد کلیک</text>
+
+        <rect x="415" y="176" width="230" height="54" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+        <text x="530" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-primary)">article.order-card</text>
+        <text x="530" y="218" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">کلاس قابل تکرار برای کارت‌ها</text>
+      </svg>
+    )}
+
+    {diagramId === 'svg-box-model' && (
+      <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="16" width="660" height="248" rx="12" fill="var(--status-warning-bg)" stroke="var(--status-warning)" stroke-dasharray="6 4" />
+        <text x="350" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--status-warning)">Margin (فاصله بیرونی با کارت‌های دیگر)</text>
+
+        <rect x="80" y="56" width="540" height="190" rx="10" fill="var(--ink-primary)" />
+        <text x="350" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg-surface)">Border (حاشیه و خط مرزی کارت)</text>
+
+        <rect x="115" y="92" width="470" height="136" rx="8" fill="var(--accent-mint)" />
+        <text x="350" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-ink)">Padding (فضای تنفس داخلی بین کادر و متن)</text>
+
+        <rect x="175" y="132" width="350" height="72" rx="6" fill="var(--bg-surface)" stroke="var(--accent-forest)" />
+        <text x="350" y="164" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink-primary)">Content (محتوای واقعی)</text>
+        <text x="350" y="186" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">مثلاً: سفارش ORD-4021 · ۱۲۰ کیسه آرد</text>
+      </svg>
+    )}
+
+    {diagramId === 'svg-stack-decision' && (
+      <svg viewBox="0 0 740 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="24" width="210" height="168" rx="10" fill="var(--accent-mint)" stroke="var(--accent-forest)" />
+        <text x="125" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-ink)">سطح ۱: صفحه ساده</text>
+        <text x="125" y="88" text-anchor="middle" font-size="12" fill="var(--ink-primary)">سایت معرفی / کاتالوگ</text>
+        <text x="125" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-forest)">HTML + CSS + JS سبک</text>
+        <text x="125" y="150" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">بدون نیاز به سرور یا دیتابیس</text>
+
+        <rect x="265" y="24" width="210" height="168" rx="10" fill="var(--status-info-bg)" stroke="var(--status-info)" />
+        <text x="370" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="var(--status-info)">سطح ۲: برنامه چندصفحه</text>
+        <text x="370" y="88" text-anchor="middle" font-size="12" fill="var(--ink-primary)">کتابچه / داشبورد نمونه</text>
+        <text x="370" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="var(--status-info)">Astro / Vite + React/Vue</text>
+        <text x="370" y="150" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">کامپوننت مشترک و Build سریع</text>
+
+        <rect x="510" y="24" width="210" height="168" rx="10" fill="var(--status-warning-bg)" stroke="var(--status-warning)" />
+        <text x="615" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="var(--status-warning)">سطح ۳: داده و حساب کاربری</text>
+        <text x="615" y="88" text-anchor="middle" font-size="12" fill="var(--ink-primary)">ثبت سفارش چندکاربره کارخانه</text>
+        <text x="615" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="var(--status-warning)">Next.js + سرور + DB/RLS</text>
+        <text x="615" y="150" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">کنترل دسترسی و امنیت کلیدها</text>
+      </svg>
+    )}
+
+    {diagramId === 'svg-git-three-versions' && (
+      <svg viewBox="0 0 740 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="34" width="160" height="110" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="94" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">۱. پوشه کاری</text>
+        <text x="94" y="90" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">تغییر روی دیسک</text>
+        <text x="94" y="116" text-anchor="middle" font-size="11" fill="var(--ink-muted)">هنوز ثبت نشده</text>
+
+        <path d="M178 89 H202" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="204" y="34" width="155" height="110" rx="10" fill="var(--status-info-bg)" stroke="var(--status-info)" />
+        <text x="281" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--status-info)">۲. Staging Area</text>
+        <text x="281" y="90" text-anchor="middle" font-size="11" fill="var(--ink-primary)">انتخاب با git add</text>
+        <text x="281" y="116" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">بررسی diff --cached</text>
+
+        <path d="M363 89 H387" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="389" y="34" width="160" height="110" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="469" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">۳. تاریخچه Git محلی</text>
+        <text x="469" y="90" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">ثبت با git commit</text>
+        <text x="469" y="116" text-anchor="middle" font-size="11" fill="var(--ink-muted)">فقط روی کامپیوتر شما</text>
+
+        <path d="M553 89 H577" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="579" y="34" width="146" height="110" rx="10" fill="var(--accent-mint)" stroke="var(--accent-forest)" />
+        <text x="652" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-ink)">۴. GitHub</text>
+        <text x="652" y="90" text-anchor="middle" font-size="11" fill="var(--ink-primary)">ارسال با git push</text>
+        <text x="652" y="116" text-anchor="middle" font-size="11" fill="var(--accent-ink)">قابل‌مشاهده در مخزن</text>
+      </svg>
+    )}
+
+    {diagramId === 'svg-dns-deploy-path' && (
+      <svg viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="32" width="185" height="106" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="108" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink-primary)">مرورگر کاربر</text>
+        <text x="108" y="96" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">تایپ آدرس سایت</text>
+
+        <path d="M206 85 H254" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="258" y="32" width="195" height="106" rx="10" fill="var(--status-info-bg)" stroke="var(--status-info)" />
+        <text x="355" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="var(--status-info)">DNS و گواهی HTTPS</text>
+        <text x="355" y="96" text-anchor="middle" font-size="11" fill="var(--ink-primary)">ترجمه نام دامنه به سرور</text>
+
+        <path d="M458 85 H506" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="510" y="32" width="194" height="106" rx="10" fill="var(--accent-mint)" stroke="var(--accent-forest)" />
+        <text x="607" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-ink)">سرویس Hosting</text>
+        <text x="607" y="96" text-anchor="middle" font-size="11" fill="var(--ink-primary)">تحویل خروجی Build نهایی</text>
+      </svg>
+    )}
+
+    {diagramId === 'svg-ai-api-proxy' && (
+      <svg viewBox="0 0 760 185" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="36" width="160" height="110" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="92" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">مرورگر کاربر</text>
+        <text x="92" y="94" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">متن درخواست شیفت</text>
+        <text x="92" y="118" text-anchor="middle" font-size="11" fill="var(--status-error)">بدون کلید محرمانه!</text>
+
+        <path d="M176 91 H208" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="212" y="24" width="215" height="134" rx="10" fill="var(--accent-mint)" stroke="var(--accent-forest)" />
+        <text x="319" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-ink)">سرور برنامه (Proxy ایمن)</text>
+        <text x="319" y="80" text-anchor="middle" font-size="11" fill="var(--ink-primary)">بررسی کاربر + Rate Limit</text>
+        <text x="319" y="104" text-anchor="middle" font-size="11" fill="var(--ink-primary)">افزودن Secret Key در محیط امن</text>
+        <text x="319" y="128" text-anchor="middle" font-size="11" fill="var(--accent-ink)">اعتبارسنجی خروجی پیش از نمایش</text>
+
+        <path d="M431 91 H470" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="474" y="36" width="130" height="110" rx="10" fill="var(--status-info-bg)" stroke="var(--status-info)" />
+        <text x="539" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--status-info)">AI Model API</text>
+        <text x="539" y="96" text-anchor="middle" font-size="11" fill="var(--ink-primary)">پردازش پاسخ احتمالی</text>
+
+        <path d="M608 91 H642" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="646" y="36" width="102" height="110" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+        <text x="697" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">نمایش امن</text>
+        <text x="697" y="98" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">در کارت صفحه</text>
+      </svg>
+    )}
+
+    {diagramId === 'svg-db-tables' && (
+      <svg viewBox="0 0 740 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="22" width="290" height="176" rx="10" fill="var(--bg-surface)" stroke="var(--accent-forest)" />
+        <rect x="20" y="22" width="290" height="38" rx="10" fill="var(--accent-mint)" />
+        <text x="165" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-ink)">جدول customers (داده نمونه)</text>
+        <text x="165" y="84" text-anchor="middle" font-size="12" fill="var(--ink-primary)">id (Primary Key) : CUST-01</text>
+        <text x="165" y="112" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">name: نانوایی سنگکی نمونه شرق</text>
+        <text x="165" y="140" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">city: تهران · tier: عمده</text>
+        <text x="165" y="172" text-anchor="middle" font-size="11" fill="var(--ink-muted)">هر مشتری فقط یک ردیف مرجع دارد</text>
+
+        <path d="M314 100 H406" stroke="var(--accent-forest)" stroke-width="2.5" />
+        <text x="360" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-forest)">Foreign Key</text>
+
+        <rect x="410" y="22" width="310" height="176" rx="10" fill="var(--bg-surface)" stroke="var(--status-info)" />
+        <rect x="410" y="22" width="310" height="38" rx="10" fill="var(--status-info-bg)" />
+        <text x="565" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="var(--status-info)">جدول orders (داده نمونه)</text>
+        <text x="565" y="84" text-anchor="middle" font-size="12" fill="var(--ink-primary)">id (Primary Key) : ORD-4021</text>
+        <text x="565" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-forest)">customer_id → CUST-01</text>
+        <text x="565" y="140" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">product: آرد سبوس‌دار · qty: 120</text>
+        <text x="565" y="172" text-anchor="middle" font-size="11" fill="var(--ink-muted)">ثبت سفارش برای مشتری نامعتبر مسدود می‌شود</text>
+      </svg>
+    )}
+
+    {diagramId === 'svg-agent-gate' && (
+      <svg viewBox="0 0 740 185" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="34" width="160" height="112" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="94" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">۱. ورودی نمونه</text>
+        <text x="94" y="92" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">گزارش شیفت صبح</text>
+        <text x="94" y="116" text-anchor="middle" font-size="11" fill="var(--ink-muted)">دسترسی: فقط خواندن</text>
+
+        <path d="M178 90 H206" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="210" y="34" width="175" height="112" rx="10" fill="var(--status-info-bg)" stroke="var(--status-info)" />
+        <text x="297" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="var(--status-info)">۲. تحلیل ایجنت</text>
+        <text x="297" y="92" text-anchor="middle" font-size="11" fill="var(--ink-primary)">تولید پیش‌نویس ساختاریافته</text>
+        <text x="297" y="116" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">همراه قید توقف ابهام</text>
+
+        <path d="M389 90 H417" stroke="var(--status-warning)" stroke-width="2" />
+        <rect x="421" y="24" width="165" height="132" rx="10" fill="var(--status-warning-bg)" stroke="var(--status-warning)" />
+        <text x="503" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--status-warning)">۳. ایستگاه توقف</text>
+        <text x="503" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-primary)">تایید انسانی اجباری</text>
+        <text x="503" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">بدون ارسال یا تغییر خودکار</text>
+
+        <path d="M590 90 H616" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="620" y="34" width="106" height="112" rx="10" fill="var(--accent-mint)" stroke="var(--accent-forest)" />
+        <text x="673" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-ink)">۴. اقدام مجاز</text>
+        <text x="673" y="98" text-anchor="middle" font-size="11" fill="var(--ink-primary)">پس از امضای مدیر</text>
+      </svg>
+    )}
+
+    {diagramId === 'svg-dudly-runtime' && (
+      <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="14" width="732" height="96" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
+        <text x="380" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">مسیر ۱ — توسعه و استقرار کد (زمان ساخت محصول)</text>
+        <text x="380" y="74" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">تصمیم مالک + Notion  ←  شاخه Antigravity  ←  GitHub PR + Review  ←  Vercel Preview / Production</text>
+
+        <rect x="14" y="132" width="732" height="122" rx="10" fill="var(--accent-mint)" stroke="var(--accent-forest)" />
+        <text x="380" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-ink)">مسیر ۲ — اجرای روزمره برنامه (کاربر زنده) + مسیر مستقل دیتابیس</text>
+
+        <rect x="34" y="172" width="200" height="64" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+        <text x="134" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">مرورگر کاربر</text>
+        <text x="134" y="218" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">درخواست و نمایش رابط</text>
+
+        <path d="M238 204 H276" stroke="var(--accent-forest)" stroke-width="2" />
+        <rect x="280" y="172" width="200" height="64" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+        <text x="380" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">Next.js · Vercel</text>
+        <text x="380" y="218" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">پردازش امن و اعتبارسنجی</text>
+
+        <path d="M484 204 H522" stroke="var(--status-warning)" stroke-width="2" />
+        <rect x="526" y="172" width="200" height="64" rx="8" fill="var(--status-warning-bg)" stroke="var(--status-warning)" />
+        <text x="626" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="var(--status-warning)">PostgreSQL · Supabase</text>
+        <text x="626" y="218" text-anchor="middle" font-size="11" fill="var(--ink-primary)">Migration و Backup مستقل (معماری هدف)</text>
+      </svg>
+    )}
+  </div>
+
+  {meta.steps.length > 0 && (
+    <details style="margin-top: 10px;">
+      <summary style="font-size: 0.875rem; color: var(--ink-muted); cursor: pointer;">شرح متنی نمودار (برای مطالعه سریع یا موبایل)</summary>
+      <ul style="margin: 8px 0 0; padding-inline-start: 20px; font-size: 0.9rem;">
+        {meta.steps.map((s) => <li>{s}</li>)}
+      </ul>
+    </details>
+  )}
+</figure>

@@ -1,0 +1,67 @@
+---
+import { BOOK_PARTS } from '../../data/parts';
+import { CHAPTERS } from '../../data/chapters';
+import { toFaDigits, withBase } from '../../utils/paths';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  activeSlug?: string;
+  idPrefix?: string;
+}
+
+const { activeSlug = '', idPrefix = 'side' } = Astro.props;
+const activeChapter = CHAPTERS.find((c) => c.slug === activeSlug);
+---
+
+<div class="toc-wrapper" data-toc-root={idPrefix}>
+  <div class="sidebar-progress">
+    <div class="sidebar-progress-row">
+      <span>پیشرفت محلی کتاب</span>
+      <strong data-read-summary>۰ از {toFaDigits(CHAPTERS.length)} فصل</strong>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="پیشرفت مطالعه فصل‌ها" aria-valuemin="0" aria-valuemax={CHAPTERS.length} aria-valuenow="0" data-read-progressbar>
+      <div class="progress-fill" data-read-fill></div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
+    <a href={withBase('executive-review/')} class="btn btn-sm btn-soft" style="flex: 1 1 auto;">مرور مدیریتی</a>
+    <a href={withBase('resources/')} class="btn btn-sm" style="flex: 1 1 auto;">۹۴ منبع</a>
+  </div>
+
+  <nav aria-label="فهرست فصل‌های کتابچه">
+    {BOOK_PARTS.map((part) => {
+      const partChapters = CHAPTERS.filter((c) => c.partId === part.id);
+      const isOpen = activeChapter ? activeChapter.partId === part.id : part.order === 1;
+      return (
+        <details class="toc-group" open={isOpen}>
+          <summary class="toc-group-summary">
+            <span>{part.title}</span>
+            <Icon name="chevron-down" size={16} />
+          </summary>
+          <ul class="toc-group-list">
+            {partChapters.map((ch) => {
+              const isCurrent = ch.slug === activeSlug;
+              return (
+                <li>
+                  <a
+                    href={withBase(`learn/${ch.slug}/`)}
+                    class={`toc-link ${isCurrent ? 'active' : ''}`}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    data-toc-chapter={ch.slug}
+                  >
+                    <span class="toc-num">{ch.numberFa}</span>
+                    <span>{ch.title}</span>
+                    <span class="toc-done-mark" data-done-badge={ch.slug} hidden title="مطالعه‌شده">
+                      <Icon name="check" size={14} />
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      );
+    })}
+  </nav>
+</div>
