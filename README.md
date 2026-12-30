@@ -54,6 +54,7 @@ AI-Information/
 - **ویرایش یا افزودن درس/فصل**: محتوای فصل‌ها داده‌محور است و در فایل‌های `src/content/chapters/part*.ts` نگهداری می‌شود؛ کامپوننت‌های نمایشی و سایدبار به‌صورت خودکار به‌روز می‌شوند.
 
 ## استقرار (Deploy)
-- برای میزبانی روی **GitHub Pages**، گردش‌کار `.github/workflows/deploy.yml` آماده است و هنگام ساخت، `SITE_BASE=/AI-Information/` را تنظیم می‌کند.
-- برای **Vercel** یا **Cloudflare Pages**، خروجی استاندارد `npm run build` و پوشه خروجی `dist/` کافی است.
+- نسخه عمومی روی **[Cloudflare Pages](https://ai-information-academy.pages.dev/)** میزبانی می‌شود. شاخه `main` با Git integration به Cloudflare متصل است و انتشار خودکار بعد از Push انجام می‌شود.
+- تنظیمات تولید Cloudflare: `NODE_VERSION=22.23.4`، `SITE_BASE=/`، `SITE_URL=https://ai-information-academy.pages.dev`، فرمان `npm run build` و پوشه خروجی `dist/`.
+- گردش‌کار `.github/workflows/deploy.yml` فقط اعتبارسنجی محتوا و Build را اجرا و Artifact را ذخیره می‌کند؛ GitHub Pages مقصد انتشار نیست. برای انتقال احتمالی به GitHub Pages در آینده، فرمان ساخت جداگانه همچنان در پروژه باقی مانده است.
 - تمام داده‌ها و مثال‌های کارخانه در این کتابچه ساختگی هستند. مستندات تکمیلی در پوشه [`docs/`](./docs/) موجود است.
