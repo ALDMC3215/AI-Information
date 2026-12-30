@@ -1,4 +1,4 @@
-name: Deploy AI Information to GitHub Pages
+name: Validate and Build AI Information
 
 on:
   push:
@@ -7,11 +7,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: ai-information-ci
   cancel-in-progress: true
 
 jobs:
@@ -24,7 +22,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.23.4
           cache: npm
 
       - name: Install dependencies
@@ -33,25 +31,16 @@ jobs:
       - name: Validate educational content and schemas
         run: npm run validate
 
-      - name: Build static site for GitHub Pages
+      - name: Build static site for Cloudflare Pages
         env:
-          SITE_BASE: /AI-Information/
-          SITE_URL: https://aldmc3215.github.io
+          SITE_BASE: /
+          SITE_URL: https://ai-information-academy.pages.dev
           ASTRO_TELEMETRY_DISABLED: "1"
         run: npm run build
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
         with:
+          name: ai-information-dist
           path: dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          if-no-files-found: error
