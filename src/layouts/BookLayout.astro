@@ -9,6 +9,7 @@ import SidebarToc from '../components/navigation/SidebarToc.astro';
 import SearchModal from '../components/navigation/SearchModal.astro';
 import DiagramZoomModal from '../components/visuals/DiagramZoomModal.astro';
 import Icon from '../components/common/Icon.astro';
+import { ALL_COURSE_LESSONS } from '../data/course-map';
 import { withBase } from '../utils/paths';
 
 interface Props {
@@ -16,6 +17,7 @@ interface Props {
   description: string;
   activeNav?: 'home' | 'learn' | 'resources' | 'glossary' | 'executive';
   activeSlug?: string;
+  activeLessonKey?: string;
   showSidebar?: boolean;
 }
 
@@ -24,12 +26,23 @@ const {
   description,
   activeNav = 'home',
   activeSlug = '',
+  activeLessonKey = '',
   showSidebar = true,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+
+const curriculumManifest = ALL_COURSE_LESSONS.map((n) => ({
+  key: n.lessonKey,
+  chapterSlug: n.chapter.slug,
+  lessonId: n.lesson.id,
+  partId: n.part.id,
+  number: n.lesson.number,
+  title: n.lesson.title.replace(/`/g, ''),
+  chapterTitle: `فصل ${n.chapter.numberFa}: ${n.chapter.title.replace(/`/g, '')}`,
+}));
 
 const fontFacesCss = `
 @font-face {
@@ -101,55 +114,61 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
 
     <div class={`book-shell ${showSidebar ? '' : 'no-sidebar'}`}>
       {showSidebar && (
-        <aside class="book-sidebar" aria-label="فهرست فصل‌ها و بخش‌ها">
-          <SidebarToc activeSlug={activeSlug} idPrefix="sidebar" />
+        <aside class="book-sidebar" aria-label="موقعیت در مسیر دوره و درس‌ها">
+          <SidebarToc activeSlug={activeSlug} activeLessonKey={activeLessonKey} idPrefix="sidebar" />
         </aside>
       )}
 
       <main id="main-content" class="main-column">
-        <div class="reading-sheet">
+        <div class={`reading-sheet ${showSidebar ? '' : 'reading-sheet--academy-home'}`}>
           <slot />
         </div>
       </main>
     </div>
 
-    {showSidebar && (
-      <div
-        class="drawer-backdrop"
-        id="mobile-toc-drawer"
-        role="dialog"
-        aria-modal="true"
-        aria-label="فهرست فصل‌های کتابچه"
-        hidden
-      >
-        <div class="drawer-panel">
-          <div class="modal-head">
-            <strong>فهرست ۱۹ فصل</strong>
-            <button type="button" class="icon-btn" data-close-drawer aria-label="بستن فهرست">
-              <Icon name="close" size={18} />
-            </button>
-          </div>
-          <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
-            <a href={withBase('')} class="btn btn-sm" style="flex: 1 1 auto;">خانه</a>
-            <a href={withBase('glossary/')} class="btn btn-sm" style="flex: 1 1 auto;">واژه‌نامه</a>
-          </div>
-          <SidebarToc activeSlug={activeSlug} idPrefix="drawer" />
+    <div
+      class="drawer-backdrop"
+      id="mobile-toc-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="فهرست مسیر یادگیری آکادمی"
+      hidden
+    >
+      <div class="drawer-panel">
+        <div class="modal-head">
+          <strong>مسیر یادگیری آکادمی</strong>
+          <button type="button" class="icon-btn" data-close-drawer aria-label="بستن فهرست">
+            <Icon name="close" size={18} />
+          </button>
         </div>
+        <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
+          <a href={withBase('')} class="btn btn-sm" style="flex: 1 1 auto;">نقشه دوره</a>
+          <a href={withBase('resources/')} class="btn btn-sm" style="flex: 1 1 auto;">۹۴ منبع</a>
+          <a href={withBase('glossary/')} class="btn btn-sm" style="flex: 1 1 auto;">واژه‌نامه</a>
+          <a href={withBase('executive-review/')} class="btn btn-sm" style="flex: 1 1 auto;">مرور مدیریتی</a>
+        </div>
+        <SidebarToc activeSlug={activeSlug} activeLessonKey={activeLessonKey} idPrefix="drawer" />
       </div>
-    )}
+    </div>
 
     <SearchModal />
     <DiagramZoomModal />
 
     <footer class="site-footer">
       <div>
-        <strong>AI Information</strong> · از ایده تا محصول با هوش مصنوعی · علی فرقانی | تهیه و آموزش
+        <strong>AI Information</strong> · آکادمی ساخت محصول با هوش مصنوعی · علی فرقانی | تهیه و آموزش
       </div>
       <div>
-        کتابچه آموزشی مستقل و ایستا · تمام داده‌های مثال کارخانه ساختگی هستند · بدون ردیابی و تبلیغ
+        پلتفرم آموزشی مستقل و ایستا · مثال‌های کارخانه ساختگی هستند · بدون ردیابی و تبلیغ
       </div>
     </footer>
 
+    <script
+      type="application/json"
+      id="academy-manifest-data"
+      data-base-url={base}
+      set:html={JSON.stringify(curriculumManifest)}
+    />
     <script>
       import '../scripts/shell';
       import '../scripts/demos';

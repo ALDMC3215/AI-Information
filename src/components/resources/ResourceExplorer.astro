@@ -120,7 +120,7 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
       ].join(' ').replace(/`/g, '');
       return (
         <article
-          class="res-card"
+          class="res-card card-lift"
           data-res-card
           data-source={item.sourceCategory}
           data-func={item.functionalCategory}
@@ -128,9 +128,9 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
           data-search-blob={searchBlob}
         >
           <div class="res-card-top">
-            <span class="badge" style="font-size: 0.8125rem;"><bdi dir="ltr">{item.sourceCategory}</bdi></span>
-            <span class="badge badge-level-start" style="font-size: 0.8125rem;">{item.functionalCategory}</span>
-            <span class="meta-text" style="margin-inline-start: auto; font-size: 0.8125rem;"><bdi dir="ltr">{item.domain}</bdi></span>
+            <span class="badge" style="font-size: 0.8rem;"><bdi dir="ltr">{item.sourceCategory}</bdi></span>
+            <span class="badge badge-level-start" style="font-size: 0.8rem;">{item.functionalCategory}</span>
+            <span class="res-domain-pill" style="margin-inline-start: auto;"><bdi dir="ltr">{item.domain}</bdi></span>
           </div>
 
           <h3 class="res-card-title">{item.shortTitle}</h3>
@@ -146,7 +146,7 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
           </dl>
 
           <div class="res-card-foot">
-            <span class={`badge ${item.url ? '' : 'badge-level-optional'}`} style="font-size: 0.8125rem;">
+            <span class={`status-pill ${item.url ? 'status-pill--success' : 'status-pill--warn'}`}>
               {item.linkStatusLabel}
             </span>
             {item.url ? (
@@ -154,7 +154,7 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-sm"
+                class="btn btn-sm btn-primary res-visit-btn"
               >
                 <span>مشاهده منبع عمومی</span>
                 <Icon name="external" size={14} />
@@ -188,6 +188,9 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
   }
   .res-search-input {
     flex: 1 1 280px;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
     min-height: 44px;
     padding: 8px 14px;
     border: 1px solid var(--border-strong);
@@ -218,7 +221,8 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
   .res-card {
     background: var(--bg-surface);
     border: 1px solid var(--border-functional);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
     padding: 16px;
     display: flex;
     flex-direction: column;
@@ -233,6 +237,16 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+    padding: 8px 10px;
+    border-radius: max(6px, calc(var(--radius-lg) - 8px));
+    background: var(--bg-inset);
+    border: 1px solid var(--border-soft);
+  }
+  .res-domain-pill {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+    overflow-wrap: anywhere;
   }
   .res-card-title {
     font-size: 1.05rem;
@@ -268,6 +282,8 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
   }
   .res-meta-list dd {
     margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
     color: var(--ink-secondary);
   }
   .res-card-foot {
@@ -279,6 +295,9 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
     justify-content: space-between;
     gap: 8px;
     border-block-start: 1px solid var(--border-functional);
+  }
+  .res-card-foot .status-pill {
+    border-radius: 12px;
   }
   @media (max-width: 820px) {
     .res-grid {

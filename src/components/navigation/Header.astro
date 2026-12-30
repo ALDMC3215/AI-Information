@@ -7,50 +7,68 @@ interface Props {
   hasSidebar?: boolean;
 }
 
-const { activeNav = 'home', hasSidebar = false } = Astro.props;
+const { activeNav = 'home' } = Astro.props;
 ---
 
 <header class="site-header">
   <div class="header-inner">
     <div class="brand-group">
-      {hasSidebar && (
-        <button
-          type="button"
-          class="icon-btn mobile-only"
-          data-open-drawer
-          aria-label="باز کردن فهرست فصل‌ها"
-          aria-expanded="false"
-          aria-controls="mobile-toc-drawer"
-        >
-          <Icon name="menu" size={20} />
-        </button>
-      )}
+      <button
+        type="button"
+        class="icon-btn mobile-only"
+        data-open-drawer
+        aria-label="باز کردن فهرست مسیر دوره"
+        aria-expanded="false"
+        aria-controls="mobile-toc-drawer"
+      >
+        <Icon name="menu" size={20} />
+      </button>
+
       <a href={withBase('')} class="brand-link">
         <img src={withBase('favicon.svg')} alt="" width="30" height="30" />
         <span class="brand-title">
           <strong>AI Information</strong>
-          <span>از ایده تا محصول با هوش مصنوعی</span>
+          <span>آکادمی ساخت محصول با هوش مصنوعی</span>
         </span>
       </a>
     </div>
 
-    <nav class="header-nav" aria-label="ناوبری اصلی کتابچه">
-      <a href={withBase('')} class="nav-link" aria-current={activeNav === 'home' ? 'page' : undefined}>خانه</a>
-      <a href={withBase('learn/00-start/')} class="nav-link" aria-current={activeNav === 'learn' ? 'page' : undefined}>مطالعه از فصل ۰</a>
-      <a href={withBase('executive-review/')} class="nav-link" aria-current={activeNav === 'executive' ? 'page' : undefined}>مرور مدیریتی و قالب‌ها</a>
-      <a href={withBase('resources/')} class="nav-link" aria-current={activeNav === 'resources' ? 'page' : undefined}>کتابخانه ۹۴ منبع</a>
-      <a href={withBase('glossary/')} class="nav-link" aria-current={activeNav === 'glossary' ? 'page' : undefined}>واژه‌نامه</a>
+    <nav class="header-nav" aria-label="ناوبری آکادمی">
+      <a href={withBase('')} class="nav-link" aria-current={activeNav === 'home' ? 'page' : undefined}>
+        مسیر دوره
+      </a>
+      <a
+        href={withBase('learn/00-start/what-is-vibe-coding/')}
+        class="nav-link"
+        data-header-continue-link
+        aria-current={activeNav === 'learn' ? 'page' : undefined}
+      >
+        شروع درس‌ها
+      </a>
+
+      <span class="header-nav-sep" aria-hidden="true"></span>
+
+      <a href={withBase('resources/')} class="nav-link nav-link--utility" aria-current={activeNav === 'resources' ? 'page' : undefined}>
+        منابع (۹۴)
+      </a>
+      <a href={withBase('glossary/')} class="nav-link nav-link--utility" aria-current={activeNav === 'glossary' ? 'page' : undefined}>
+        واژه‌نامه
+      </a>
+      <a href={withBase('executive-review/')} class="nav-link nav-link--utility" aria-current={activeNav === 'executive' ? 'page' : undefined}>
+        مرور مدیریتی
+      </a>
     </nav>
 
     <div class="header-actions">
       <button
         type="button"
-        class="icon-btn"
+        class="icon-btn icon-btn-search"
         data-open-search
-        aria-label="جستجو در فصل‌ها، واژه‌نامه و ۹۴ منبع"
+        aria-label="جستجو در درس‌ها، واژه‌نامه و ۹۴ منبع"
       >
         <Icon name="search" size={18} />
         <span class="btn-label-hide-xs">جستجو</span>
+        <kbd class="kbd-chip" dir="ltr" aria-hidden="true">Ctrl+K</kbd>
       </button>
 
       <button

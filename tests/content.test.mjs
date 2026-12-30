@@ -67,14 +67,30 @@ test('All built HTML files in dist/ have zero unrendered literal backticks insid
     }
   };
   walk(distDir);
-  assert.equal(htmlFiles.length, 24);
+  assert.equal(htmlFiles.length, 97);
   for (const f of htmlFiles) {
     const html = fs.readFileSync(f, 'utf8');
-    const withoutCodeOrScripts = html
+    const visibleProse = html
       .replace(/<script[\s\S]*?<\/script>/gi, '')
       .replace(/<style[\s\S]*?<\/style>/gi, '')
       .replace(/<pre[\s\S]*?<\/pre>/gi, '')
-      .replace(/<code[\s\S]*?<\/code>/gi, '');
-    assert.ok(!withoutCodeOrScripts.includes('`'), `Unrendered backtick in prose of ${path.relative(distDir, f)}`);
+      .replace(/<code[\s\S]*?<\/code>/gi, '')
+      .replace(/<[^>]+>/g, ' ');
+    assert.ok(!visibleProse.includes('`'), `Unrendered backtick in prose of ${path.relative(distDir, f)}`);
+  }
+});
+
+test('Generated dist/ contains standalone pages for lesson 0.1, lesson 14.3, lesson 18.2 and all 5 modules', () => {
+  const distDir = path.join(process.cwd(), 'dist');
+  if (!fs.existsSync(distDir)) return;
+  const requiredPaths = [
+    path.join('learn', '00-start', 'what-is-vibe-coding', 'index.html'),
+    path.join('learn', '14-ai-agents-workflows', 'shift-agent-and-human-gate', 'index.html'),
+    path.join('learn', '18-resources-and-roadmap', 'cheatsheet-projects-and-next-steps', 'index.html'),
+    path.join('modules', 'part-1', 'index.html'),
+    path.join('modules', 'part-5', 'index.html'),
+  ];
+  for (const p of requiredPaths) {
+    assert.ok(fs.existsSync(path.join(distDir, p)), `Missing expected Academy route in dist/: ${p}`);
   }
 });

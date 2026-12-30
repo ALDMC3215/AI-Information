@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
 
 const rawBase =
   process.env.SITE_BASE ??
@@ -11,6 +12,7 @@ export default defineConfig({
   base: normalizedBase,
   trailingSlash: 'always',
   output: 'static',
+  integrations: [react()],
   build: {
     format: 'directory',
   },

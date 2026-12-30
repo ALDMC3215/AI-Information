@@ -1,0 +1,195 @@
+---
+import BookLayout from '../../../layouts/BookLayout.astro';
+import LessonView from '../../../components/book/LessonView.astro';
+import LessonQuiz from '../../../components/interactive/LessonQuiz';
+import RichText from '../../../components/common/RichText.astro';
+import Icon from '../../../components/common/Icon.astro';
+import {
+  ALL_COURSE_LESSONS,
+  getAdjacentCourseLessons,
+  getNextModulePart,
+  getModuleOrderedLessons,
+  type CourseLessonNode,
+} from '../../../data/course-map';
+import { getLessonQuiz } from '../../../data/lesson-quizzes';
+import { GLOSSARY_ENTRIES } from '../../../data/glossary';
+import { toFaDigits, withBase } from '../../../utils/paths';
+
+export function getStaticPaths() {
+  return ALL_COURSE_LESSONS.map((node) => ({
+    params: {
+      chapterSlug: node.chapter.slug,
+      lessonSlug: node.lesson.id,
+    },
+    props: { node },
+  }));
+}
+
+interface Props {
+  node: CourseLessonNode;
+}
+
+const { node } = Astro.props;
+const { chapter, lesson, part, moduleMeta, lessonKey, globalIndex } = node;
+const { prev, next } = getAdjacentCourseLessons(lessonKey);
+const questions = getLessonQuiz(lesson.id);
+const relatedGlossary = GLOSSARY_ENTRIES.filter((g) => chapter.glossaryTerms.includes(g.id));
+
+const nextPart = node.isLastOfModule ? getNextModulePart(part.id) : null;
+const nextModFirst = nextPart ? getModuleOrderedLessons(nextPart.id)[0] : undefined;
+
+const nextLessonTarget = next
+  ? {
+      href: withBase(`learn/${next.chapter.slug}/${next.lesson.id}/`),
+      number: next.lesson.number,
+      title: next.lesson.title,
+      chapterTitle: `فصل ${next.chapter.numberFa}: ${next.chapter.title}`,
+    }
+  : null;
+
+const moduleFinishTarget = node.isLastOfModule
+  ? {
+      summaryHref: withBase(`modules/${part.id}/`),
+      moduleNumberFa: moduleMeta.numberFa,
+      moduleTitle: moduleMeta.shortTitle,
+      nextModuleHref: nextModFirst
+        ? withBase(`learn/${nextModFirst.chapter.slug}/${nextModFirst.lesson.id}/`)
+        : undefined,
+      nextModuleTitle: nextPart?.title,
+    }
+  : null;
+
+const levelClass =
+  chapter.level === 'شروع'
+    ? 'badge-level-start'
+    : chapter.level === 'کاربردی'
+      ? 'badge-level-practical'
+      : 'badge-level-optional';
+
+const estLessonMinutes = Math.max(3, Math.round(chapter.readingMinutes / Math.max(1, chapter.lessons.length)));
+const plainText = (s: string) => s.replace(/`/g, '');
+const cleanDesc = plainText(lesson.question);
+---
+
+<BookLayout
+  title={`درس ${lesson.number}: ${plainText(lesson.title)} | AI Information`}
+  description={cleanDesc}
+  activeNav="learn"
+  activeSlug={chapter.slug}
+  activeLessonKey={lessonKey}
+  showSidebar={true}
+>
+  <article aria-labelledby="single-lesson-title" data-lesson-article={lessonKey}>
+    <nav class="breadcrumb-nav" aria-label="مسیر درس در آکادمی">
+      <a href={withBase('')}>مسیر دوره</a>
+      <span aria-hidden="true">/</span>
+      <a href={withBase(`modules/${part.id}/`)}>ماژول {moduleMeta.numberFa}</a>
+      <span aria-hidden="true">/</span>
+      <a href={withBase(`learn/${chapter.slug}/`)}>فصل {chapter.numberFa}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">درس {lesson.number}</span>
+    </nav>
+
+    <header class="reading-measure single-lesson-header">
+      <div class="lesson-top-meta">
+        <span class="status-pill status-pill--info" data-active-lesson-pill={lessonKey}>در حال مطالعه</span>
+        <span class={`badge ${levelClass}`}>{chapter.level}</span>
+        <span class="meta-text">
+          گام {toFaDigits(globalIndex + 1)} از {toFaDigits(ALL_COURSE_LESSONS.length)} · حدود {toFaDigits(estLessonMinutes)} دقیقه مطالعه
+        </span>
+      </div>
+
+      <h1 id="single-lesson-title" style="margin-top: 10px;">
+        <span style="color: var(--accent-forest); font-weight: 800;">{lesson.number} · </span>
+        <RichText text={lesson.title} />
+      </h1>
+
+      <p class="single-lesson-goal">
+        <strong>هدف یادگیری:</strong> <RichText text={lesson.question} />
+      </p>
+
+      <p class="meta-text" style="margin-top: 8px;">
+        <strong>پیش‌نیاز فصل:</strong> {chapter.prerequisite}
+      </p>
+    </header>
+
+    <LessonView lesson={lesson} standalone={true} />
+
+    {relatedGlossary.length > 0 && (
+      <aside class="editorial-glossary-strip prose-block" aria-label="واژه‌های مرتبط این درس">
+        <span class="meta-text" style="font-weight: 700;">واژه‌های مرتبط در این بخش:</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          {relatedGlossary.slice(0, 6).map((g) => (
+            <a href={`${withBase('glossary/')}#${g.id}`} class="btn btn-sm">
+              <bdi dir="ltr">{g.termEn}</bdi>
+            </a>
+          ))}
+        </div>
+      </aside>
+    )}
+
+    <LessonQuiz
+      lessonKey={lessonKey}
+      lessonNumber={lesson.number}
+      lessonTitle={lesson.title}
+      questions={questions}
+      nextLesson={nextLessonTarget}
+      moduleFinish={moduleFinishTarget}
+      completionFallbackHref={withBase('modules/part-5/')}
+      client:idle
+    />
+
+    <nav class="chapter-pager" aria-label="جابه جایی بین درس قبلی و بعدی">
+      {prev ? (
+        <a href={withBase(`learn/${prev.chapter.slug}/${prev.lesson.id}/`)} class="pager-link">
+          <span class="meta-text" style="display: inline-flex; align-items: center; gap: 6px;">
+            <Icon name="arrow-right" size={15} />
+            <span>درس قبلی</span>
+          </span>
+          <strong>{prev.lesson.number} · <RichText text={prev.lesson.title} /></strong>
+        </a>
+      ) : (
+        <a href={withBase('')} class="pager-link">
+          <span class="meta-text" style="display: inline-flex; align-items: center; gap: 6px;">
+            <Icon name="arrow-right" size={15} />
+            <span>نقطه آغاز</span>
+          </span>
+          <strong>صفحه اول و نقشه کل آکادمی</strong>
+        </a>
+      )}
+
+      {next ? (
+        <a href={withBase(`learn/${next.chapter.slug}/${next.lesson.id}/`)} class="pager-link" style="text-align: end; align-items: flex-end;">
+          <span class="meta-text" style="display: inline-flex; align-items: center; gap: 6px;">
+            <span>درس بعدی</span>
+            <Icon name="arrow-left" size={15} />
+          </span>
+          <strong>{next.lesson.number} · <RichText text={next.lesson.title} /></strong>
+        </a>
+      ) : (
+        <a href={withBase(`modules/${part.id}/`)} class="pager-link" style="text-align: end; align-items: flex-end;">
+          <span class="meta-text" style="display: inline-flex; align-items: center; gap: 6px;">
+            <span>مرور پایان ماژول</span>
+            <Icon name="arrow-left" size={15} />
+          </span>
+          <strong>دستاوردهای ماژول {moduleMeta.numberFa} و نقشه ادامه</strong>
+        </a>
+      )}
+    </nav>
+  </article>
+</BookLayout>
+
+<script define:vars={{ lessonKey }}>
+  (function () {
+    var article = document.querySelector('[data-lesson-article="' + lessonKey + '"]');
+    var quizEl = document.getElementById('lesson-assessment');
+    if (!article || !quizEl || typeof IntersectionObserver === 'undefined') return;
+    var obs = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        window.dispatchEvent(new CustomEvent('ai-lesson-reached-assessment', { detail: { lessonKey: lessonKey } }));
+        obs.disconnect();
+      }
+    }, { threshold: 0.15 });
+    obs.observe(quizEl);
+  })();
+</script>

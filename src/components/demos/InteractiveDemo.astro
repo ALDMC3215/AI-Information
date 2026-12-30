@@ -2,6 +2,7 @@
 import Icon from '../common/Icon.astro';
 import RichText from '../common/RichText.astro';
 import ResourceExplorer from '../resources/ResourceExplorer.astro';
+import AgentApprovalShowcase from '../interactive/AgentApprovalShowcase';
 
 interface Props {
   demoId: string;
@@ -101,12 +102,23 @@ const info = demoMeta[demoId];
 
 {demoId === 'demo-20' ? (
   <ResourceExplorer compact={true} />
+) : demoId === 'demo-16' ? (
+  <section class="demo-box" aria-label={info?.title ?? 'دموی تعاملی تایید ایجنت'}>
+    <div class="demo-head">
+      <div>
+        <strong style="display: block;">{info?.title ?? demoId}</strong>
+        <span class="meta-text">پیش از کلیک: ببینید چطور ایجنت روی اقدام حساس متوقف می‌شود تا اجازه شفاف مدیر را بگیرد (شبیه‌سازی امن).</span>
+      </div>
+      <span class="badge badge-demo">دروازه تأیید انسانی · شبیه‌سازی امن</span>
+    </div>
+    <AgentApprovalShowcase client:visible />
+  </section>
 ) : (
   <section class="demo-box" data-demo-root={demoId} aria-label={info?.title ?? 'دموی تعاملی'}>
     <div class="demo-head">
       <div>
         <strong style="display: block;">{info?.title ?? demoId}</strong>
-        <span class="meta-text">این یک شبیه‌سازی آموزشی با داده نمونه است و تغییری در سیستم واقعی ایجاد نمی‌کند.</span>
+        <span class="meta-text">پیش از آزمایش ببینید: {info?.fallbackSummary ? <RichText text={info.fallbackSummary} /> : 'شبیه‌سازی امن بدون تغییر در سیستم واقعی.'}</span>
       </div>
       <div style="display: flex; align-items: center; gap: 8px;">
         <span class="badge badge-demo">شبیه‌سازی امن</span>
@@ -124,7 +136,7 @@ const info = demoMeta[demoId];
     </div>
 
     <div class="demo-why" data-demo-why={demoId} aria-live="polite">
-      <strong>چرا؟</strong> {info?.fallbackSummary ? <RichText text={info.fallbackSummary} /> : null}
+      <strong>پشت صحنه و معنای واقعی:</strong> {info?.fallbackSummary ? <RichText text={info.fallbackSummary} /> : null}
     </div>
   </section>
 )}

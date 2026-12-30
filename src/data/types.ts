@@ -70,6 +70,17 @@ export interface QuizQuestion {
   options: string[];
   answerIndex: number;
   explanation: string;
+  optionFeedback?: string[];
+}
+
+export interface ModuleMeta {
+  partId: string;
+  numberFa: string;
+  shortTitle: string;
+  tagline: string;
+  outcomeSummary: string;
+  skillsGained: string[];
+  nextModulePrompt: string;
 }
 
 export interface ChapterData {

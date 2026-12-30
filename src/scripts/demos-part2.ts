@@ -13,19 +13,28 @@ export const DEMO_BUILDERS_PART_2: Record<string, (ctx: DemoContext) => void> = 
       );
       ctx.stage.textContent = '';
       const branches = el('div', { style: 'display:grid; gap:8px;' },
-        el('div', { style: 'padding:10px 12px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-paper);' },
-          el('strong', {}, 'شاخه main: '),
-          decision === 'merged' ? 'Commitهای قبلی + ادغام تغییر تاییدشده "Improve card spacing"' : 'نسخه پایدار بدون دستکاری'),
-        el('div', { style: 'padding:10px 12px; border-radius:8px; border:1px solid var(--accent-forest); background:var(--accent-mint);' },
-          el('strong', {}, 'شاخه کاری fix/dashboard-ui: '),
-          decision === 'changes' ? 'برگشت به شاخه برای اصلاح فاصله در موبایل ۳۹۰px' : decision === 'merged' ? 'ادغام در main انجام شد' : 'PR شماره #۱۲ باز و آماده بازبینی است'),
+        el('div', { style: 'padding:10px 12px; border-radius:10px; border:1px solid var(--border-strong); background:var(--bg-inset); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;' },
+          el('div', {}, el('strong', {}, 'شاخه main: '),
+            decision === 'merged' ? 'Commitهای قبلی + ادغام تغییر تاییدشده "Improve card spacing"' : 'نسخه پایدار بدون دستکاری'),
+          el('span', { class: decision === 'merged' ? 'status-pill status-pill--success' : 'status-pill status-pill--info' },
+            decision === 'merged' ? 'ادغام شد (Merged)' : 'پایدار و محافظت‌شده')),
+        el('div', { style: 'padding:10px 12px; border-radius:10px; border:1px solid var(--accent-forest); background:var(--accent-mint); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;' },
+          el('div', {}, el('strong', {}, 'شاخه کاری fix/dashboard-ui: '),
+            decision === 'changes' ? 'برگشت به شاخه برای اصلاح فاصله در موبایل ۳۹۰px' : decision === 'merged' ? 'ادغام در main انجام شد' : 'PR شماره #۱۲ باز و آماده بازبینی است'),
+          el('span', { class: decision === 'changes' ? 'status-pill status-pill--warn' : decision === 'merged' ? 'status-pill status-pill--success' : 'status-pill status-pill--info' },
+            decision === 'changes' ? 'نیازمند اصلاح' : decision === 'merged' ? 'بسته و ادغام‌شده' : 'در انتظار بازبینی PR #12')),
       );
       ctx.stage.append(branches);
       if (showDiff) {
+        const tbl = el('table', { class: 'diff-table', style: 'margin-top:10px;' });
+        tbl.append(
+          el('tr', { class: 'diff-row-del' }, el('td', { style: 'width:32px; opacity:0.75;' }, '- ۱۲'), el('td', {}, '.dashboard-grid { gap: 8px; }')),
+          el('tr', { class: 'diff-row-add' }, el('td', { style: 'width:32px; opacity:0.75;' }, '+ ۱۲'), el('td', {}, '.dashboard-grid { gap: 24px; }')),
+        );
         ctx.stage.append(
-          el('div', { class: 'code-panel', style: 'margin-top:10px;' },
-            el('div', { class: 'code-panel-bar' }, el('span', {}, 'تفاوت ۲ خطی فایل src/styles/cards.css')),
-            el('pre', {}, '- .dashboard-grid { gap: 8px; }\n+ .dashboard-grid { gap: 24px; }'),
+          el('div', { style: 'margin-top:10px;' },
+            el('div', { class: 'meta-text', style: 'font-size:0.82rem; margin-bottom:4px; font-weight:700;' }, 'تفاوت ۲ خطی فایل src/styles/cards.css (DiffTable):'),
+            tbl,
           ),
         );
       }
@@ -75,9 +84,13 @@ export const DEMO_BUILDERS_PART_2: Record<string, (ctx: DemoContext) => void> = 
       (Object.keys(states) as Key[]).forEach((k) => ctx.controls.append(makeBtn(states[k].label, cur === k, () => { cur = k; render(); })));
       const s = states[cur];
       ctx.stage.textContent = '';
+      const pillCls = cur === 'failed' ? 'status-pill status-pill--error' : cur === 'preview' ? 'status-pill status-pill--info' : 'status-pill status-pill--success';
       ctx.stage.append(
         el('div', { class: s.cls, style: 'padding:12px;' },
-          el('strong', {}, s.badge),
+          el('div', { style: 'display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;' },
+            el('strong', {}, s.badge),
+            el('span', { class: pillCls }, cur === 'failed' ? 'متوقف با خطا' : cur === 'preview' ? 'محیط Preview مجزا' : 'نسخه زنده Production'),
+          ),
           el('p', { style: 'margin-top:6px;' }, 'آدرس خروجی: ', el('bdi', { dir: 'ltr' }, s.url)),
         ),
         el('div', { class: 'code-panel', style: 'margin-top:10px;' },
@@ -106,6 +119,10 @@ export const DEMO_BUILDERS_PART_2: Record<string, (ctx: DemoContext) => void> = 
       const it = items[code];
       ctx.stage.textContent = '';
       ctx.stage.append(
+        el('div', { style: 'display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;' },
+          el('strong', {}, 'وضعیت پاسخ شبیه‌سازی‌شده:'),
+          el('span', { class: code === '200' ? 'status-pill status-pill--success' : code === '429' ? 'status-pill status-pill--warn' : 'status-pill status-pill--error' }, `HTTP ${code}`),
+        ),
         el('div', { class: 'code-panel' },
           el('div', { class: 'code-panel-bar' }, el('span', {}, `HTTP Status: ${code} (پاسخ شبیه‌سازی‌شده)`)),
           el('pre', {}, it.json),

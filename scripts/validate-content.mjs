@@ -62,7 +62,7 @@ function walkFiles(dir) {
     }
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) results.push(...walkFiles(full));
-    else if (/\.(ts|astro|json|mjs|md|css)$/.test(entry.name)) results.push(full);
+    else if (/\.(ts|tsx|astro|json|mjs|md|css)$/.test(entry.name)) results.push(full);
   }
   return results;
 }
@@ -107,6 +107,21 @@ for (let i = 1; i <= 20; i++) {
   assert.ok(demoIdsFound.has(id), `Missing required demo ${id} in chapters`);
 }
 
+// 4. Verify all 68 lessons have dedicated per-lesson assessments in lesson-quizzes-part*.ts
+const lessonIdsFound = new Set();
+for (const f of chapterFiles) {
+  const src = fs.readFileSync(path.join(chapterDir, f), 'utf8');
+  for (const m of src.matchAll(/\n\s+id:\s*'([^']+)',\s*\n\s+number:\s*'([^']+)',/g)) {
+    lessonIdsFound.add(m[1]);
+  }
+}
+const quizSrc1 = fs.readFileSync(path.join(root, 'src', 'data', 'lesson-quizzes-part1.ts'), 'utf8');
+const quizSrc2 = fs.readFileSync(path.join(root, 'src', 'data', 'lesson-quizzes-part2.ts'), 'utf8');
+const combinedQuizSrc = quizSrc1 + '\n' + quizSrc2;
+for (const lid of lessonIdsFound) {
+  assert.ok(combinedQuizSrc.includes(`'${lid}':`), `Missing per-lesson assessment for lesson ${lid}`);
+}
+
 console.log(
-  `validate-content OK: 19 chapters (0..18), ${lessonMatches} lessons, ${demoIdsFound.size} demos, ${resources.length} resources (${resources.filter((r) => r.url).length} public clickable)`
+  `validate-content OK: 19 chapters (0..18), ${lessonMatches} lessons, ${demoIdsFound.size} demos, ${lessonIdsFound.size} lesson quizzes, ${resources.length} resources (${resources.filter((r) => r.url).length} public clickable)`
 );

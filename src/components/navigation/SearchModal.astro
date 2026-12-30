@@ -21,7 +21,7 @@ const searchIndex = [
       kind: 'درس مستقیم',
       title: `${l.number} · ${l.title}`,
       subtitle: `در فصل ${ch.numberFa} (${ch.title}) — ${l.question}`,
-      url: `${withBase(`learn/${ch.slug}/`)}#${l.id}`,
+      url: withBase(`learn/${ch.slug}/${l.id}/`),
       blob: `${l.number} ${l.title} ${l.question} ${(l.shortDefinitions ?? []).map((d) => `${d.term} ${d.summary}`).join(' ')}`,
     }))
   ),

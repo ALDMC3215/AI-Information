@@ -1,5 +1,14 @@
 import { matchesSearch } from '../utils/normalize-fa';
 import { toFaDigits } from '../utils/paths';
+import {
+  computeCourseRecommendation,
+  getLessonStatus,
+  getStatusMeta,
+  loadAcademyProgress,
+  markLessonReadyForAssessment,
+  PROGRESS_EVENT,
+  type CompactLessonRef,
+} from '../utils/academy-progress';
 
 interface SearchEntry {
   kind: string;
@@ -11,7 +20,6 @@ interface SearchEntry {
 
 const THEME_KEY = 'ai-info-theme-v1';
 const FONT_KEY = 'ai-info-font-v1';
-const PROGRESS_KEY = 'ai-info-read-chapters-v1';
 
 function getFocusable(container: HTMLElement): HTMLElement[] {
   return Array.from(
@@ -130,51 +138,153 @@ function initScrollProgress(): void {
   update();
 }
 
-function initLocalReadProgress(): void {
-  const readSet = new Set<string>();
-  try {
-    const parsed = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '[]');
-    if (Array.isArray(parsed)) parsed.forEach((s) => typeof s === 'string' && readSet.add(s));
-  } catch {}
+function initAcademyProgressSync(): void {
+  const manifestEl = document.getElementById('academy-manifest-data');
+  if (!manifestEl) return;
 
-  const syncUI = () => {
-    const total = 19;
-    const count = readSet.size;
+  let manifest: CompactLessonRef[] = [];
+  try {
+    manifest = JSON.parse(manifestEl.textContent || '[]');
+  } catch {}
+  if (!Array.isArray(manifest) || manifest.length === 0) return;
+
+  const rawBase = manifestEl.getAttribute('data-base-url') || '/';
+  const baseUrl = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+  const syncAll = () => {
+    const state = loadAcademyProgress();
+    const rec = computeCourseRecommendation(manifest, state);
+
     document.querySelectorAll<HTMLElement>('[data-read-summary]').forEach((el) => {
-      el.textContent = `${toFaDigits(count)} از ${toFaDigits(total)} فصل`;
+      el.textContent = `${toFaDigits(rec.completedCount)} از ${toFaDigits(rec.totalCount)} درس`;
     });
+
     document.querySelectorAll<HTMLElement>('[data-read-fill]').forEach((el) => {
-      el.style.width = `${Math.round((count / total) * 100)}%`;
+      el.style.width = `${rec.percent}%`;
     });
+
     document.querySelectorAll<HTMLElement>('[data-read-progressbar]').forEach((el) => {
-      el.setAttribute('aria-valuenow', String(count));
+      el.setAttribute('aria-valuemax', String(rec.totalCount));
+      el.setAttribute('aria-valuenow', String(rec.completedCount));
     });
-    document.querySelectorAll<HTMLElement>('[data-done-badge]').forEach((badge) => {
-      const slug = badge.dataset.doneBadge ?? '';
-      badge.hidden = !readSet.has(slug);
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-header-continue-link]').forEach((a) => {
+      if (rec.isAllComplete) {
+        a.href = `${baseUrl}modules/part-5/`;
+        a.textContent = 'مرور دوره';
+      } else if (rec.hasProgress) {
+        a.href = `${baseUrl}learn/${rec.targetLesson.chapterSlug}/${rec.targetLesson.lessonId}/`;
+        a.textContent = `ادامه: درس ${rec.targetLesson.number}`;
+      } else {
+        a.href = `${baseUrl}learn/${rec.targetLesson.chapterSlug}/${rec.targetLesson.lessonId}/`;
+        a.textContent = 'شروع درس‌ها';
+      }
     });
-    document.querySelectorAll<HTMLButtonElement>('[data-mark-read]').forEach((btn) => {
-      const slug = btn.dataset.markRead ?? '';
-      const isDone = readSet.has(slug);
-      btn.setAttribute('aria-pressed', String(isDone));
-      btn.classList.toggle('btn-soft', isDone);
-      const label = btn.querySelector<HTMLElement>('[data-mark-label]');
-      if (label) label.textContent = isDone ? 'به‌عنوان مطالعه‌شده علامت خورد ✓' : 'علامت‌گذاری پایان مطالعه این فصل';
+
+    // Update individual sidebar lesson status dots
+    document.querySelectorAll<HTMLElement>('[data-toc-lesson-dot]').forEach((dot) => {
+      const key = dot.dataset.tocLessonDot ?? '';
+      const st = getLessonStatus(state, key);
+      dot.dataset.status = st;
+      dot.title = getStatusMeta(st).label;
+    });
+
+    // Update sidebar chapter tallies
+    document.querySelectorAll<HTMLElement>('[data-toc-chapter-tally]').forEach((tally) => {
+      const slug = tally.dataset.tocChapterTally ?? '';
+      const chLessons = manifest.filter((l) => l.chapterSlug === slug);
+      const doneCount = chLessons.filter((l) => getLessonStatus(state, l.key) === 'completed').length;
+      tally.textContent = doneCount > 0 ? `${toFaDigits(doneCount)}/${toFaDigits(chLessons.length)}` : '';
+    });
+
+    // Update active single-lesson top pill
+    document.querySelectorAll<HTMLElement>('[data-active-lesson-pill]').forEach((pill) => {
+      const key = pill.dataset.activeLessonPill ?? '';
+      const st = getLessonStatus(state, key);
+      const meta = getStatusMeta(st === 'not_started' ? 'in_progress' : st);
+      pill.className = meta.pillClass;
+      pill.textContent = meta.label;
+    });
+
+    // Update status pills in Module and Chapter overviews
+    document.querySelectorAll<HTMLElement>('[data-lesson-status-pill]').forEach((pill) => {
+      const key = pill.dataset.lessonStatusPill ?? '';
+      const st = getLessonStatus(state, key);
+      const meta = getStatusMeta(st);
+      pill.className = meta.pillClass;
+      pill.textContent = meta.label;
+    });
+
+    // Update Chapter Overview smart entry CTA
+    document.querySelectorAll<HTMLElement>('[data-chapter-overview-keys]').forEach((article) => {
+      try {
+        const keys: string[] = JSON.parse(article.getAttribute('data-chapter-overview-keys') || '[]');
+        const nextIncompleteKey = keys.find((k) => getLessonStatus(state, k) !== 'completed');
+        const btn = article.querySelector<HTMLAnchorElement>('[data-chapter-entry-cta]');
+        const lbl = article.querySelector<HTMLElement>('[data-chapter-entry-label]');
+        if (btn && lbl && nextIncompleteKey) {
+          const item = manifest.find((m) => m.key === nextIncompleteKey);
+          if (item) {
+            const anyDone = keys.some((k) => getLessonStatus(state, k) !== 'not_started');
+            btn.href = `${baseUrl}learn/${item.chapterSlug}/${item.lessonId}/`;
+            lbl.textContent = anyDone
+              ? `ادامه فصل از درس ${item.number}: ${item.title}`
+              : `شروع فصل با درس ${item.number}: ${item.title}`;
+          }
+        }
+      } catch {}
+    });
+
+    // Update Module Summary progress panel
+    document.querySelectorAll<HTMLElement>('[data-module-progress-panel]').forEach((panel) => {
+      try {
+        const keys: string[] = JSON.parse(panel.getAttribute('data-module-keys') || '[]');
+        const total = keys.length;
+        const done = keys.filter((k) => getLessonStatus(state, k) === 'completed').length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        const txt = panel.querySelector<HTMLElement>('[data-mod-progress-text]');
+        const fill = panel.querySelector<HTMLElement>('[data-mod-progress-fill]');
+        const pill = panel.querySelector<HTMLElement>('[data-mod-status-pill]');
+        const btn = panel.querySelector<HTMLAnchorElement>('[data-mod-resume-link]');
+        const lbl = panel.querySelector<HTMLElement>('[data-mod-resume-label]');
+
+        if (txt) txt.textContent = `${toFaDigits(done)} از ${toFaDigits(total)} درس تکمیل‌شده (${toFaDigits(pct)}٪)`;
+        if (fill) fill.style.width = `${pct}%`;
+        if (pill) {
+          if (total > 0 && done === total) {
+            pill.className = 'status-pill status-pill--success';
+            pill.textContent = 'ماژول تکمیل شد';
+          } else if (done > 0) {
+            pill.className = 'status-pill status-pill--info';
+            pill.textContent = 'در حال یادگیری';
+          } else {
+            pill.className = 'status-pill status-pill--neutral';
+            pill.textContent = 'شروع‌نشده';
+          }
+        }
+        const firstInc = keys.find((k) => getLessonStatus(state, k) !== 'completed') ?? keys[0];
+        if (btn && lbl && firstInc) {
+          const item = manifest.find((m) => m.key === firstInc);
+          if (item) {
+            btn.href = `${baseUrl}learn/${item.chapterSlug}/${item.lessonId}/`;
+            lbl.textContent = done > 0 ? `ادامه ماژول از درس ${item.number}` : `شروع ماژول از درس ${item.number}`;
+          }
+        }
+      } catch {}
     });
   };
 
-  document.querySelectorAll<HTMLButtonElement>('[data-mark-read]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const slug = btn.dataset.markRead ?? '';
-      if (!slug) return;
-      if (readSet.has(slug)) readSet.delete(slug);
-      else readSet.add(slug);
-      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(Array.from(readSet))); } catch {}
-      syncUI();
-    });
+  window.addEventListener('ai-lesson-reached-assessment', (e) => {
+    const detail = (e as CustomEvent<{ lessonKey?: string }>).detail;
+    if (detail?.lessonKey) {
+      markLessonReadyForAssessment(detail.lessonKey);
+    }
   });
 
-  syncUI();
+  window.addEventListener(PROGRESS_EVENT, syncAll);
+  window.addEventListener('storage', syncAll);
+  syncAll();
 }
 
 function initCopyButtons(): void {
@@ -203,29 +313,6 @@ function initCopyButtons(): void {
         btn.textContent = 'متن را دستی کپی کنید';
       }
       setTimeout(() => { btn.textContent = orig; }, 1800);
-    });
-  });
-}
-
-function initQuizzes(): void {
-  document.querySelectorAll<HTMLElement>('[data-quiz-item]').forEach((item) => {
-    const answerIdx = Number(item.dataset.answerIndex ?? '0');
-    const explanation = item.dataset.explanation ?? '';
-    const feedback = item.querySelector<HTMLElement>('[data-quiz-feedback]');
-    const btns = Array.from(item.querySelectorAll<HTMLButtonElement>('[data-quiz-opt]'));
-
-    btns.forEach((btn, idx) => {
-      btn.addEventListener('click', () => {
-        btns.forEach((b, i) => {
-          b.classList.remove('is-correct', 'is-wrong');
-          if (i === answerIdx) b.classList.add('is-correct');
-          else if (i === idx) b.classList.add('is-wrong');
-        });
-        if (feedback) {
-          feedback.hidden = false;
-          feedback.textContent = `${idx === answerIdx ? 'درست است! ' : 'دقت کنید: '}${explanation}`;
-        }
-      });
     });
   });
 }
@@ -375,15 +462,54 @@ function initMobileDrawer(): void {
   drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeModal));
 }
 
+function initGlideNavigation(): void {
+  const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (!finePointer || reducedMotion) return;
+
+  const attachGlide = (container: HTMLElement, itemSelector: string, pillClass: string) => {
+    const items = Array.from(container.querySelectorAll<HTMLElement>(itemSelector));
+    if (items.length < 2) return;
+    const pill = document.createElement('span');
+    pill.className = pillClass;
+    pill.setAttribute('aria-hidden', 'true');
+    container.prepend(pill);
+
+    const place = (target: HTMLElement | null) => {
+      if (!target) {
+        pill.style.opacity = '0';
+        return;
+      }
+      pill.style.width = `${target.offsetWidth}px`;
+      pill.style.height = `${target.offsetHeight}px`;
+      pill.style.transform = `translate3d(${target.offsetLeft}px, ${target.offsetTop}px, 0)`;
+      pill.style.opacity = '1';
+    };
+
+    items.forEach((el) => {
+      el.addEventListener('pointerenter', () => place(el));
+      el.addEventListener('focusin', () => place(el));
+    });
+    container.addEventListener('pointerleave', () => place(null));
+    container.addEventListener('focusout', (e) => {
+      if (!container.contains(e.relatedTarget as Node | null)) place(null);
+    });
+  };
+
+  document.querySelectorAll<HTMLElement>('.toc-group-list').forEach((list) => {
+    attachGlide(list, '.toc-link', 'toc-glide-pill');
+  });
+}
+
 function initShell(): void {
   initThemeAndFont();
   initScrollProgress();
-  initLocalReadProgress();
+  initAcademyProgressSync();
   initCopyButtons();
-  initQuizzes();
   initSearchModal();
   initDiagramZoom();
   initMobileDrawer();
+  initGlideNavigation();
 }
 
 if (document.readyState === 'loading') {

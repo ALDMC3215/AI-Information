@@ -69,7 +69,7 @@ export function makeBtn(label: string, active: boolean, onClick: () => void): HT
 export function setWhy(ctx: DemoContext, text: string): void {
   ctx.why.textContent = '';
   const strong = document.createElement('strong');
-  strong.textContent = 'چرا؟ ';
+  strong.textContent = 'پشت صحنه و معنای واقعی: ';
   ctx.why.append(strong);
   appendFormatted(ctx.why, text);
 }

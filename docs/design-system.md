@@ -48,4 +48,17 @@
 - مقیاس فاصله: مضرب‌های `4, 8, 12, 16, 24, 32, 48, 64, 96px`.
 - عرض‌های آزمایشی هدف: `390×844` (موبایل)، `768×1024` (تبلت)، `1366×768` و `1440×900` (لپ‌تاپ و دسکتاپ).
 - هدف لمسی دکمه‌ها و کنترل‌های تعاملی: حداقل `44×44px` یا فاصله کافی اطراف کنترل.
-- پشتیبانی کامل از `prefers-reduced-motion: reduce`، پیمایش صفحه‌کلید (`Tab`, `Enter`, `Space`, `Escape`)، `focus-visible` واضح، Focus Trap در پنجره‌های بازشونده و CSS چاپ استاندارد (`@media print` در اندازه A4).
+## ۵. لایه تعاملی و زیبایی‌شناسی معماری سطح (Beautiful UI + ORU Code + React Bits)
+برای حفظ آرامش خواندن در کتاب دیجیتال و ارتقای تعامل‌های مدرن <bdi dir="ltr">AI-native</bdi> بدون شلوغی، سه لایه هماهنگ اضافه شده‌اند:
+- **عمق سطوح و حاشیه‌های عملکردی (الهام از Beautiful UI)**:
+  - توکن‌های پنج‌سطحی (`--bg-paper`, `--bg-surface`, `--bg-inset`, `--bg-subtle`, `--bg-hover`) همراه کانتور یک‌پیکسلی (`--shadow-hairline`, `--shadow-card`, `--shadow-raised`, `--shadow-overlay`) و درخشش بسیار ملایم لبه بالایی (`--specular-rim`) در حالت روشن و تیره.
+  - خطوط چین‌دار ساختاری (`blueprint-divider`)، جدول‌های مقایسه تغییر (`diff-table`) و نشانگرهای وضعیت معنایی (`status-pill`).
+  - پیمایش لغزان (`toc-glide-pill`) روی فهرست فصل‌های نوار کناری با احترام به `prefers-reduced-motion`.
+- **تعامل کارت و ناوبری (الهام از ORU Code Library)**:
+  - بالا آمدن ملایم کارت‌ها روی هاور (`-2px` با منحنی `cubic-bezier(0.2, 0.8, 0.2, 1)` در `.card-lift`)، هدر نیمه‌شفاف چسبنده با برچسب کلید میانبر `<kbd dir="ltr">Ctrl+K</kbd>` و کارت‌های مرتب کتابخانه ۹۴ منبع (`ResourceExplorer.astro`).
+- **کامپوننت‌های واقعی React Bits (`TS-CSS` + `motion` با فایل مجوز `src/components/reactbits/LICENSE.md`)**:
+  - `DotGrid`: شبکه نقطه‌ای <bdi dir="ltr">WebGL2</bdi> در پس‌زمینه Hero با ماسک نرم، گارد `motionOK` پس از Mount، توقف خودکار بیرون از دید و پشتوانه ایستا CSS.
+  - `CountUp`: شمارنده عددی فارسی آمار کتابچه روی صفحه اصلی.
+  - `Stepper`: راهنمای زنده ۵ مرحله‌ای چرخه محصول همراه انیمیشن پیوسته راست‌به‌چپ (`HomeBlueprintStepper.tsx`).
+  - `SpotlightCard`: نور موضعی واکنش‌گر به اشاره‌گر و فوکوس کیبورد روی سه مسیر مطالعه (`HomeTracksGrid.tsx`).
+  - `RubberSegment`, `StatusMark`, `AgentGate`: دموی تعاملی «دروازه تایید انسانی ایجنت» در فصل ۱۴ (`AgentApprovalShowcase.tsx` برای `demo-16`) با رعایت کامل RTL و دسترس‌پذیری صفحه‌کلید.
