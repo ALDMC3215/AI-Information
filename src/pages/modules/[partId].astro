@@ -26,6 +26,7 @@ const moduleChapters = CHAPTERS.filter((c) => c.partId === part.id);
 const moduleLessons = getModuleOrderedLessons(part.id);
 const firstLesson = moduleLessons[0];
 const nextPart = getNextModulePart(part.id);
+const nextMeta = nextPart ? MODULES_META[nextPart.id] : null;
 const nextModLessons = nextPart ? getModuleOrderedLessons(nextPart.id) : [];
 const nextModFirst = nextModLessons[0];
 const serializedKeys = moduleLessons.map((n) => n.lessonKey);
@@ -45,25 +46,24 @@ const serializedKeys = moduleLessons.map((n) => n.lessonKey);
     </nav>
 
     <header class="reading-measure" style="margin-top: 12px;">
-      <span class="meta-text" style="font-weight: 700; color: var(--accent-forest);">
+      <span class="meta-text" style="font-weight: 800; color: var(--brand-violet);">
         ماژول {meta.numberFa} از ۵ · {toFaDigits(moduleChapters.length)} فصل · {toFaDigits(moduleLessons.length)} درس مستقل
       </span>
       <h1 id="module-page-title" style="margin-top: 4px;">{meta.shortTitle}</h1>
-      <p style="font-size: 1.12rem; margin-top: 8px; color: var(--ink-primary);">{meta.tagline}</p>
+      <p style="font-size: 1.08rem; margin-top: 8px; color: var(--ink-secondary);">{meta.tagline}</p>
     </header>
 
     <section
-      class="demo-box"
-      style="margin-top: 24px;"
+      class="module-hero-card"
       data-module-progress-panel
       data-module-keys={JSON.stringify(serializedKeys)}
     >
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
         <div>
-          <strong style="display: block; font-size: 1.05rem;">وضعیت پیشرفت شما در این ماژول</strong>
+          <strong style="display: block; font-size: 1.08rem;">پیشرفت واقعی شما در این ماژول</strong>
           <span class="meta-text" data-mod-progress-text>۰ از {toFaDigits(moduleLessons.length)} درس تکمیل‌شده</span>
         </div>
-        <span class="status-pill status-pill--info" data-mod-status-pill>در جریان</span>
+        <span class="status-pill" style="background: rgba(255, 220, 90, 0.22); color: #FFDC5A;" data-mod-status-pill>در جریان</span>
       </div>
       <div class="progress-track" style="margin-top: 12px; height: 9px;">
         <div class="progress-fill" data-mod-progress-fill style="width: 0%;"></div>
@@ -134,15 +134,20 @@ const serializedKeys = moduleLessons.map((n) => n.lessonKey);
     </section>
 
     <section class="blueprint-divider" aria-labelledby="next-mod-title">
-      <div class="callout callout-success" style="max-width: none;">
-        <h2 id="next-mod-title" style="font-size: 1.25rem;">
-          {nextPart ? `آماده‌اید برای ${nextPart.title}؟` : 'قدم بعدی پس از تکمیل دوره'}
+      <div class="note-box" style="padding: 22px 24px;">
+        <h2 id="next-mod-title" style="font-size: 1.25rem; color: var(--ink-primary);">
+          {nextPart ? `گام بعدی: ${nextPart.title}` : 'ادامه مسیر پس از دوره'}
         </h2>
-        <p style="margin-top: 8px;">{meta.nextModulePrompt}</p>
+        <p style="margin-top: 8px; color: var(--brand-lav-ink);">{meta.nextModulePrompt}</p>
+        {nextModFirst && (
+          <p class="meta-text" style="margin-top: 6px; color: var(--brand-lav-ink);">
+            <strong>درس آغازین بعدی:</strong> درس {nextModFirst.lesson.number} · <RichText text={nextModFirst.lesson.title} />
+          </p>
+        )}
         <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
-          {nextModFirst ? (
+          {nextModFirst && nextPart && nextMeta ? (
             <a href={withBase(`learn/${nextModFirst.chapter.slug}/${nextModFirst.lesson.id}/`)} class="btn btn-primary">
-              <span>ورود به ماژول بعدی: درس {nextModFirst.lesson.number} · {nextModFirst.lesson.title}</span>
+              <span>شروع ماژول {nextMeta.numberFa} (درس {nextModFirst.lesson.number})</span>
               <Icon name="arrow-left" size={16} />
             </a>
           ) : (

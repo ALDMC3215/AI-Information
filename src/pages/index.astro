@@ -54,30 +54,28 @@ const firstLessonHref = withBase(`learn/${firstLesson.chapter.slug}/${firstLesso
 
 <BookLayout
   title="AI Information | آکادمی ساخت محصول با هوش مصنوعی"
-  description="دوره تعاملی و هدایت‌شده از ایده تا محصول واقعی با هوش مصنوعی در ۵ ماژول و ۶۸ درس مستقل با ارزیابی و دموهای امن، ویژه مدیران و سازندگان بدون سابقه کدنویسی."
+  description="راهنمای عملی، تصویری و گام‌به‌گام از ایده تا محصول واقعی و امن با هوش مصنوعی در ۵ ماژول و ۶۸ درس مستقل، ویژه مدیران و سازندگان بدون سابقه برنامه‌نویسی."
   activeNav="home"
   showSidebar={false}
 >
-  <!-- Calm Executive Academy Hero -->
-  <section class="home-hero-frame">
-    <div class="home-hero-art" aria-hidden="true">
+  <!-- Centered Deep-Indigo & Gold Mesh Hero -->
+  <section class="academy-hero" aria-label="معرفی آکادمی AI Information">
+    <div class="academy-hero-art" aria-hidden="true">
       <HomeHeroArt client:idle />
     </div>
-    <div class="home-hero-scrim" aria-hidden="true"></div>
 
-    <div class="home-hero-content reading-measure">
+    <div class="academy-hero-content">
       <p class="academy-eyebrow">
-        دوره گام‌به‌گام AI Information · ۵ ماژول و {toFaDigits(totalLessons)} درس مستقل · تهیه: علی فرقانی
+        راهنمای عملی و تصویری ساخت محصول · ویژه مدیران و غیربرنامه‌نویس‌ها
       </p>
 
-      <h1 style="margin-top: 10px;">از ایده تا محصول با هوش مصنوعی</h1>
+      <h1>
+        از ایده روی کاغذ
+        <span class="hero-gold-accent">تا محصول واقعی با هوش مصنوعی</span>
+      </h1>
 
-      <p class="academy-hero-subtitle">
-        راهنمای تعاملی برای مدیران و سازندگان بدون سابقه برنامه‌نویسی؛ از اولین ایده و ساخت نمونه محلی تا کنترل کیفیت، امنیت و بهره‌برداری واقعی.
-      </p>
-
-      <p class="academy-hero-body">
-        هر درس یک موضوع مشخص را با مثال ملموس محیط کار، نمودار یا دموی امن و دو پرسش کوتاه پایان درس آموزش می‌دهد تا با اطمینان به گام بعدی بروید.
+      <p class="academy-hero-lead">
+        اگر هیچ پیش‌زمینه‌ای از کدنویسی ندارید، جای درستی آمدید. اینجا قدم‌به‌قدم یاد می‌گیرید ایده کسب‌وکارتان را روشن تعریف کنید، کار ابزارهای هوش مصنوعی را بسنجید و پیش از انتشار، جلوی خطاهای پرهزینه و امنیتی را بگیرید.
       </p>
 
       <HomeHeroCta
@@ -87,58 +85,111 @@ const firstLessonHref = withBase(`learn/${firstLesson.chapter.slug}/${firstLesso
         finalOverviewHref={withBase('modules/part-5/')}
         client:load
       />
+
+      <p class="academy-hero-meta">
+        علی فرقانی · ۵ ماژول و {toFaDigits(totalLessons)} درس مستقل · کاملاً رایگان و بدون نیاز به نصب ابزار یا ساخت حساب
+      </p>
+    </div>
+  </section>
+
+  <!-- Crisp 3-Stat Overview Strip -->
+  <div class="topstats" aria-label="خلاصه ساختار دوره">
+    <div class="stat">
+      <strong class="num-fa">۵</strong>
+      <span>ماژول پیوسته</span>
+      <small>از شناخت وب تا کنترل انتشار</small>
+    </div>
+    <div class="stat">
+      <strong class="num-fa">{toFaDigits(totalLessons)}</strong>
+      <span>درس کوتاه و مستقل</span>
+      <small>در ۱۹ فصل همراه با ۱۳۶ پرسش تمرینی</small>
+    </div>
+    <div class="stat">
+      <strong class="num-fa">۲۲</strong>
+      <span>دموی تعاملی امن</span>
+      <small>به همراه کتابخانه ۹۴ منبع</small>
+    </div>
+  </div>
+
+  <!-- How This Platform Works -->
+  <section class="academy-section" aria-labelledby="method-title">
+    <div class="section-heading">
+      <h2 id="method-title">اینجا چطور یاد می‌گیرید؟</h2>
+      <p>هر درس به‌جای اصطلاح‌های خشک برنامه‌نویسی، از دل کار روزانه و مثال کارخانه شروع می‌شود.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <strong>۱. مثال واقعی کارخانه</strong>
+        <small>شروع هر درس با یک مسئله ملموس</small>
+      </div>
+      <div class="step-card">
+        <strong>۲. تشبیه پیش از تعریف فنی</strong>
+        <small>تصور ذهنی روشن قبل از واژه‌ها</small>
+      </div>
+      <div class="step-card">
+        <strong>۳. دموی بدون ریسک</strong>
+        <small>آزمایش امن در مرورگر و دیدن چرا</small>
+      </div>
+      <div class="step-card">
+        <strong>۴. ۲ سؤال و گام بعدی</strong>
+        <small>تثبیت یادگیری و ذخیره خودکار مسیر</small>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top: 16px;">
+      <b>خیالتان از ترتیب مسیر راحت باشد:</b> برای استفاده از این آکادمی نیازی به حفظ دستورات ندارید. هر درس پیشرفت واقعی را فقط پس از پاسخ به دو پرسش کوتاه ذخیره می‌کند، ولی همیشه می‌توانید آزادانه بین فصل‌ها جابه‌جا شوید. فصل‌های پیشرفته (پایگاه داده و ایجنت در ماژول ۴) کاملاً اختیاری مشخص شده‌اند.
     </div>
   </section>
 
   <!-- Visual 5-Module Course Roadmap -->
-  <section id="course-roadmap" class="blueprint-divider" aria-labelledby="roadmap-title">
-    <div class="reading-measure">
-      <span class="meta-text" style="font-weight: 700; color: var(--accent-forest);">نقشه آموزشی دوره</span>
-      <h2 id="roadmap-title" style="margin-top: 4px;">مسیر ۵ مرحله‌ای یادگیری از صفر تا کنترل محصول</h2>
-      <p style="margin-top: 8px;">
-        ساختار آکادمی به‌صورت طبیعی از «دوره ← ماژول ← فصل ← درس» پیش می‌رود. با تکمیل ارزیابی پایان هر درس، پیشرفت واقعی شما در ماژول ثبت و گام بعدی باز می‌شود؛ در عین حال همیشه می‌توانید آزادانه به درس‌های قبلی برگردید.
-      </p>
+  <section id="course-roadmap" class="academy-section" aria-labelledby="roadmap-title">
+    <div class="section-heading">
+      <h2 id="roadmap-title">نقشه مسیر: از کجا شروع کنیم و به کجا می‌رسیم؟</h2>
+      <p>ترتیب منطقی یادگیری از «ماژول ۱» شروع می‌شود؛ ماژول فعلی شما همیشه با رنگ شاخص متمایز است.</p>
     </div>
 
-    <div style="margin-top: 24px;">
-      <HomeCourseRoadmap
-        modules={roadmapModules}
-        allOrderedLessons={orderedCompactLessons}
-        baseUrl={import.meta.env.BASE_URL}
-        client:load
-      />
-    </div>
+    <HomeCourseRoadmap
+      modules={roadmapModules}
+      allOrderedLessons={orderedCompactLessons}
+      baseUrl={import.meta.env.BASE_URL}
+      client:load
+    />
   </section>
 
-  <!-- Demoted Secondary Reference Utilities -->
-  <section class="blueprint-divider secondary-tools-band" aria-labelledby="utilities-title">
-    <h2 id="utilities-title" style="font-size: 1.15rem; color: var(--ink-secondary);">ابزارها و مراجع کمکی در کنار مسیر یادگیری</h2>
+  <!-- Warm Closing Utilities Section -->
+  <section class="closing-band" aria-labelledby="utilities-title">
+    <div style="text-align: center; max-width: 700px; margin-inline: auto;">
+      <h2 id="utilities-title" style="font-size: clamp(1.35rem, 2.2vw, 1.75rem);">اگر دنبال منبع، واژه یا مرور سریع هستید:</h2>
+      <p style="margin-top: 6px;">در کنار مسیر درس‌ها، این سه ابزار کمکی همیشه در دسترس شما هستند تا هر زمان سراغ کار واقعی رفتید، سریع‌تر تصمیم بگیرید.</p>
+    </div>
+
     <div class="secondary-tools-grid">
       <a href={withBase('resources/')} class="utility-link-row card-lift">
         <Icon name="layers" size={18} />
         <div>
           <strong>کتابخانه {toFaDigits(resourcesCount)} منبع ابزار</strong>
-          <span>فهرست دسته‌بندی‌شده و پاک‌سازی‌شده ابزارهای AI و طراحی</span>
+          <span>ابزارهای دسته‌بندی‌شده AI، طراحی و موشن</span>
         </div>
-        <span aria-hidden="true" style="margin-inline-start: auto;">←</span>
+        <span aria-hidden="true" class="utility-link-arrow">←</span>
       </a>
 
       <a href={withBase('glossary/')} class="utility-link-row card-lift">
         <Icon name="book" size={18} />
         <div>
-          <strong>واژه‌نامه دوزبانه ({toFaDigits(GLOSSARY_ENTRIES.length)} اصطلاح)</strong>
-          <span>مرجع سریع مفاهیم با پیوند مستقیم به فصل مرتبط</span>
+          <strong>واژه‌نامه دوزبانه ({toFaDigits(GLOSSARY_ENTRIES.length)} واژه)</strong>
+          <span>معنی ساده اصطلاح‌ها + لینک به فصل مرتبط</span>
         </div>
-        <span aria-hidden="true" style="margin-inline-start: auto;">←</span>
+        <span aria-hidden="true" class="utility-link-arrow">←</span>
       </a>
 
       <a href={withBase('executive-review/')} class="utility-link-row card-lift">
         <Icon name="compass" size={18} />
         <div>
           <strong>مرور مدیریتی و ۵ قالب پرامپت</strong>
-          <span>چیت‌شیت ۱۰ گام، چک‌لیست QA و قالب‌های آماده کپی</span>
+          <span>چیت‌شیت ۱۰ گام، چک‌لیست QA و قالب کپی</span>
         </div>
-        <span aria-hidden="true" style="margin-inline-start: auto;">←</span>
+        <span aria-hidden="true" class="utility-link-arrow">←</span>
       </a>
     </div>
   </section>

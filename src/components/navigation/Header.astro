@@ -7,10 +7,10 @@ interface Props {
   hasSidebar?: boolean;
 }
 
-const { activeNav = 'home' } = Astro.props;
+const { activeNav = 'home', hasSidebar = false } = Astro.props;
 ---
 
-<header class="site-header">
+<header class={`site-header ${hasSidebar ? 'has-sidebar-header' : ''}`}>
   <div class="header-inner">
     <div class="brand-group">
       <button
@@ -28,7 +28,7 @@ const { activeNav = 'home' } = Astro.props;
         <img src={withBase('favicon.svg')} alt="" width="30" height="30" />
         <span class="brand-title">
           <strong>AI Information</strong>
-          <span>آکادمی ساخت محصول با هوش مصنوعی</span>
+          <span>آکادمی ساخت محصول</span>
         </span>
       </a>
     </div>
@@ -37,25 +37,22 @@ const { activeNav = 'home' } = Astro.props;
       <a href={withBase('')} class="nav-link" aria-current={activeNav === 'home' ? 'page' : undefined}>
         مسیر دوره
       </a>
+      <a href={withBase('resources/')} class="nav-link" aria-current={activeNav === 'resources' ? 'page' : undefined}>
+        منابع (۹۴)
+      </a>
+      <a href={withBase('glossary/')} class="nav-link" aria-current={activeNav === 'glossary' ? 'page' : undefined}>
+        واژه‌نامه
+      </a>
+      <a href={withBase('executive-review/')} class="nav-link" aria-current={activeNav === 'executive' ? 'page' : undefined}>
+        مرور مدیریتی
+      </a>
       <a
         href={withBase('learn/00-start/what-is-vibe-coding/')}
-        class="nav-link"
+        class="header-nav-cta"
         data-header-continue-link
         aria-current={activeNav === 'learn' ? 'page' : undefined}
       >
         شروع درس‌ها
-      </a>
-
-      <span class="header-nav-sep" aria-hidden="true"></span>
-
-      <a href={withBase('resources/')} class="nav-link nav-link--utility" aria-current={activeNav === 'resources' ? 'page' : undefined}>
-        منابع (۹۴)
-      </a>
-      <a href={withBase('glossary/')} class="nav-link nav-link--utility" aria-current={activeNav === 'glossary' ? 'page' : undefined}>
-        واژه‌نامه
-      </a>
-      <a href={withBase('executive-review/')} class="nav-link nav-link--utility" aria-current={activeNav === 'executive' ? 'page' : undefined}>
-        مرور مدیریتی
       </a>
     </nav>
 
@@ -93,8 +90,9 @@ const { activeNav = 'home' } = Astro.props;
         <span data-theme-icon-sun hidden><Icon name="sun" size={18} /></span>
       </button>
     </div>
-  </div>
-  <div class="top-progress" aria-hidden="true">
-    <div class="top-progress-fill" id="scroll-progress-bar"></div>
+
+    <div class="top-progress" aria-hidden="true">
+      <div class="top-progress-fill" id="scroll-progress-bar"></div>
+    </div>
   </div>
 </header>

@@ -1,9 +1,9 @@
 .lesson-quiz-wrap {
   margin-top: var(--s-12);
-  padding: var(--s-6);
-  border-radius: var(--radius-lg);
-  background: var(--bg-inset);
-  border: 1px solid var(--border-strong);
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: var(--radius-panel);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-functional);
   box-shadow: var(--shadow-card);
   display: grid;
   gap: var(--s-6);
@@ -16,14 +16,13 @@
   justify-content: space-between;
   gap: var(--s-3);
   padding-bottom: var(--s-4);
-  border-block-end: 1px dashed var(--border-functional);
+  border-block-end: 1px solid var(--border-functional);
 }
 
 .lesson-quiz-card {
-  background: var(--bg-surface);
+  background: var(--bg-paper);
   border: 1px solid var(--border-functional);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-hairline), inset 0 1px 0 var(--specular-rim);
+  border-radius: var(--radius-lg);
   padding: var(--s-4) var(--s-6);
   display: grid;
   gap: var(--s-3);
@@ -38,15 +37,15 @@
   width: 100%;
   min-height: 48px;
   text-align: start;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-functional);
-  background: var(--bg-paper);
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
   color: var(--ink-primary);
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  line-height: 1.75;
+  line-height: 1.8;
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
@@ -55,7 +54,7 @@
 
 .lesson-quiz-opt:hover {
   background: var(--bg-hover);
-  border-color: var(--border-strong);
+  border-color: var(--brand-violet);
 }
 
 .lesson-quiz-opt:active {
@@ -63,9 +62,9 @@
 }
 
 .lesson-quiz-opt[data-state='correct'] {
-  background: var(--accent-mint);
-  border-color: var(--accent-forest);
-  color: var(--accent-ink);
+  background: var(--status-success-bg);
+  border-color: var(--status-success);
+  color: var(--status-success-ink);
   font-weight: 600;
 }
 
@@ -76,8 +75,8 @@
 }
 
 .lesson-quiz-marker {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   margin-top: 3px;
   border-radius: 50%;
@@ -86,32 +85,36 @@
   place-items: center;
   font-size: 0.78rem;
   font-weight: 700;
-  background: var(--bg-surface);
+  background: var(--bg-paper);
   color: var(--ink-muted);
 }
 
 .lesson-quiz-opt[data-state='correct'] .lesson-quiz-marker {
-  border-color: var(--accent-forest);
-  background: var(--accent-forest);
-  color: var(--on-accent);
+  border-color: var(--status-success);
+  background: var(--status-success);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .lesson-quiz-opt[data-state='correct'] .lesson-quiz-marker {
+  color: #091C14;
 }
 
 .lesson-quiz-opt[data-state='wrong'] .lesson-quiz-marker {
   border-color: var(--status-error);
   background: var(--status-error);
-  color: #fff;
+  color: #FFFFFF;
 }
 
 .lesson-quiz-feedback {
-  padding: 12px 14px;
+  padding: 13px 16px;
   border-radius: var(--radius-sm);
   font-size: 0.9375rem;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .lesson-quiz-feedback--ok {
-  background: var(--accent-mint);
-  color: var(--accent-ink);
+  background: var(--status-success-bg);
+  color: var(--status-success-ink);
 }
 
 .lesson-quiz-feedback--retry {
@@ -120,13 +123,53 @@
 }
 
 .lesson-complete-banner {
-  background: var(--bg-surface);
-  border: 1.5px solid var(--accent-forest);
-  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, #171748, #39308e 74%, #7039ae);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-raised);
   padding: var(--s-6);
   display: grid;
   gap: var(--s-4);
+}
+
+.lesson-complete-banner h3,
+.lesson-complete-banner strong {
+  color: #FFFFFF;
+}
+
+.lesson-complete-banner .meta-text {
+  color: #EEECFF;
+}
+
+.lesson-complete-banner .status-pill--success {
+  background: var(--brand-gold);
+  color: var(--brand-gold-ink);
+  border-color: transparent;
+}
+
+.lesson-complete-banner .btn-primary {
+  background: var(--brand-gold);
+  border-color: var(--brand-gold);
+  color: var(--brand-gold-ink);
+}
+
+.lesson-complete-banner .btn-primary:hover {
+  background: #FFE580;
+  border-color: #FFE580;
+  color: var(--brand-gold-ink);
+}
+
+.lesson-complete-banner .btn-soft,
+.lesson-complete-banner .btn-sm {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+.lesson-complete-banner .btn-soft:hover,
+.lesson-complete-banner .btn-sm:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
 }
 
 .lesson-complete-actions {
@@ -134,6 +177,23 @@
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+}
+
+.lesson-quiz-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand-link);
+  text-decoration: underline;
+  text-underline-offset: 0.42em;
+  text-decoration-thickness: 1.5px;
+}
+
+.lesson-quiz-skip:hover {
+  color: var(--ink-primary);
 }
 
 @media (max-width: 600px) {

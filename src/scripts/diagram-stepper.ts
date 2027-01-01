@@ -46,7 +46,7 @@ function initDiagramSteppers(): void {
 
     const allBtn = document.createElement('button');
     allBtn.type = 'button';
-    allBtn.className = 'btn btn-sm btn-primary';
+    allBtn.className = 'filter-pill btn-primary';
     allBtn.dataset.diagBtn = '-1';
     allBtn.textContent = 'نمای کلی';
     allBtn.addEventListener('click', () => {
@@ -58,7 +58,7 @@ function initDiagramSteppers(): void {
     steps.forEach((_, idx) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'btn btn-sm';
+      b.className = 'filter-pill';
       b.dataset.diagBtn = String(idx);
       b.textContent = `گام ${toFaDigits(idx + 1)}`;
       b.addEventListener('click', () => {

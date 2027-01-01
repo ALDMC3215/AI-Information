@@ -108,14 +108,14 @@ export default function LessonQuiz({
       <section className="lesson-quiz-wrap" id="lesson-assessment" aria-labelledby="lesson-quiz-title">
         <div className="lesson-quiz-head">
           <div>
-            <span className="meta-text" style={{ fontWeight: 700, color: 'var(--accent-forest)', display: 'block' }}>
-              ارزیابی و تثبیت یادگیری · درس {lessonNumber}
+            <span className="meta-text" style={{ fontWeight: 700, color: 'var(--brand-violet)', display: 'block' }}>
+              چک کوتاه یادگیری · درس {lessonNumber}
             </span>
             <h2 id="lesson-quiz-title" style={{ marginTop: '4px', fontSize: '1.3rem' }}>
-              بررسی درک درس «<InlineRichText text={lessonTitle} />»
+              مرور درک درس «<InlineRichText text={lessonTitle} />»
             </h2>
             <p className="meta-text" style={{ marginTop: '4px' }}>
-              با پاسخ درست به {toFaDigits(questions.length)} پرسش کوتاه زیر، تکمیل این درس در پیشرفت شما ثبت و مسیر بعدی پیشنهاد می‌شود.
+              به این {toFaDigits(questions.length)} پرسش کوتاه جواب بدهید تا این درس به‌عنوان «تکمیل‌شده» ثبت شود و گام بعدی پیشنهاد شود.
             </p>
           </div>
 
@@ -124,12 +124,12 @@ export default function LessonQuiz({
             progress={questions.length > 0 ? correctSolvedCount / questions.length : 0}
             label={
               completed
-                ? 'درس تکمیل شد'
+                ? 'درس کامل شد'
                 : `${toFaDigits(correctSolvedCount)} از ${toFaDigits(questions.length)} تایید شده`
             }
             size={20}
-            doneColor="var(--accent-forest)"
-            color="var(--ink-secondary)"
+            doneColor="var(--status-success)"
+            color="var(--brand-violet)"
             strike={false}
             statusLabels={{
               pending: 'آماده ارزیابی',
@@ -205,7 +205,7 @@ export default function LessonQuiz({
                       role="status"
                       aria-live="polite"
                     >
-                      <strong>{isCorrect ? 'دقیق و درست: ' : 'نکته اصلاحی — دوباره بررسی کنید: '}</strong>
+                      <strong>{isCorrect ? 'کاملاً درست است: ' : 'نکته اصلاحی — چرا این گزینه دقیق نیست: '}</strong>
                       <InlineRichText text={reason} />
                     </motion.div>
                   )}
@@ -266,7 +266,7 @@ export default function LessonQuiz({
                   </>
                 ) : nextLesson ? (
                   <a href={nextLesson.href} className="btn btn-primary" data-next-lesson-cta>
-                    <span>درس بعدی: {nextLesson.number} · <InlineRichText text={nextLesson.title} /></span>
+                    <span>بریم به درس بعدی: {nextLesson.number} · <InlineRichText text={nextLesson.title} /></span>
                     <span aria-hidden="true">←</span>
                   </a>
                 ) : (
@@ -290,8 +290,9 @@ export default function LessonQuiz({
               وضعیت فعلی درس: <strong>{status === 'ready_for_assessment' ? 'آماده ارزیابی' : 'در حال مطالعه'}</strong>
             </span>
             {nextLesson && (
-              <a href={nextLesson.href} className="meta-text" style={{ textDecoration: 'underline' }}>
-                پرش آزاد به درس {nextLesson.number} بدون تکمیل ارزیابی ←
+              <a href={nextLesson.href} className="lesson-quiz-skip">
+                <span>پرش آزاد به درس {nextLesson.number} بدون تکمیل ارزیابی</span>
+                <span aria-hidden="true">←</span>
               </a>
             )}
           </div>

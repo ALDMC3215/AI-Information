@@ -38,9 +38,9 @@ const categories = Array.from(new Set(sorted.map((g) => g.category)));
       <button type="button" class="btn btn-sm" id="glossary-reset">نمایش همه</button>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;">
-      <button type="button" class="btn btn-sm btn-soft" data-gcat="ALL">همه دسته‌ها</button>
+      <button type="button" class="filter-pill" data-gcat="ALL" aria-pressed="true">همه دسته‌ها</button>
       {categories.map((c) => (
-        <button type="button" class="btn btn-sm" data-gcat={c}>{c}</button>
+        <button type="button" class="filter-pill" data-gcat={c} aria-pressed="false">{c}</button>
       ))}
     </div>
     <p class="meta-text" id="glossary-status" aria-live="polite" style="margin-top: 10px;">
@@ -97,7 +97,7 @@ const categories = Array.from(new Set(sorted.map((g) => g.category)));
       if (show) visible += 1;
     });
     if (status) status.textContent = `نمایش ${toFaDigits(visible)} از ${toFaDigits(items.length)} اصطلاح`;
-    catBtns.forEach((b) => b.classList.toggle('btn-soft', (b.dataset.gcat ?? '') === cat));
+    catBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.gcat ?? '') === cat)));
   };
 
   input?.addEventListener('input', update);

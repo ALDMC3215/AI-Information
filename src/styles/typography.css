@@ -2,7 +2,7 @@ html {
   font-size: 16px;
   color-scheme: light;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 20px);
+  scroll-padding-top: calc(var(--header-h) + 24px);
 }
 
 body {
@@ -21,30 +21,34 @@ body {
 h1, h2, h3, h4 {
   margin: 0;
   color: var(--ink-primary);
-  font-weight: 750;
-  letter-spacing: 0;
+  font-weight: 850;
+  letter-spacing: -0.015em;
 }
 
 h1 {
-  font-size: clamp(1.85rem, 3.3vw, 2.85rem);
-  line-height: 1.38;
-  font-weight: 800;
+  font-size: clamp(1.95rem, 3.8vw, 3.1rem);
+  line-height: 1.35;
+  font-weight: 900;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
-  line-height: 1.48;
+  font-size: clamp(1.5rem, 2.7vw, 2.25rem);
+  line-height: 1.45;
+  font-weight: 900;
 }
 
 h3 {
-  font-size: clamp(1.15rem, 1.45vw, 1.35rem);
-  line-height: 1.55;
+  font-size: clamp(1.15rem, 1.55vw, 1.35rem);
+  line-height: 1.5;
+  font-weight: 800;
 }
 
 h4 {
   font-size: 1.05rem;
   line-height: 1.6;
+  font-weight: 700;
 }
 
 p {
@@ -62,18 +66,19 @@ strong {
 }
 
 a {
-  color: var(--accent-forest);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  color: var(--brand-link);
+  text-decoration: none;
+  text-underline-offset: 0.38em;
+  text-decoration-thickness: 1.5px;
 }
 
 a:hover {
-  color: var(--accent-forest-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.38em;
 }
 
 small, .meta-text {
-  font-size: 0.875rem; /* >= 14px for readable Persian UI text */
+  font-size: 0.875rem;
   line-height: 1.7;
   color: var(--ink-muted);
 }
@@ -93,14 +98,23 @@ code.inline-code {
   direction: ltr;
   unicode-bidi: isolate;
   display: inline-block;
-  font-size: 0.86em;
-  background: var(--bg-subtle);
-  color: var(--accent-ink);
+  font-size: 0.85em;
+  background: var(--bg-inset);
+  color: var(--brand-badge-ink);
   border: 1px solid var(--border-functional);
-  border-radius: var(--radius-sm);
-  padding: 1px 6px;
+  border-radius: var(--radius-chip);
+  padding: 1px 7px;
   max-width: 100%;
   overflow-wrap: anywhere;
+}
+
+.note-box code.inline-code,
+.analogy-lead code.inline-code,
+.prompt-annotations code.inline-code,
+.single-lesson-goal code.inline-code,
+.callout code.inline-code {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
 }
 
 .num-fa {

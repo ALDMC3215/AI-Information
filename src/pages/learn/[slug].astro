@@ -79,12 +79,12 @@ const cleanDesc = chapter.subtitle.replace(/`/g, '');
         )}
       </div>
 
-      <div class="callout" style="margin-top: 20px;">
-        <div class="callout-title">
+      <div class="note-box" style="margin-top: 20px;">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--ink-primary); margin-bottom: 6px;">
           <Icon name="info" size={18} />
           <span>مثال پیوسته «داشبورد نمونه کارخانه» در این فصل</span>
         </div>
-        <p><RichText text={chapter.factoryThread} /></p>
+        <p style="margin: 0; color: var(--brand-lav-ink);"><RichText text={chapter.factoryThread} /></p>
       </div>
     </header>
 

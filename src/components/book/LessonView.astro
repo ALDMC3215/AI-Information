@@ -29,12 +29,12 @@ const promptId = `prompt-${lesson.id}`;
   <div class="lesson-editorial-flow">
     <!-- ۱. مثال واقعی محیط کار و مشکل پیش از اصطلاح فنی -->
     <div class="editorial-opening prose-block">
-      <h2 class="section-kicker">۱. مثال ملموس محیط کار و هدف درس</h2>
+      <h2 class="section-kicker">۱. یک موقعیت واقعی از محیط کار</h2>
       <p class="lead-situation"><RichText text={lesson.situation} /></p>
-      <p class="lead-problem">
-        <strong>این درس دقیقاً کدام مسئله را حل می‌کند؟</strong>{' '}
+      <div class="note-box">
+        <b>این درس دقیقاً چه گره‌ای را باز می‌کند؟</b>{' '}
         <RichText text={lesson.problemSolved} />
-      </p>
+      </div>
     </div>
 
     <!-- ۲. تشبیه ملموس پیش از تعریف دقیق فنی -->
@@ -58,7 +58,7 @@ const promptId = `prompt-${lesson.id}`;
     <!-- ۳. واژگان کلیدی به‌صورت تمیز و بدون کادرهای تودرتو -->
     {lesson.shortDefinitions && lesson.shortDefinitions.length > 0 && (
       <div class="editorial-block prose-block">
-        <h3>اصطلاح‌های کلیدی این درس</h3>
+        <h3>اصطلاح‌های این درس به زبان ساده</h3>
         <dl class="term-def-list">
           {lesson.shortDefinitions.map((def) => (
             <div class="term-def-row">
@@ -161,17 +161,17 @@ const promptId = `prompt-${lesson.id}`;
       <div class="callout callout-warn">
         <div class="callout-title">
           <Icon name="alert" size={18} />
-          <span>خطا یا سوءبرداشت متداول</span>
+          <span>کجا معمولاً سوءتفاهم پیش می‌آید؟</span>
         </div>
-        <p><strong>باور اشتباه:</strong> <RichText text={lesson.commonMistake.misconception} /></p>
-        <p style="margin-top: 6px;"><strong>واقعیت:</strong> <RichText text={lesson.commonMistake.reality} /></p>
+        <p><strong>تصور رایج اما اشتباه:</strong> <RichText text={lesson.commonMistake.misconception} /></p>
+        <p style="margin-top: 6px;"><strong>در عمل چه اتفاقی می‌افتد:</strong> <RichText text={lesson.commonMistake.reality} /></p>
         <p style="margin-top: 6px;"><strong>چرا؟</strong> <RichText text={lesson.commonMistake.why} /></p>
       </div>
 
       <div class="callout callout-success">
         <div class="callout-title">
           <Icon name="check" size={18} />
-          <span>جمع‌بندی و معیار اطمینان</span>
+          <span>از کجا مطمئن شویم درست انجام شده؟</span>
         </div>
         <p><RichText text={lesson.successCriterion} /></p>
       </div>

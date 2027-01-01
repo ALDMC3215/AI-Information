@@ -70,9 +70,9 @@ export default function AgentApprovalShowcase() {
           status={statusKind}
           label={statusText}
           size={20}
-          doneColor="var(--accent-forest)"
+          doneColor="var(--status-success)"
           errorColor="var(--status-error)"
-          color="var(--ink-primary)"
+          color="var(--brand-violet)"
           strike={false}
           statusLabels={{
             pending: 'در انتظار',

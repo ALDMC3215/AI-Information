@@ -5,7 +5,6 @@ import DotGrid from '../reactbits/DotGrid';
 
 export default function HomeHeroArt() {
   const [motionOK, setMotionOK] = useState(false);
-  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
@@ -22,23 +21,12 @@ export default function HomeHeroArt() {
     const syncMotion = () => {
       setMotionOK(webglOk && !(mq?.matches ?? false));
     };
-    const syncTheme = () => {
-      setIsDark(document.documentElement.dataset.theme === 'dark');
-    };
 
     syncMotion();
-    syncTheme();
-
     mq?.addEventListener?.('change', syncMotion);
-    const observer = new MutationObserver(syncTheme);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
 
     return () => {
       mq?.removeEventListener?.('change', syncMotion);
-      observer.disconnect();
     };
   }, []);
 
@@ -49,19 +37,19 @@ export default function HomeHeroArt() {
   return (
     <DotGrid
       dotSize={4}
-      gap={22}
-      baseColor={isDark ? '#3B5160' : '#A4B4AB'}
-      activeColor={isDark ? '#55C8A9' : '#176B58'}
+      gap={24}
+      baseColor="#5B599C"
+      activeColor="#FFDC5A"
       proximity={130}
-      strength={0.42}
+      strength={0.4}
       bounce={0.55}
       tension={0.42}
       returnDuration={0.75}
-      swell={0.75}
-      stretch={0.35}
+      swell={0.7}
+      stretch={0.3}
       glow={0.35}
       fade={0.35}
-      opacity={0.58}
+      opacity={0.46}
       intro={false}
       mouseInteraction={true}
       clickShock={false}

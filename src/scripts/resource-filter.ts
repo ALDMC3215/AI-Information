@@ -48,13 +48,11 @@ function initResourceExplorers(): void {
       sourceBtns.forEach((btn) => {
         const isOn = (btn.dataset.filterSource ?? '') === activeSource;
         btn.setAttribute('aria-pressed', String(isOn));
-        btn.classList.toggle('btn-soft', isOn);
       });
 
       funcBtns.forEach((btn) => {
         const isOn = (btn.dataset.filterFunc ?? '') === activeFunc;
         btn.setAttribute('aria-pressed', String(isOn));
-        btn.classList.toggle('btn-soft', isOn);
       });
     };
 

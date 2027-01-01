@@ -59,7 +59,7 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 export function makeBtn(label: string, active: boolean, onClick: () => void): HTMLButtonElement {
   const b = el('button', {
     type: 'button',
-    class: active ? 'btn btn-sm btn-primary' : 'btn btn-sm',
+    class: active ? 'filter-pill btn-primary' : 'filter-pill',
     'aria-pressed': String(active),
   }, label);
   b.addEventListener('click', onClick);

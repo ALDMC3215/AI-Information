@@ -347,7 +347,7 @@ const meta = titles[diagramId] ?? {
           <rect x="14" y="34" width="160" height="110" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
           <text x="94" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">۱. پوشه کاری</text>
           <text x="94" y="90" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">تغییر روی دیسک</text>
-          <text x="94" y="116" text-anchor="middle" font-size="11" fill="var(--ink-muted)">هنوز ثبت نشده</text>
+          <text x="94" y="116" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">هنوز ثبت نشده</text>
         </g>
 
         <g data-diag-step="1">
@@ -363,7 +363,7 @@ const meta = titles[diagramId] ?? {
           <rect x="389" y="34" width="160" height="110" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
           <text x="469" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">۳. تاریخچه Git محلی</text>
           <text x="469" y="90" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">ثبت با git commit</text>
-          <text x="469" y="116" text-anchor="middle" font-size="11" fill="var(--ink-muted)">فقط روی کامپیوتر شما</text>
+          <text x="469" y="116" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">فقط روی کامپیوتر شما</text>
         </g>
 
         <g data-diag-step="3">
@@ -443,7 +443,7 @@ const meta = titles[diagramId] ?? {
           <text x="165" y="84" text-anchor="middle" font-size="12" fill="var(--ink-primary)">id (Primary Key) : CUST-01</text>
           <text x="165" y="112" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">name: نانوایی سنگکی نمونه شرق</text>
           <text x="165" y="140" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">city: تهران · tier: عمده</text>
-          <text x="165" y="172" text-anchor="middle" font-size="11" fill="var(--ink-muted)">هر مشتری فقط یک ردیف مرجع دارد</text>
+          <text x="165" y="172" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">هر مشتری فقط یک ردیف مرجع دارد</text>
         </g>
 
         <g data-diag-step="1">
@@ -455,7 +455,7 @@ const meta = titles[diagramId] ?? {
           <text x="565" y="84" text-anchor="middle" font-size="12" fill="var(--ink-primary)">id (Primary Key) : ORD-4021</text>
           <text x="565" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-forest)">customer_id → CUST-01</text>
           <text x="565" y="140" text-anchor="middle" font-size="12" fill="var(--ink-secondary)">product: آرد سبوس‌دار · qty: 120</text>
-          <text x="565" y="172" text-anchor="middle" font-size="11" fill="var(--ink-muted)">ثبت سفارش برای مشتری نامعتبر مسدود می‌شود</text>
+          <text x="565" y="172" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">ثبت سفارش برای مشتری نامعتبر مسدود می‌شود</text>
         </g>
       </svg>
     )}
@@ -466,7 +466,7 @@ const meta = titles[diagramId] ?? {
           <rect x="14" y="34" width="160" height="112" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" />
           <text x="94" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-primary)">۱. ورودی نمونه</text>
           <text x="94" y="92" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">گزارش شیفت صبح</text>
-          <text x="94" y="116" text-anchor="middle" font-size="11" fill="var(--ink-muted)">دسترسی: فقط خواندن</text>
+          <text x="94" y="116" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">دسترسی: فقط خواندن</text>
         </g>
 
         <g data-diag-step="1">
@@ -484,9 +484,9 @@ const meta = titles[diagramId] ?? {
           <text x="503" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-primary)">تایید انسانی اجباری</text>
           <text x="503" y="112" text-anchor="middle" font-size="11" fill="var(--ink-secondary)">بدون ارسال یا تغییر خودکار</text>
 
-          <path d="M590 90 H616" stroke="var(--accent-forest)" stroke-width="2" />
-          <rect x="620" y="34" width="106" height="112" rx="10" fill="var(--accent-mint)" stroke="var(--accent-forest)" />
-          <text x="673" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-ink)">۴. اقدام مجاز</text>
+          <path d="M590 90 H616" stroke="var(--status-success)" stroke-width="2" />
+          <rect x="620" y="34" width="106" height="112" rx="10" fill="var(--status-success-bg)" stroke="var(--status-success)" />
+          <text x="673" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--status-success)">۴. اقدام مجاز</text>
           <text x="673" y="98" text-anchor="middle" font-size="11" fill="var(--ink-primary)">پس از امضای مدیر</text>
         </g>
       </svg>
@@ -545,7 +545,10 @@ const meta = titles[diagramId] ?? {
     transition: opacity 200ms ease, filter 200ms ease;
   }
   [data-diagram-box] svg [data-diag-step].is-dimmed-step {
-    opacity: 0.32;
+    opacity: 0.62;
+  }
+  html[data-theme='dark'] [data-diagram-box] svg [data-diag-step].is-dimmed-step {
+    opacity: 0.7;
   }
   [data-diagram-box] svg [data-diag-step].is-active-step {
     opacity: 1;

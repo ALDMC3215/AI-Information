@@ -150,11 +150,14 @@
   padding-top: 6px;
 }
 .agent-gate__allow {
-  background: var(--accent-forest, var(--ag-ink));
-  color: var(--on-accent, var(--ag-bg));
+  background: var(--status-success, #146C43);
+  color: #FFFFFF;
   min-height: 44px;
   border-radius: var(--ag-inner);
   font-size: 14px;
+}
+html[data-theme="dark"] .agent-gate__allow {
+  color: #091C14;
 }
 .agent-gate__deny {
   color: var(--ag-ink);

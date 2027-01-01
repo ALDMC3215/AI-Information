@@ -120,7 +120,7 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
       )}
 
       <main id="main-content" class="main-column">
-        <div class={`reading-sheet ${showSidebar ? '' : 'reading-sheet--academy-home'}`}>
+        <div class={`reading-sheet ${!showSidebar && activeNav === 'home' ? 'reading-sheet--canvas' : ''}`}>
           <slot />
         </div>
       </main>
@@ -156,10 +156,10 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
 
     <footer class="site-footer">
       <div>
-        <strong>AI Information</strong> · آکادمی ساخت محصول با هوش مصنوعی · علی فرقانی | تهیه و آموزش
+        <strong>AI Information</strong> · راهنمای تصویری و تعاملی ساخت محصول با هوش مصنوعی · علی فرقانی
       </div>
       <div>
-        پلتفرم آموزشی مستقل و ایستا · مثال‌های کارخانه ساختگی هستند · بدون ردیابی و تبلیغ
+        تمامی مثال‌های کارخانه آموزشی و ساختگی هستند · بدون نیاز به حساب کاربری یا ردیابی
       </div>
     </footer>
 

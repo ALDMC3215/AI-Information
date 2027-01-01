@@ -48,69 +48,35 @@ export default function HomeHeroCta({
       : firstLessonHref;
 
   return (
-    <div style={{ display: 'grid', gap: '16px', marginTop: '28px', justifyItems: 'start' }}>
+    <div style={{ display: 'grid', justifyItems: 'center', gap: '10px', width: '100%' }}>
       {rec.hasProgress && (
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            gap: '12px',
-            padding: '10px 14px',
-            borderRadius: '10px',
-            background: 'var(--bg-surface)',
-            border: '1px solid var(--border-functional)',
-            boxShadow: 'var(--shadow-hairline)',
-          }}
-          role="status"
-          aria-live="polite"
-        >
-          <span className="status-pill status-pill--success">
+        <div className="hero-progress-glass" role="status" aria-live="polite">
+          <span className="hero-progress-pill num-fa">
             {toFaDigits(rec.completedCount)} از {toFaDigits(rec.totalCount)} درس تکمیل‌شده
           </span>
-          <span className="meta-text">
-            پیشرفت واقعی دوره: <strong className="num-fa">{toFaDigits(rec.percent)}٪</strong>
+          <span>
+            پیشرفت واقعی دوره: <strong className="num-fa" style={{ color: '#FFFFFF' }}>{toFaDigits(rec.percent)}٪</strong>
           </span>
-          <div
-            style={{
-              width: '120px',
-              height: '6px',
-              borderRadius: '99px',
-              background: 'var(--bg-subtle)',
-              overflow: 'hidden',
-            }}
-            aria-hidden="true"
-          >
-            <div
-              style={{
-                width: `${rec.percent}%`,
-                height: '100%',
-                background: 'var(--accent-forest)',
-                transition: 'width 260ms ease',
-              }}
-            />
-          </div>
         </div>
       )}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px' }}>
+      <div className="hero-cta-row">
         <a
           href={targetHref}
-          className="btn btn-primary btn-hero-cta"
+          className="btn btn-gold btn-hero-cta"
           data-academy-primary-cta
         >
           <span>
             {rec.isAllComplete
-              ? 'مشاهده خلاصه و گام بعدی دوره'
+              ? 'مشاهده جمع‌بندی و پروژه‌های بعدی ←'
               : rec.hasProgress
-                ? `ادامه یادگیری: درس ${rec.targetLesson.number} · ${rec.targetLesson.title}`
-                : 'شروع یادگیری (درس ۰.۱)'}
+                ? `ادامه از درس ${rec.targetLesson.number}: ${rec.targetLesson.title} ←`
+                : 'شروع یادگیری (درس ۰.۱) ←'}
           </span>
-          <span aria-hidden="true">←</span>
         </a>
 
-        <a href="#course-roadmap" className="btn-text-link">
-          <span>مرور نقشه ۵ ماژول</span>
+        <a href="#course-roadmap" className="hero-secondary-link">
+          <span>دیدن نقشه ۵ ماژول</span>
         </a>
       </div>
     </div>

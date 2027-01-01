@@ -70,52 +70,73 @@ export default function HomeCourseRoadmap({
           ? `${cleanBase}learn/${firstIncomplete.chapterSlug}/${firstIncomplete.lessonId}/`
           : mod.moduleHref;
 
+        const ord = `۰${toFaDigits(mIdx + 1)}`;
+
         return (
           <SpotlightCard
             key={mod.partId}
-            theme="auto"
+            theme={containsTarget ? 'dark' : 'auto'}
+            spotlightColor={containsTarget ? '#FFDC5A' : undefined}
             lift={true}
-            spotlightSize={260}
-            intensity={containsTarget ? 0.24 : 0.14}
+            spotlightSize={280}
+            intensity={containsTarget ? 0.22 : 0.14}
             borderGlow={containsTarget ? 0.9 : 0.65}
             className={`roadmap-module-card ${containsTarget ? 'is-active-module' : ''}`}
             style={{
-              borderRadius: '16px',
-              padding: '22px',
-              border: containsTarget
-                ? '1.5px solid var(--accent-forest)'
-                : '1px solid var(--border-functional)',
+              borderRadius: '22px',
+              background: containsTarget
+                ? 'linear-gradient(145deg, #171748, #39308E 73%, #7039AE)'
+                : undefined,
+              border: containsTarget ? '0' : undefined,
             }}
           >
             <div className="roadmap-module-head">
               <div className="roadmap-module-title-wrap">
-                <span className="roadmap-step-index" data-active={containsTarget || isCompleted ? 'true' : undefined}>
-                  {isCompleted ? '✓' : toFaDigits(mIdx + 1)}
+                <span
+                  className="roadmap-step-index"
+                  data-done={isCompleted ? 'true' : undefined}
+                >
+                  {isCompleted ? '✓' : ord}
                 </span>
                 <div>
-                  <span className="meta-text" style={{ fontWeight: 700, color: isCompleted || containsTarget ? 'var(--accent-forest)' : 'var(--ink-muted)' }}>
+                  <span
+                    className="meta-text"
+                    style={{
+                      fontWeight: 700,
+                      color: containsTarget
+                        ? 'var(--brand-gold)'
+                        : isCompleted
+                          ? 'var(--status-success)'
+                          : 'var(--brand-violet)',
+                    }}
+                  >
                     ماژول {mod.numberFa} · {toFaDigits(mod.chapters.length)} فصل · {toFaDigits(modTotal)} درس
                   </span>
-                  <h3 style={{ marginTop: '2px', fontSize: '1.22rem' }}>{mod.title}</h3>
+                  <h3 style={{ marginTop: '3px', fontSize: '1.25rem' }}>{mod.title}</h3>
                 </div>
               </div>
 
               <div className="roadmap-module-status">
                 <span
                   className={`status-pill ${
-                    isCompleted
-                      ? 'status-pill--success'
-                      : containsTarget
-                        ? 'status-pill--info'
-                        : 'status-pill--neutral'
+                    containsTarget
+                      ? 'status-pill--warn'
+                      : isCompleted
+                        ? 'status-pill--success'
+                        : 'status-pill--info'
                   }`}
+                  style={
+                    containsTarget
+                      ? { background: 'rgba(255, 220, 90, 0.2)', color: '#FFDC5A' }
+                      : undefined
+                  }
                 >
                   {isCompleted
                     ? 'تکمیل‌شده'
                     : containsTarget
                       ? modDone > 0
                         ? 'در حال یادگیری'
-                        : 'پیشنهاد فعلی'
+                        : 'گام پیشنهادی الان'
                       : `${toFaDigits(modDone)} از ${toFaDigits(modTotal)} درس`}
                 </span>
               </div>
@@ -146,9 +167,9 @@ export default function HomeCourseRoadmap({
                 <small>{toFaDigits(modDone)} از {toFaDigits(modTotal)} درس تکمیل‌شده</small>
               </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+              <div className="roadmap-module-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
                 <a href={mod.moduleHref} className="btn btn-sm">
-                  <span>مرور ماژول</span>
+                  <span>مرور دستاوردها</span>
                 </a>
                 <a
                   href={entryHref}

@@ -69,11 +69,11 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
     <div class="res-filter-group">
       <span class="meta-text" style="font-weight: 700;">دسته اصلی مرجع:</span>
       <div class="res-chips" role="group" aria-label="فیلتر دسته اصلی">
-        <button type="button" class="btn btn-sm btn-soft" data-filter-source="ALL" aria-pressed="true">
+        <button type="button" class="filter-pill" data-filter-source="ALL" aria-pressed="true">
           همه ({toFaDigits(totalCount)})
         </button>
         {sourceCategories.map((cat) => (
-          <button type="button" class="btn btn-sm" data-filter-source={cat} aria-pressed="false">
+          <button type="button" class="filter-pill" data-filter-source={cat} aria-pressed="false">
             <bdi dir="ltr">{cat}</bdi> ({toFaDigits(sourceCounts[cat])})
           </button>
         ))}
@@ -83,11 +83,11 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
     <div class="res-filter-group">
       <span class="meta-text" style="font-weight: 700;">دسته کاربردی:</span>
       <div class="res-chips" role="group" aria-label="فیلتر دسته کاربردی">
-        <button type="button" class="btn btn-sm btn-soft" data-filter-func="ALL" aria-pressed="true">
+        <button type="button" class="filter-pill" data-filter-func="ALL" aria-pressed="true">
           همه کاربردها
         </button>
         {functionalCategories.map((fn) => (
-          <button type="button" class="btn btn-sm" data-filter-func={fn} aria-pressed="false">
+          <button type="button" class="filter-pill" data-filter-func={fn} aria-pressed="false">
             {fn}
           </button>
         ))}
@@ -221,12 +221,12 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
   .res-card {
     background: var(--bg-surface);
     border: 1px solid var(--border-functional);
-    border-radius: var(--radius-lg);
+    border-radius: 20px;
     box-shadow: var(--shadow-card);
-    padding: 16px;
+    padding: 20px 22px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     min-width: 0;
   }
   .res-card[hidden] {
@@ -238,9 +238,9 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
     align-items: center;
     gap: 6px;
     padding: 8px 10px;
-    border-radius: max(6px, calc(var(--radius-lg) - 8px));
-    background: var(--bg-inset);
-    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-functional);
   }
   .res-domain-pill {
     font-family: "JetBrains Mono", ui-monospace, monospace;
@@ -251,6 +251,7 @@ const functionalCategories = Array.from(new Set(resources.map((r) => r.functiona
   .res-card-title {
     font-size: 1.05rem;
     line-height: 1.45;
+    margin-top: 2px;
   }
   .res-orig-name {
     font-size: 0.875rem;
