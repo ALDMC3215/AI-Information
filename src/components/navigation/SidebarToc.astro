@@ -1,102 +1,88 @@
 ---
 import { BOOK_PARTS } from '../../data/parts';
 import { CHAPTERS } from '../../data/chapters';
-import { MODULES_META } from '../../data/modules-meta';
-import { ALL_COURSE_LESSONS } from '../../data/course-map';
-import { toFaDigits, withBase } from '../../utils/paths';
-import Icon from '../common/Icon.astro';
 import RichText from '../common/RichText.astro';
+import Icon from '../common/Icon.astro';
 
 interface Props {
-  activeSlug?: string;
-  activeLessonKey?: string;
   idPrefix?: string;
+  showHeading?: boolean;
 }
 
-const { activeSlug = '', activeLessonKey = '', idPrefix = 'side' } = Astro.props;
-const activeChapter = CHAPTERS.find((c) => c.slug === activeSlug);
-const totalLessons = ALL_COURSE_LESSONS.length;
+const { idPrefix = 'side', showHeading = true } = Astro.props;
+const shortPartLabels: Record<string, string> = {
+  'part-1': 'بخش ۱ · مبانی وب',
+  'part-2': 'بخش ۲ · ابزار، پرامپت و طراحی',
+  'part-3': 'بخش ۳ · اجرای محلی، Git و انتشار',
+  'part-4': 'بخش ۴ · API، دیتابیس و ایجنت',
+  'part-5': 'بخش ۵ · کار واقعی، کیفیت و منابع',
+};
 ---
 
-<div class="toc-wrapper" data-toc-root={idPrefix}>
-  <div class="sidebar-progress">
-    <div class="sidebar-progress-row">
-      <span>پیشرفت واقعی دوره</span>
-      <strong data-read-summary>۰ از {toFaDigits(totalLessons)} درس</strong>
-    </div>
-    <div
-      class="progress-track"
-      role="progressbar"
-      aria-label="پیشرفت درس‌های تکمیل‌شده"
-      aria-valuemin="0"
-      aria-valuemax={totalLessons}
-      aria-valuenow="0"
-      data-read-progressbar
-    >
-      <div class="progress-fill" data-read-fill></div>
-    </div>
-  </div>
+<nav class="toc-nav" aria-label="فهرست مطالب" data-toc-root={idPrefix}>
+  {showHeading && <p class="toc-heading">فهرست مطالب</p>}
 
-  <nav aria-label="ساختار دوره: ماژول‌ها، فصل‌ها و درس‌ها">
+  <div class="toc-groups">
     {BOOK_PARTS.map((part) => {
       const partChapters = CHAPTERS.filter((c) => c.partId === part.id);
-      const modMeta = MODULES_META[part.id];
-      const isModOpen = activeChapter ? activeChapter.partId === part.id : part.order === 1;
       return (
-        <details class="toc-group" open={isModOpen}>
-          <summary class="toc-group-summary">
-            <span>ماژول {modMeta?.numberFa ?? toFaDigits(part.order)} · {modMeta?.shortTitle ?? part.title}</span>
-            <Icon name="chevron-down" size={16} />
-          </summary>
+        <div class="toc-part">
+          <a href={`#${part.id}`} class="toc-part-title">
+            {shortPartLabels[part.id] ?? part.title}
+          </a>
 
-          <ul class="toc-group-list">
-            <li>
-              <a href={withBase(`modules/${part.id}/`)} class="toc-mod-link">
-                <span>نمای کلی و مرور ماژول {modMeta?.numberFa}</span>
-              </a>
-            </li>
+          <ul class="toc-chapter-list">
             {partChapters.map((ch) => {
-              const isCurrentChapter = ch.slug === activeSlug;
+              const listId = `${idPrefix}-toc-ch-${ch.number}`;
+              const isOpen = ch.number === 0;
               return (
-                <li>
-                  <a
-                    href={withBase(`learn/${ch.slug}/`)}
-                    class={`toc-link ${isCurrentChapter && !activeLessonKey ? 'active' : ''}`}
-                    aria-current={isCurrentChapter && !activeLessonKey ? 'page' : undefined}
-                    data-toc-chapter={ch.slug}
-                  >
-                    <span class="toc-num">{ch.numberFa}</span>
-                    <span>{ch.title}</span>
-                    <span class="toc-chapter-tally meta-text" data-toc-chapter-tally={ch.slug}></span>
-                  </a>
+                <li class="toc-chapter-item" data-toc-item={`ch-${ch.number}`}>
+                  <div class="toc-chapter-row">
+                    <a
+                      href={`#ch-${ch.number}`}
+                      class="toc-chapter-link"
+                      data-toc-chapter-link={`ch-${ch.number}`}
+                    >
+                      <span class="toc-num num-fa">{ch.numberFa}</span>
+                      <span>{ch.title}</span>
+                    </a>
+                    <button
+                      type="button"
+                      class="toc-toggle"
+                      data-toc-toggle={listId}
+                      aria-expanded={String(isOpen)}
+                      aria-controls={listId}
+                      aria-label={`نمایش زیربخش های فصل ${ch.numberFa}`}
+                    >
+                      <Icon name="chevron-down" size={14} />
+                    </button>
+                  </div>
 
-                  {isCurrentChapter && (
-                    <ul class="toc-sub-lessons" aria-label={`درس‌های فصل ${ch.numberFa}`}>
-                      {ch.lessons.map((l) => {
-                        const lKey = `${ch.slug}/${l.id}`;
-                        const isCurLesson = lKey === activeLessonKey;
-                        return (
-                          <li>
-                            <a
-                              href={withBase(`learn/${ch.slug}/${l.id}/`)}
-                              class={`toc-lesson-link ${isCurLesson ? 'is-current-lesson' : ''}`}
-                              aria-current={isCurLesson ? 'page' : undefined}
-                              data-toc-lesson={lKey}
-                            >
-                              <span class="toc-lesson-dot" data-toc-lesson-dot={lKey} aria-hidden="true"></span>
-                              <span class="toc-lesson-label">{l.number} · <RichText text={l.title} /></span>
-                            </a>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
+                  <ul
+                    id={listId}
+                    class="toc-lessons-list"
+                    aria-label={`مباحث فصل ${ch.numberFa}`}
+                    hidden={!isOpen}
+                  >
+                    {ch.lessons.map((l) => (
+                      <li>
+                        <a
+                          href={`#lesson-${l.id}`}
+                          class="toc-lesson-link"
+                          data-toc-lesson-link={`lesson-${l.id}`}
+                        >
+                          <span class="toc-lesson-num num-fa">{l.number}</span>
+                          <span><RichText text={l.title} /></span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               );
             })}
           </ul>
-        </details>
+        </div>
       );
     })}
-  </nav>
-</div>
+  </div>
+</nav>

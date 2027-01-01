@@ -9,71 +9,51 @@ import SidebarToc from '../components/navigation/SidebarToc.astro';
 import SearchModal from '../components/navigation/SearchModal.astro';
 import DiagramZoomModal from '../components/visuals/DiagramZoomModal.astro';
 import Icon from '../components/common/Icon.astro';
-import { ALL_COURSE_LESSONS } from '../data/course-map';
 import { withBase } from '../utils/paths';
 
 interface Props {
   title: string;
   description: string;
-  activeNav?: 'home' | 'learn' | 'resources' | 'glossary' | 'executive';
-  activeSlug?: string;
-  activeLessonKey?: string;
   showSidebar?: boolean;
 }
 
-const {
-  title,
-  description,
-  activeNav = 'home',
-  activeSlug = '',
-  activeLessonKey = '',
-  showSidebar = true,
-} = Astro.props;
+const { title, description, showSidebar = true } = Astro.props;
 
-const base = import.meta.env.BASE_URL.endsWith('/')
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-
-const curriculumManifest = ALL_COURSE_LESSONS.map((n) => ({
-  key: n.lessonKey,
-  chapterSlug: n.chapter.slug,
-  lessonId: n.lesson.id,
-  partId: n.part.id,
-  number: n.lesson.number,
-  title: n.lesson.title.replace(/`/g, ''),
-  chapterTitle: `فصل ${n.chapter.numberFa}: ${n.chapter.title.replace(/`/g, '')}`,
-}));
+const vazirArabic = withBase('fonts/vazirmatn-arabic-wght-normal.woff2');
+const vazirLatin = withBase('fonts/vazirmatn-latin-wght-normal.woff2');
+const mono400 = withBase('fonts/jetbrains-mono-latin-400-normal.woff2');
+const mono600 = withBase('fonts/jetbrains-mono-latin-600-normal.woff2');
 
 const fontFacesCss = `
 @font-face {
-  font-family: 'Vazirmatn Variable';
+  font-family: "Vazirmatn Variable";
   font-style: normal;
-  font-display: swap;
   font-weight: 100 900;
-  src: url('${base}fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2-variations');
-  unicode-range: U+0, U+D, U+20, U+A0, U+60C-60D, U+610-612, U+615, U+61B, U+61F, U+621-63A, U+63D, U+640-658, U+65A-65B, U+660-671, U+674, U+679, U+67C, U+67E, U+681, U+685-686, U+688-689, U+691, U+693, U+695-696, U+698, U+69A, U+6A0-6A1, U+6A4, U+6A9-6AD, U+6AF, U+6B5, U+6BA, U+6BC-6BE, U+6C0-6C3, U+6C6-6D0, U+6D2-6D5, U+6DC-6DE, U+6E9, U+6F0-6F9, U+762-763, U+200C-200E, U+2010-2011, U+FB50-FB51, U+FB56-FB59, U+FB66-FB6D, U+FB7A-FB7D, U+FB88-FB95, U+FB9E-FB9F, U+FBA5, U+FBA7-FBB1, U+FBBF-FBC0, U+FBD3-FBDC, U+FBDE-FBDF, U+FBE2-FBE3, U+FBE8-FBE9, U+FBFC-FBFF, U+FD3E-FD3F, U+FDF2, U+FDFC, U+FE70-FE74, U+FE76-FEFC;
+  font-display: swap;
+  src: url("${vazirArabic}") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+2010-2011, U+25CC;
 }
 @font-face {
-  font-family: 'Vazirmatn Variable';
+  font-family: "Vazirmatn Variable";
   font-style: normal;
-  font-display: swap;
   font-weight: 100 900;
-  src: url('${base}fonts/vazirmatn-latin-wght-normal.woff2') format('woff2-variations');
-  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-display: swap;
+  src: url("${vazirLatin}") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
 }
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: "JetBrains Mono";
   font-style: normal;
-  font-display: swap;
   font-weight: 400;
-  src: url('${base}fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+  src: url("${mono400}") format("woff2");
 }
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: "JetBrains Mono";
   font-style: normal;
-  font-display: swap;
   font-weight: 600;
-  src: url('${base}fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2');
+  font-display: swap;
+  src: url("${mono600}") format("woff2");
 }
 `;
 
@@ -90,13 +70,7 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
-    <link
-      rel="preload"
-      as="font"
-      href={withBase('fonts/vazirmatn-arabic-wght-normal.woff2')}
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" as="font" href={vazirArabic} type="font/woff2" crossorigin />
     <style set:html={fontFacesCss} />
     <script is:inline>
       try {
@@ -107,22 +81,20 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
       } catch (e) {}
     </script>
   </head>
-  <body>
-    <a href="#main-content" class="skip-link">پرش به محتوای اصلی</a>
+  <body id="top">
+    <a href="#main-content" class="skip-link">پرش به متن اصلی</a>
 
-    <Header activeNav={activeNav} hasSidebar={showSidebar} />
+    <Header />
 
-    <div class={`book-shell ${showSidebar ? '' : 'no-sidebar'}`}>
+    <div class={`doc-shell ${showSidebar ? '' : 'no-sidebar'}`}>
       {showSidebar && (
-        <aside class="book-sidebar" aria-label="موقعیت در مسیر دوره و درس‌ها">
-          <SidebarToc activeSlug={activeSlug} activeLessonKey={activeLessonKey} idPrefix="sidebar" />
+        <aside class="doc-sidebar" aria-label="منوی فهرست مطالب">
+          <SidebarToc idPrefix="sidebar" />
         </aside>
       )}
 
-      <main id="main-content" class="main-column">
-        <div class={`reading-sheet ${!showSidebar && activeNav === 'home' ? 'reading-sheet--canvas' : ''}`}>
-          <slot />
-        </div>
+      <main id="main-content" class="doc-main">
+        <slot />
       </main>
     </div>
 
@@ -131,44 +103,28 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
       id="mobile-toc-drawer"
       role="dialog"
       aria-modal="true"
-      aria-label="فهرست مسیر یادگیری آکادمی"
+      aria-label="فهرست مطالب"
       hidden
     >
       <div class="drawer-panel">
         <div class="modal-head">
-          <strong>مسیر یادگیری آکادمی</strong>
+          <strong>فهرست مطالب</strong>
           <button type="button" class="icon-btn" data-close-drawer aria-label="بستن فهرست">
             <Icon name="close" size={18} />
           </button>
         </div>
-        <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
-          <a href={withBase('')} class="btn btn-sm" style="flex: 1 1 auto;">نقشه دوره</a>
-          <a href={withBase('resources/')} class="btn btn-sm" style="flex: 1 1 auto;">۹۴ منبع</a>
-          <a href={withBase('glossary/')} class="btn btn-sm" style="flex: 1 1 auto;">واژه‌نامه</a>
-          <a href={withBase('executive-review/')} class="btn btn-sm" style="flex: 1 1 auto;">مرور مدیریتی</a>
-        </div>
-        <SidebarToc activeSlug={activeSlug} activeLessonKey={activeLessonKey} idPrefix="drawer" />
+        <SidebarToc idPrefix="drawer" showHeading={false} />
       </div>
     </div>
 
     <SearchModal />
     <DiagramZoomModal />
 
-    <footer class="site-footer">
-      <div>
-        <strong>AI Information</strong> · راهنمای تصویری و تعاملی ساخت محصول با هوش مصنوعی · علی فرقانی
-      </div>
-      <div>
-        تمامی مثال‌های کارخانه آموزشی و ساختگی هستند · بدون نیاز به حساب کاربری یا ردیابی
-      </div>
+    <footer class="doc-footer">
+      <span>AI Information · علی فرقانی</span>
+      <span>یه یادداشت آموزشی ساده · همه مثال های کارخانه ساختگین.</span>
     </footer>
 
-    <script
-      type="application/json"
-      id="academy-manifest-data"
-      data-base-url={base}
-      set:html={JSON.stringify(curriculumManifest)}
-    />
     <script>
       import '../scripts/shell';
       import '../scripts/demos';

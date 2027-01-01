@@ -1,42 +1,33 @@
 ---
 import { CHAPTERS } from '../../data/chapters';
-import { GLOSSARY_ENTRIES } from '../../data/glossary';
 import resourcesRaw from '../../data/resource-library.json';
 import type { ResourceRecord } from '../../data/types';
-import { withBase } from '../../utils/paths';
 import Icon from '../common/Icon.astro';
 
 const resources = resourcesRaw as ResourceRecord[];
 
 const searchIndex = [
   ...CHAPTERS.map((ch) => ({
-    kind: 'فصل و درس',
+    kind: 'فصل',
     title: `فصل ${ch.numberFa}: ${ch.title}`,
     subtitle: ch.subtitle,
-    url: withBase(`learn/${ch.slug}/`),
-    blob: `${ch.numberFa} ${ch.title} ${ch.subtitle} ${ch.level} ${ch.executiveSummary.keyIdea} ${ch.lessons.map((l) => `${l.title} ${l.question}`).join(' ')}`,
+    url: `#ch-${ch.number}`,
+    blob: `${ch.numberFa} ${ch.title} ${ch.subtitle} ${ch.executiveSummary.keyIdea}`,
   })),
   ...CHAPTERS.flatMap((ch) =>
     ch.lessons.map((l) => ({
-      kind: 'درس مستقیم',
+      kind: 'بخش',
       title: `${l.number} · ${l.title}`,
-      subtitle: `در فصل ${ch.numberFa} (${ch.title}) — ${l.question}`,
-      url: withBase(`learn/${ch.slug}/${l.id}/`),
+      subtitle: `توی فصل ${ch.numberFa} (${ch.title}) — ${l.question}`,
+      url: `#lesson-${l.id}`,
       blob: `${l.number} ${l.title} ${l.question} ${(l.shortDefinitions ?? []).map((d) => `${d.term} ${d.summary}`).join(' ')}`,
     }))
   ),
-  ...GLOSSARY_ENTRIES.map((g) => ({
-    kind: 'واژه‌نامه',
-    title: `${g.termEn} — ${g.termFa}`,
-    subtitle: g.summary,
-    url: `${withBase('glossary/')}#${g.id}`,
-    blob: `${g.termEn} ${g.termFa} ${g.category} ${g.summary}`,
-  })),
   ...resources.map((r) => ({
-    kind: 'کتابخانه منابع',
+    kind: 'منبع / ابزار',
     title: r.shortTitle,
     subtitle: `${r.sourceCategory} · ${r.functionalCategory} — ${r.realUse}`,
-    url: withBase('resources/'),
+    url: '#ch-18',
     blob: `${r.shortTitle} ${r.originalName} ${r.domain} ${r.sourceCategory} ${r.functionalCategory} ${r.realUse} ${r.example}`,
   })),
 ];
@@ -52,30 +43,30 @@ const searchIndex = [
 >
   <div class="modal-card">
     <div class="modal-head">
-      <h2 id="search-modal-title" style="font-size: 1.25rem;">جستجو در کل کتابچه (فصل‌ها، واژه‌نامه و ۹۴ منبع)</h2>
+      <h2 id="search-modal-title" style="font-size: 1.2rem;">جستجو توی مطالب و منابع</h2>
       <button type="button" class="icon-btn" data-close-search aria-label="بستن جستجو">
         <Icon name="close" size={18} />
       </button>
     </div>
 
     <div style="display: grid; gap: 8px;">
-      <label for="global-search-input" style="font-weight: 600;">عبارت فارسی یا انگلیسی بنویسید:</label>
+      <label for="global-search-input" style="font-weight: 600;">عبارت فارسی یا انگلیسی بنویس:</label>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
         <input
           id="global-search-input"
           type="search"
           class="res-search-input"
           style="flex: 1 1 260px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--bg-paper); color: var(--ink-primary);"
-          placeholder="مثلاً: GitHub، RLS، پرامپت، کپی، کارخانه، OCR..."
+          placeholder="مثلا: GitHub، RLS، پرامپت، کارخانه، OCR..."
         />
         <button type="button" class="btn btn-sm" id="global-search-clear">پاک کردن</button>
       </div>
       <small id="global-search-hint" class="meta-text" aria-live="polite">
-        برای جستجو حداقل ۲ حرف وارد کنید یا کلید Esc را برای بستن بزنید.
+        حداقل ۲ حرف بنویس یا Esc رو بزن تا بسته بشه.
       </small>
     </div>
 
-    <div id="global-search-results" style="margin-top: 16px; display: grid; gap: 10px;"></div>
+    <div id="global-search-results" style="margin-top: 16px; display: grid; gap: 8px;"></div>
   </div>
 </div>
 

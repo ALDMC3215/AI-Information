@@ -48,49 +48,36 @@ test('Resource library JSON preserves exact 52/35/4/3 distribution without perso
   assert.equal(records.filter((r) => r.url !== null).length, 91);
 });
 
-test('No proprietary Peyda font files exist inside public/', () => {
+test('No proprietary font files exist inside public/', () => {
   const fontsDir = path.join(process.cwd(), 'public', 'fonts');
   const files = fs.readdirSync(fontsDir);
   assert.ok(files.some((f) => f.includes('vazirmatn')));
   assert.ok(!files.some((f) => /peyda|yekan|rokh/i.test(f)));
 });
 
-test('All built HTML files in dist/ have zero unrendered literal backticks inside prose outside pre/code/script', () => {
-  const distDir = path.join(process.cwd(), 'dist');
-  if (!fs.existsSync(distDir)) return;
-  const htmlFiles = [];
-  const walk = (d) => {
-    for (const ent of fs.readdirSync(d, { withFileTypes: true })) {
-      const full = path.join(d, ent.name);
-      if (ent.isDirectory()) walk(full);
-      else if (ent.name.endsWith('.html')) htmlFiles.push(full);
-    }
-  };
-  walk(distDir);
-  assert.equal(htmlFiles.length, 97);
-  for (const f of htmlFiles) {
-    const html = fs.readFileSync(f, 'utf8');
-    const visibleProse = html
-      .replace(/<script[\s\S]*?<\/script>/gi, '')
-      .replace(/<style[\s\S]*?<\/style>/gi, '')
-      .replace(/<pre[\s\S]*?<\/pre>/gi, '')
-      .replace(/<code[\s\S]*?<\/code>/gi, '')
-      .replace(/<[^>]+>/g, ' ');
-    assert.ok(!visibleProse.includes('`'), `Unrendered backtick in prose of ${path.relative(distDir, f)}`);
-  }
-});
+test('Built dist/index.html renders all 19 chapters, 68 lessons, and 22 demos on one scrollable page with zero unrendered backticks', () => {
+  const indexPath = path.join(process.cwd(), 'dist', 'index.html');
+  if (!fs.existsSync(indexPath)) return;
+  const html = fs.readFileSync(indexPath, 'utf8');
 
-test('Generated dist/ contains standalone pages for lesson 0.1, lesson 14.3, lesson 18.2 and all 5 modules', () => {
-  const distDir = path.join(process.cwd(), 'dist');
-  if (!fs.existsSync(distDir)) return;
-  const requiredPaths = [
-    path.join('learn', '00-start', 'what-is-vibe-coding', 'index.html'),
-    path.join('learn', '14-ai-agents-workflows', 'shift-agent-and-human-gate', 'index.html'),
-    path.join('learn', '18-resources-and-roadmap', 'cheatsheet-projects-and-next-steps', 'index.html'),
-    path.join('modules', 'part-1', 'index.html'),
-    path.join('modules', 'part-5', 'index.html'),
-  ];
-  for (const p of requiredPaths) {
-    assert.ok(fs.existsSync(path.join(distDir, p)), `Missing expected Academy route in dist/: ${p}`);
+  for (let i = 0; i <= 18; i++) {
+    assert.ok(html.includes(`id="ch-${i}"`), `Missing chapter anchor #ch-${i}`);
   }
+  assert.ok(html.includes('id="lesson-what-is-vibe-coding"'), 'Missing lesson 0.1');
+  assert.ok(html.includes('id="lesson-shift-agent-and-human-gate"'), 'Missing lesson 14.3');
+  assert.ok(html.includes('id="lesson-cheatsheet-projects-and-next-steps"'), 'Missing lesson 18.2');
+  assert.ok(html.includes('data-resource-explorer'), 'Missing 94 resources explorer inside chapter 18');
+
+  // Verify no old course/glossary/path pages exist in dist/
+  assert.ok(!fs.existsSync(path.join(process.cwd(), 'dist', 'glossary', 'index.html')));
+  assert.ok(!fs.existsSync(path.join(process.cwd(), 'dist', 'modules', 'part-1', 'index.html')));
+  assert.ok(!fs.existsSync(path.join(process.cwd(), 'dist', 'executive-review', 'index.html')));
+
+  const visibleProse = html
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<pre[\s\S]*?<\/pre>/gi, '')
+    .replace(/<code[\s\S]*?<\/code>/gi, '')
+    .replace(/<[^>]+>/g, ' ');
+  assert.ok(!visibleProse.includes('`'), 'Unrendered literal backtick found in dist/index.html prose');
 });

@@ -1,201 +1,80 @@
 ---
 import BookLayout from '../layouts/BookLayout.astro';
-import HomeHeroArt from '../components/interactive/HomeHeroArt';
-import HomeHeroCta from '../components/interactive/HomeHeroCta';
-import HomeCourseRoadmap, { type RoadmapModuleItem } from '../components/interactive/HomeCourseRoadmap';
-import { CHAPTERS } from '../data/chapters';
-import { BOOK_PARTS } from '../data/parts';
-import { MODULES_META } from '../data/modules-meta';
-import { ALL_COURSE_LESSONS } from '../data/course-map';
-import { GLOSSARY_ENTRIES } from '../data/glossary';
-import resourcesRaw from '../data/resource-library.json';
-import { toFaDigits, withBase } from '../utils/paths';
+import LessonView from '../components/book/LessonView.astro';
+import RichText from '../components/common/RichText.astro';
 import Icon from '../components/common/Icon.astro';
+import { BOOK_PARTS } from '../data/parts';
+import { CHAPTERS } from '../data/chapters';
+import { toFaDigits } from '../utils/paths';
 
-const resourcesCount = (resourcesRaw as unknown[]).length;
-const totalLessons = ALL_COURSE_LESSONS.length;
-
-const cleanInline = (s: string) => s.replace(/`/g, '');
-
-const orderedCompactLessons = ALL_COURSE_LESSONS.map((n) => ({
-  key: n.lessonKey,
-  chapterSlug: n.chapter.slug,
-  lessonId: n.lesson.id,
-  partId: n.part.id,
-  number: n.lesson.number,
-  title: cleanInline(n.lesson.title),
-  chapterTitle: `فصل ${n.chapter.numberFa}: ${cleanInline(n.chapter.title)}`,
-}));
-
-const roadmapModules: RoadmapModuleItem[] = BOOK_PARTS.map((part) => {
-  const modMeta = MODULES_META[part.id];
-  const modChapters = CHAPTERS.filter((c) => c.partId === part.id);
-  const modLessons = orderedCompactLessons.filter((l) => l.partId === part.id);
-  return {
-    partId: part.id,
-    numberFa: modMeta.numberFa,
-    title: modMeta.shortTitle,
-    tagline: modMeta.tagline,
-    moduleHref: withBase(`modules/${part.id}/`),
-    chapters: modChapters.map((ch) => ({
-      numberFa: ch.numberFa,
-      title: ch.title,
-      slug: ch.slug,
-      href: withBase(`learn/${ch.slug}/`),
-      lessonKeys: ch.lessons.map((l) => `${ch.slug}/${l.id}`),
-    })),
-    lessons: modLessons,
-  };
-});
-
-const firstLesson = ALL_COURSE_LESSONS[0];
-const firstLessonHref = withBase(`learn/${firstLesson.chapter.slug}/${firstLesson.lesson.id}/`);
+const totalLessons = CHAPTERS.reduce((sum, ch) => sum + ch.lessons.length, 0);
 ---
 
 <BookLayout
-  title="AI Information | از ایده تا محصول واقعی با هوش مصنوعی"
-  description="مسیر آموزشی تصویری و گام‌به‌گام ساخت محصول با هوش مصنوعی در ۵ ماژول و ۶۸ درس مستقل، ویژه مدیران و سازندگان بدون سابقه برنامه‌نویسی."
-  activeNav="home"
-  showSidebar={false}
+  title="AI Information | از ایده تا ساخت یه محصول با هوش مصنوعی"
+  description="یه یادداشت آموزشی ساده و مرتب در ۱۹ فصل؛ از فایل و مرورگر تا پرامپت، Git، API، دیتابیس و امنیت هنگام کار با هوش مصنوعی."
+  showSidebar={true}
 >
-  <!-- Calm Warm Espresso & Copper Hero -->
-  <section class="academy-hero" aria-label="معرفی آکادمی AI Information">
-    <div class="academy-hero-art" aria-hidden="true">
-      <HomeHeroArt client:idle />
-    </div>
-
-    <div class="academy-hero-content">
-      <p class="academy-eyebrow num-fa">
-        ۵ ماژول · {toFaDigits(totalLessons)} درس کوتاه و کاربردی · علی فرقانی
-      </p>
-
-      <h1>
-        از ایده روی کاغذ
-        <span class="hero-gold-accent">تا محصول واقعی با هوش مصنوعی</span>
-      </h1>
-
-      <p class="academy-hero-lead">
-        مسیر گام‌به‌گام و بدون کدنویسی برای مدیران؛ ایده کسب‌وکارتان را دقیق تعریف کنید، خروجی ابزارهای AI را بسنجید و پیش از انتشار جلوی خطاهای پرهزینه را بگیرید.
-      </p>
-
-      <HomeHeroCta
-        orderedLessons={orderedCompactLessons}
-        baseUrl={import.meta.env.BASE_URL}
-        firstLessonHref={firstLessonHref}
-        finalOverviewHref={withBase('modules/part-5/')}
-        client:load
-      />
-    </div>
-  </section>
-
-  <!-- Minimal Divided Metric Strip (No Stacked Heavy Boxes) -->
-  <div class="topstats" aria-label="ساختار دوره">
-    <div class="stat">
-      <strong class="num-fa">۵</strong>
-      <span>ماژول پیوسته</span>
-    </div>
-    <div class="stat">
-      <strong class="num-fa">{toFaDigits(totalLessons)}</strong>
-      <span>درس مستقل در ۱۹ فصل</span>
-    </div>
-    <div class="stat">
-      <strong class="num-fa">۲۲</strong>
-      <span>دموی امن بدون کدنویسی</span>
-    </div>
-  </div>
-
-  <!-- Airy 4-Step Learning Rhythm (Connected Line Flow Instead of Box Grid) -->
-  <section class="academy-section" aria-labelledby="method-title">
-    <div class="section-heading">
-      <h2 id="method-title">ساختار ثابت هر درس در ۴ گام</h2>
-      <p>هر درس کوتاه و خودکفا است و با مثال روزمره کارخانه جلو می‌رود.</p>
-    </div>
-
-    <ol class="method-steps-rail">
-      <li class="method-step-item">
-        <span class="method-step-badge num-fa">۰۱</span>
-        <div>
-          <strong>موقعیت کاری</strong>
-          <small>مسئله ملموس از کارخانه</small>
-        </div>
-      </li>
-      <li class="method-step-item">
-        <span class="method-step-badge num-fa">۰۲</span>
-        <div>
-          <strong>تشبیه و اصل فنی</strong>
-          <small>درک روشن پیش از اصطلاح</small>
-        </div>
-      </li>
-      <li class="method-step-item">
-        <span class="method-step-badge num-fa">۰۳</span>
-        <div>
-          <strong>نمودار و دموی امن</strong>
-          <small>آزمایش کلیک‌پذیر در مرورگر</small>
-        </div>
-      </li>
-      <li class="method-step-item">
-        <span class="method-step-badge num-fa">۰۴</span>
-        <div>
-          <strong>۲ پرسش و ثبت گام</strong>
-          <small>ذخیره پیشرفت واقعی مسیر</small>
-        </div>
-      </li>
-    </ol>
-
-    <p class="method-reassurance">
-      دسترسی به تمام فصل‌ها از ابتدا آزاد است؛ ثبت «تکمیل‌شده» تنها پس از پاسخ به دو پرسش کوتاه پایان هر درس انجام می‌شود.
+  <header class="doc-intro">
+    <p class="doc-eyebrow">یه یادداشت آموزشی · علی فرقانی</p>
+    <h1>از ایده تا ساخت یه محصول با هوش مصنوعی</h1>
+    <p class="doc-lead">
+      اینجا یه دوره فروشی یا سایت امتحان گرفتن نیست. فقط هر چی تو این مسیر یاد گرفتمو ساده و پشت هم گذاشتم تا هم محکم تر تو ذهن بمونه، هم اگه کسی از صفر میخواد با AI چیزی بسازه یه نقشه روشن دستش باشه.
     </p>
-  </section>
+    <p class="doc-note">
+      همش توی همین یه صفحه است: <span class="num-fa">{toFaDigits(CHAPTERS.length)}</span> فصل و <span class="num-fa">{toFaDigits(totalLessons)}</span> بخش کوتاه، به ترتیب از صفر تا کار واقعی و منابع. از بالا به پایین بخون، یا از منوی کنار مستقیم برو سر قسمتی که الان لازم داری.
+    </p>
+  </header>
 
-  <!-- Progressive Interactive 5-Module Timeline -->
-  <section id="course-roadmap" class="academy-section" aria-labelledby="roadmap-title">
-    <div class="section-heading">
-      <h2 id="roadmap-title">نقشه ۵ گام دوره</h2>
-      <p>روی هر ماژول بزنید تا فصل‌هایش باز شوند؛ ماژول فعال شما همیشه آماده ادامه است.</p>
-    </div>
+  <div class="doc-flow">
+    {BOOK_PARTS.map((part) => {
+      const partChapters = CHAPTERS.filter((c) => c.partId === part.id);
+      return (
+        <section id={part.id} class="guide-part" aria-labelledby={`heading-${part.id}`}>
+          <div class="guide-part-head">
+            <h2 id={`heading-${part.id}`}>{part.title}</h2>
+            <p>{part.subtitle}</p>
+          </div>
 
-    <HomeCourseRoadmap
-      modules={roadmapModules}
-      allOrderedLessons={orderedCompactLessons}
-      baseUrl={import.meta.env.BASE_URL}
-      client:load
-    />
-  </section>
+          {partChapters.map((chapter) => (
+            <section
+              id={`ch-${chapter.number}`}
+              class="guide-chapter"
+              data-spy-chapter={`ch-${chapter.number}`}
+              aria-labelledby={`ch-title-${chapter.number}`}
+            >
+              <header class="guide-chapter-head">
+                <div class="guide-chapter-meta">
+                  <span class="guide-chapter-num num-fa">فصل {chapter.numberFa}</span>
+                  <span class="guide-level-pill">{chapter.level}</span>
+                </div>
+                <h2 id={`ch-title-${chapter.number}`} class="guide-chapter-title">
+                  {chapter.title}
+                </h2>
+                <p class="guide-chapter-sub">{chapter.subtitle}</p>
+              </header>
 
-  <!-- Calm Closing Utility Links -->
-  <section class="closing-band" aria-labelledby="utilities-title">
-    <div class="closing-head">
-      <h2 id="utilities-title">ابزارهای همراه مسیر</h2>
-      <p>برای جستجوی ابزارها، مرور اصطلاح‌ها یا جمع‌بندی سریع مدیریتی.</p>
-    </div>
+              <details class="guide-disclosure">
+                <summary>
+                  <span>خلاصه سریع این فصل و کاری که الان میشه کرد</span>
+                  <Icon name="chevron-down" size={16} />
+                </summary>
+                <div class="guide-disclosure-body">
+                  <p><strong>حرف اصلی:</strong> <RichText text={chapter.executiveSummary.keyIdea} /></p>
+                  <p><strong>اقدام عملی:</strong> <RichText text={chapter.executiveSummary.managerAction} /></p>
+                  <p><strong>الان لازم نیست حفظ کنی:</strong> <RichText text={chapter.executiveSummary.skipTodayNote} /></p>
+                </div>
+              </details>
 
-    <div class="secondary-tools-grid">
-      <a href={withBase('resources/')} class="utility-link-row card-lift">
-        <Icon name="layers" size={18} />
-        <div>
-          <strong>کتابخانه {toFaDigits(resourcesCount)} منبع ابزار</strong>
-          <span>دسته‌بندی‌شده برای AI، طراحی و موشن</span>
-        </div>
-        <span aria-hidden="true" class="utility-link-arrow">←</span>
-      </a>
-
-      <a href={withBase('glossary/')} class="utility-link-row card-lift">
-        <Icon name="book" size={18} />
-        <div>
-          <strong>واژه‌نامه ({toFaDigits(GLOSSARY_ENTRIES.length)} واژه)</strong>
-          <span>تعریف ساده + لینک مستقیم به درس</span>
-        </div>
-        <span aria-hidden="true" class="utility-link-arrow">←</span>
-      </a>
-
-      <a href={withBase('executive-review/')} class="utility-link-row card-lift">
-        <Icon name="compass" size={18} />
-        <div>
-          <strong>مرور مدیریتی و ۵ قالب</strong>
-          <span>چیت‌شیت ۱۰ گام، چک‌لیست و قالب پرامپت</span>
-        </div>
-        <span aria-hidden="true" class="utility-link-arrow">←</span>
-      </a>
-    </div>
-  </section>
+              <div class="guide-chapter-lessons">
+                {chapter.lessons.map((lesson) => (
+                  <LessonView lesson={lesson} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </section>
+      );
+    })}
+  </div>
 </BookLayout>

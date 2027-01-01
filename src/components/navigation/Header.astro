@@ -1,66 +1,35 @@
 ---
 import Icon from '../common/Icon.astro';
 import { withBase } from '../../utils/paths';
-
-interface Props {
-  activeNav?: 'home' | 'learn' | 'resources' | 'glossary' | 'executive';
-  hasSidebar?: boolean;
-}
-
-const { activeNav = 'home', hasSidebar = false } = Astro.props;
 ---
 
-<header class={`site-header ${hasSidebar ? 'has-sidebar-header' : ''}`}>
+<header class="site-header">
   <div class="header-inner">
     <div class="brand-group">
       <button
         type="button"
         class="icon-btn mobile-only"
         data-open-drawer
-        aria-label="باز کردن فهرست مسیر دوره"
+        aria-label="باز کردن فهرست مطالب"
         aria-expanded="false"
         aria-controls="mobile-toc-drawer"
       >
         <Icon name="menu" size={20} />
+        <span class="btn-label-hide-xs">فهرست</span>
       </button>
 
-      <a href={withBase('')} class="brand-link">
-        <img src={withBase('favicon.svg')} alt="" width="28" height="28" />
-        <span class="brand-title">
-          <strong>AI Information</strong>
-        </span>
+      <a href={`${withBase('')}#top`} class="brand-link">
+        <img src={withBase('favicon.svg')} alt="" width="26" height="26" />
+        <strong class="brand-name">AI Information</strong>
       </a>
     </div>
-
-    <nav class="header-nav" aria-label="ناوبری آکادمی">
-      <a href={withBase('')} class="nav-link" aria-current={activeNav === 'home' ? 'page' : undefined}>
-        مسیر دوره
-      </a>
-      <a href={withBase('resources/')} class="nav-link" aria-current={activeNav === 'resources' ? 'page' : undefined}>
-        منابع (۹۴)
-      </a>
-      <a href={withBase('glossary/')} class="nav-link" aria-current={activeNav === 'glossary' ? 'page' : undefined}>
-        واژه‌نامه
-      </a>
-      <a href={withBase('executive-review/')} class="nav-link" aria-current={activeNav === 'executive' ? 'page' : undefined}>
-        مرور مدیریتی
-      </a>
-      <a
-        href={withBase('learn/00-start/what-is-vibe-coding/')}
-        class="header-nav-cta"
-        data-header-continue-link
-        aria-current={activeNav === 'learn' ? 'page' : undefined}
-      >
-        شروع درس‌ها
-      </a>
-    </nav>
 
     <div class="header-actions">
       <button
         type="button"
         class="icon-btn icon-btn-search"
         data-open-search
-        aria-label="جستجو در درس‌ها، واژه‌نامه و ۹۴ منبع (Ctrl+K)"
+        aria-label="جستجو توی مطالب (Ctrl+K)"
         title="جستجو (Ctrl+K)"
       >
         <Icon name="search" size={18} />
@@ -71,7 +40,7 @@ const { activeNav = 'home', hasSidebar = false } = Astro.props;
         type="button"
         class="icon-btn"
         data-cycle-font
-        aria-label="تغییر اندازه متن مطالعه"
+        aria-label="تغییر اندازه متن"
         title="تغییر اندازه متن"
       >
         <span aria-hidden="true" style="font-weight: 700;">آ+</span>
@@ -83,15 +52,15 @@ const { activeNav = 'home', hasSidebar = false } = Astro.props;
         data-toggle-theme
         aria-pressed="false"
         aria-label="تغییر حالت روشن یا تیره"
-        title="تغییر ظاهر روشن/تیره"
+        title="روشن / تیره"
       >
         <span data-theme-icon-moon><Icon name="moon" size={18} /></span>
         <span data-theme-icon-sun hidden><Icon name="sun" size={18} /></span>
       </button>
     </div>
+  </div>
 
-    <div class="top-progress" aria-hidden="true">
-      <div class="top-progress-fill" id="scroll-progress-bar"></div>
-    </div>
+  <div class="top-progress" aria-hidden="true">
+    <div class="top-progress-fill" id="scroll-progress-bar"></div>
   </div>
 </header>

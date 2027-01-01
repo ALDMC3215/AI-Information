@@ -4,20 +4,18 @@ import { withBase } from '../utils/paths';
 ---
 
 <BookLayout
-  title="صفحه یافت نشد (۴۰۴) | AI Information"
-  description="صفحه درخواستی یافت نشد؛ می‌توانید به صفحه اول یا فهرست فصل‌ها برگردید."
+  title="صفحه پیدا نشد | AI Information"
+  description="این نشانی وجود نداره. برگرد به صفحه اصلی یادداشت آموزشی."
   showSidebar={false}
 >
-  <div class="reading-measure" style="padding: 32px 0;">
-    <span class="badge badge-level-start">خطای ۴۰۴ · نشانی پیدا نشد</span>
-    <h1 style="margin-top: 12px;">این مسیر در آکادمی وجود ندارد</h1>
-    <p style="margin-top: 10px;">
-      ممکن است نشانی تغییر کرده باشد یا بخشی از آن اشتباه تایپ شده باشد. از صفحه اصلی، نقشه ۵ ماژول یا جستجوی بالای صفحه می‌توانید راحت مسیر درست را پیدا کنید.
+  <section class="doc-intro" style="padding-block: 64px;">
+    <p class="doc-eyebrow">۴۰۴</p>
+    <h1>این صفحه پیدا نشد</h1>
+    <p class="doc-lead">
+      ممکنه لینک قدیمی بوده باشه. الان همه مطالب توی همین یه صفحه اصلی مرتب شده.
     </p>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;">
-      <a href={withBase('')} class="btn btn-primary">بازگشت به صفحه اصلی ←</a>
-      <a href={withBase('learn/00-start/what-is-vibe-coding/')} class="btn">شروع از درس ۰.۱</a>
-      <a href={withBase('resources/')} class="btn">کتابخانه ۹۴ منبع</a>
-    </div>
-  </div>
+    <p style="margin-top: 24px;">
+      <a href={withBase('')} class="btn btn-primary">برگشت به اول مطلب</a>
+    </p>
+  </section>
 </BookLayout>

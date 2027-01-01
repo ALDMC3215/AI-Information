@@ -7,13 +7,12 @@ import InteractiveDemo from '../demos/InteractiveDemo.astro';
 
 interface Props {
   lesson: LessonBlock;
-  standalone?: boolean;
 }
 
-const { lesson, standalone = false } = Astro.props;
+const { lesson } = Astro.props;
 const codeId = `code-${lesson.id}`;
 const promptId = `prompt-${lesson.id}`;
-const hasPracticeStage = Boolean(
+const hasVisuals = Boolean(
   lesson.diagramId ||
     lesson.comparisonTable ||
     lesson.beforeAfter ||
@@ -23,87 +22,64 @@ const hasPracticeStage = Boolean(
 );
 ---
 
-<section class={`lesson-section ${standalone ? 'lesson-standalone' : ''}`} id={lesson.id} aria-labelledby={standalone ? undefined : `heading-${lesson.id}`}>
-  {!standalone && (
-    <header class="lesson-header">
-      <div class="lesson-num">درس {lesson.number}</div>
-      <h2 id={`heading-${lesson.id}`}><RichText text={lesson.title} /></h2>
-      <p class="lesson-question">
-        <strong>پرسش محوری:</strong> <RichText text={lesson.question} />
-      </p>
-    </header>
-  )}
+<article
+  class="guide-lesson"
+  id={`lesson-${lesson.id}`}
+  data-spy-lesson={`lesson-${lesson.id}`}
+  aria-labelledby={`heading-${lesson.id}`}
+>
+  <header class="guide-lesson-head">
+    <span class="guide-lesson-num num-fa">{lesson.number}</span>
+    <h3 id={`heading-${lesson.id}`}><RichText text={lesson.title} /></h3>
+    <p class="guide-lesson-q"><RichText text={lesson.question} /></p>
+  </header>
 
-  <div class="lesson-editorial-flow">
-    <!-- گام ۰۱ · موقعیت کاری و مسئله -->
-    <div class="lesson-milestone prose-block">
-      <div class="lesson-milestone-head">
-        <span class="lesson-step-tag num-fa">۰۱</span>
-        <h2 class="section-kicker">یک موقعیت واقعی از محیط کار</h2>
-      </div>
-      <p class="lead-situation"><RichText text={lesson.situation} /></p>
-      <p class="lesson-focus-note">
-        <strong>این درس دقیقاً چه گره‌ای را باز می‌کند؟</strong>{' '}
-        <RichText text={lesson.problemSolved} />
+  <div class="guide-lesson-body">
+    <div class="guide-prose">
+      <p class="guide-lead-text"><RichText text={lesson.situation} /></p>
+      <p class="guide-focus-line">
+        <strong>چرا این بخش مهمه؟</strong> <RichText text={lesson.problemSolved} />
       </p>
     </div>
 
-    <!-- گام ۰۲ · تشبیه ملموس، تعریف دقیق فنی و واژگان -->
-    {((lesson.analogyAndTechnical ?? []).length > 0 || (lesson.shortDefinitions && lesson.shortDefinitions.length > 0)) && (
-      <div class="lesson-milestone prose-block">
-        <div class="lesson-milestone-head">
-          <span class="lesson-step-tag num-fa">۰۲</span>
-          <h2 class="section-kicker">درک مسئله پیش از اصطلاح فنی</h2>
+    {(lesson.analogyAndTechnical ?? []).map((block) => (
+      <div class="guide-analogy-pair guide-prose">
+        <div class="analogy-lead">
+          <h4><RichText text={block.analogyTitle} /></h4>
+          <p><RichText text={block.analogy} /></p>
         </div>
-
-        {(lesson.analogyAndTechnical ?? []).map((block) => (
-          <div class="analogy-sequence">
-            <div class="analogy-lead">
-              <h3><RichText text={block.analogyTitle} /></h3>
-              <p><RichText text={block.analogy} /></p>
-            </div>
-            <div class="technical-follow">
-              <h3><RichText text={block.technicalTitle} /></h3>
-              <p><RichText text={block.technical} /></p>
-            </div>
-          </div>
-        ))}
-
-        {lesson.shortDefinitions && lesson.shortDefinitions.length > 0 && (
-          <details class="lesson-disclosure" open={lesson.shortDefinitions.length <= 2}>
-            <summary>
-              <span>اصطلاح‌های کلیدی این درس به زبان ساده</span>
-              <Icon name="chevron-down" size={16} />
-            </summary>
-            <dl class="term-def-list">
-              {lesson.shortDefinitions.map((def) => (
-                <div class="term-def-row">
-                  <dt><RichText text={def.term} /></dt>
-                  <dd><RichText text={def.summary} /></dd>
-                </div>
-              ))}
-            </dl>
-          </details>
-        )}
+        <div class="technical-follow">
+          <h4><RichText text={block.technicalTitle} /></h4>
+          <p><RichText text={block.technical} /></p>
+        </div>
       </div>
+    ))}
+
+    {lesson.shortDefinitions && lesson.shortDefinitions.length > 0 && (
+      <details class="guide-disclosure guide-prose">
+        <summary>
+          <span>چند تا اصطلاح کوتاه این بخش</span>
+          <Icon name="chevron-down" size={16} />
+        </summary>
+        <dl class="term-def-list">
+          {lesson.shortDefinitions.map((def) => (
+            <div class="term-def-row">
+              <dt><RichText text={def.term} /></dt>
+              <dd><RichText text={def.summary} /></dd>
+            </div>
+          ))}
+        </dl>
+      </details>
     )}
 
-    <!-- گام ۰۳ · نمودار، شبیه‌ساز تعاملی و نمونه عملی -->
-    {hasPracticeStage && (
-      <div class="lesson-milestone">
-        <div class="lesson-milestone-head prose-block">
-          <span class="lesson-step-tag num-fa">۰۳</span>
-          <h2 class="section-kicker">تصویرسازی و آزمایش بدون ریسک</h2>
-        </div>
-
+    {hasVisuals && (
+      <div class="guide-visuals">
         {lesson.diagramId && <ConceptDiagram diagramId={lesson.diagramId} />}
 
         {lesson.comparisonTable && (
           <div class="data-table-wrap">
             <table class="data-table">
-              <caption style="padding: 12px 14px; text-align: start; font-weight: 700; color: var(--ink-primary); background: var(--bg-inset); border-block-end: 1px solid var(--border-functional);">
-                {lesson.comparisonTable.caption}
-              </caption>
+              <caption class="data-table-caption">{lesson.comparisonTable.caption}</caption>
               <thead>
                 <tr>
                   {lesson.comparisonTable.headers.map((h) => <th>{h}</th>)}
@@ -121,14 +97,14 @@ const hasPracticeStage = Boolean(
         )}
 
         {lesson.beforeAfter && (
-          <div class="prose-block">
-            <h3 style="margin-bottom: 12px;">{lesson.beforeAfter.caption}</h3>
+          <div class="guide-prose">
+            <h4 style="margin-bottom: 10px;">{lesson.beforeAfter.caption}</h4>
             <div class="card-grid-2">
-              <div class="callout callout-danger" style="padding: 16px 18px;">
+              <div class="callout callout-danger">
                 <strong style="display: block; margin-bottom: 4px;"><RichText text={lesson.beforeAfter.beforeLabel} /></strong>
                 <p><RichText text={lesson.beforeAfter.beforeText} /></p>
               </div>
-              <div class="callout callout-success" style="padding: 16px 18px;">
+              <div class="callout callout-success">
                 <strong style="display: block; margin-bottom: 4px;"><RichText text={lesson.beforeAfter.afterLabel} /></strong>
                 <p><RichText text={lesson.beforeAfter.afterText} /></p>
               </div>
@@ -169,10 +145,10 @@ const hasPracticeStage = Boolean(
             </div>
             <pre class="prompt-text" id={promptId}>{lesson.promptSample.prompt}</pre>
             <div class="prompt-annotations">
-              <strong style="font-size: 0.875rem;">اجزای مهم این پرامپت:</strong>
+              <strong style="font-size: 0.875rem;">قسمت های مهم این پرامپت:</strong>
               {lesson.promptSample.annotatedParts.map((ann) => (
                 <div class="prompt-ann-item">
-                  <span class="badge badge-level-start" style="font-size: 0.8125rem;">{ann.part}</span>
+                  <span class="badge badge-level-start">{ann.part}</span>
                   <span>← <RichText text={ann.why} /></span>
                 </div>
               ))}
@@ -182,46 +158,38 @@ const hasPracticeStage = Boolean(
       </div>
     )}
 
-    <!-- گام ۰۴ · خطای رایج، معیار اطمینان و پل به درس بعدی -->
-    <div class="lesson-milestone">
-      <div class="lesson-milestone-head prose-block">
-        <span class="lesson-step-tag num-fa">۰۴</span>
-        <h2 class="section-kicker">کنترل خطا، اطمینان و گام بعدی</h2>
+    <div class="lesson-takeaway-split">
+      <div class="callout callout-warn">
+        <div class="callout-title">
+          <Icon name="alert" size={17} />
+          <span>اشتباه رایج</span>
+        </div>
+        <p><strong>تصور اشتباه:</strong> <RichText text={lesson.commonMistake.misconception} /></p>
+        <p><strong>در عمل:</strong> <RichText text={lesson.commonMistake.reality} /></p>
+        <p><strong>چرا؟</strong> <RichText text={lesson.commonMistake.why} /></p>
       </div>
 
-      <div class="lesson-takeaway-split">
-        <div class="callout callout-warn">
-          <div class="callout-title">
-            <Icon name="alert" size={18} />
-            <span>کجا معمولاً سوءتفاهم پیش می‌آید؟</span>
-          </div>
-          <p><strong>تصور رایج اما اشتباه:</strong> <RichText text={lesson.commonMistake.misconception} /></p>
-          <p style="margin-top: 6px;"><strong>در عمل چه اتفاقی می‌افتد:</strong> <RichText text={lesson.commonMistake.reality} /></p>
-          <p style="margin-top: 6px;"><strong>چرا؟</strong> <RichText text={lesson.commonMistake.why} /></p>
+      <div class="callout callout-success">
+        <div class="callout-title">
+          <Icon name="check" size={17} />
+          <span>از کجا بفهمیم درست شده؟</span>
         </div>
-
-        <div class="callout callout-success">
-          <div class="callout-title">
-            <Icon name="check" size={18} />
-            <span>از کجا مطمئن شویم درست انجام شده؟</span>
-          </div>
-          <p><RichText text={lesson.successCriterion} /></p>
-        </div>
-      </div>
-
-      <div class="editorial-refs prose-block">
-        <p style="margin: 0;"><strong style="color: var(--ink-primary);">ارتباط با مرحله بعد: </strong><RichText text={lesson.nextConnection.bridgeToNext} /></p>
-        {lesson.nextConnection.refs.length > 0 && (
-          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
-            {lesson.nextConnection.refs.map((ref) => (
-              <a href={ref.url} target="_blank" rel="noopener noreferrer" class="editorial-ref-link">
-                <span>{ref.label}</span>
-                <Icon name="external" size={13} />
-              </a>
-            ))}
-          </div>
-        )}
+        <p><RichText text={lesson.successCriterion} /></p>
       </div>
     </div>
+
+    <div class="guide-lesson-foot guide-prose">
+      <p><RichText text={lesson.nextConnection.bridgeToNext} /></p>
+      {lesson.nextConnection.refs.length > 0 && (
+        <div class="guide-ref-row">
+          {lesson.nextConnection.refs.map((ref) => (
+            <a href={ref.url} target="_blank" rel="noopener noreferrer" class="editorial-ref-link">
+              <span>{ref.label}</span>
+              <Icon name="external" size={13} />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
   </div>
-</section>
+</article>

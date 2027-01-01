@@ -36,9 +36,10 @@ function initDiagramSteppers(): void {
       });
 
       if (activeStep === -1) {
-        readout.textContent = 'نمای کلی: روی هر مرحله کلیک کنید تا جزء فعال داخل نمودار برجسته شود و نقش آن را ببینید.';
+        readout.textContent = 'نمای کلی: روی هر گام بزن تا بخش فعال داخل نمودار روشن بشه و نقششو ببینی.';
       } else {
-        readout.textContent = `گام ${toFaDigits(activeStep + 1)} از ${toFaDigits(steps.length)}: ${steps[activeStep] ?? ''}`;
+        const cleanStep = (steps[activeStep] ?? '').replace(/^[۰-۹0-9]+\.\s*/, '');
+        readout.textContent = `گام ${toFaDigits(activeStep + 1)} از ${toFaDigits(steps.length)}: ${cleanStep}`;
       }
     };
 
