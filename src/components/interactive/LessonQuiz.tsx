@@ -266,8 +266,7 @@ export default function LessonQuiz({
                   </>
                 ) : nextLesson ? (
                   <a href={nextLesson.href} className="btn btn-primary" data-next-lesson-cta>
-                    <span>بریم به درس بعدی: {nextLesson.number} · <InlineRichText text={nextLesson.title} /></span>
-                    <span aria-hidden="true">←</span>
+                    <span>بریم به درس {nextLesson.number}: <InlineRichText text={nextLesson.title} /> ←</span>
                   </a>
                 ) : (
                   <a href={completionFallbackHref} className="btn btn-primary">

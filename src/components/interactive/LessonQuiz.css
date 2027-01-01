@@ -123,7 +123,7 @@ html[data-theme="dark"] .lesson-quiz-opt[data-state='correct'] .lesson-quiz-mark
 }
 
 .lesson-complete-banner {
-  background: linear-gradient(145deg, #171748, #39308e 74%, #7039ae);
+  background: linear-gradient(145deg, #241814, #4D2719 72%, #8C3B22);
   color: #FFFFFF;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-raised);
@@ -138,7 +138,7 @@ html[data-theme="dark"] .lesson-quiz-opt[data-state='correct'] .lesson-quiz-mark
 }
 
 .lesson-complete-banner .meta-text {
-  color: #EEECFF;
+  color: #F6E6D8;
 }
 
 .lesson-complete-banner .status-pill--success {
@@ -154,8 +154,8 @@ html[data-theme="dark"] .lesson-quiz-opt[data-state='correct'] .lesson-quiz-mark
 }
 
 .lesson-complete-banner .btn-primary:hover {
-  background: #FFE580;
-  border-color: #FFE580;
+  background: #F8CA7A;
+  border-color: #F8CA7A;
   color: var(--brand-gold-ink);
 }
 

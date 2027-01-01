@@ -25,10 +25,9 @@ const { activeNav = 'home', hasSidebar = false } = Astro.props;
       </button>
 
       <a href={withBase('')} class="brand-link">
-        <img src={withBase('favicon.svg')} alt="" width="30" height="30" />
+        <img src={withBase('favicon.svg')} alt="" width="28" height="28" />
         <span class="brand-title">
           <strong>AI Information</strong>
-          <span>آکادمی ساخت محصول</span>
         </span>
       </a>
     </div>
@@ -61,11 +60,11 @@ const { activeNav = 'home', hasSidebar = false } = Astro.props;
         type="button"
         class="icon-btn icon-btn-search"
         data-open-search
-        aria-label="جستجو در درس‌ها، واژه‌نامه و ۹۴ منبع"
+        aria-label="جستجو در درس‌ها، واژه‌نامه و ۹۴ منبع (Ctrl+K)"
+        title="جستجو (Ctrl+K)"
       >
         <Icon name="search" size={18} />
         <span class="btn-label-hide-xs">جستجو</span>
-        <kbd class="kbd-chip" dir="ltr" aria-hidden="true">Ctrl+K</kbd>
       </button>
 
       <button

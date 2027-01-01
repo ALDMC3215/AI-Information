@@ -80,9 +80,9 @@
   }
 
   .code-panel {
-    background: #F5F5FA !important;
-    color: #141332 !important;
-    border-color: #DAD6EA !important;
+    background: #FAF6F0 !important;
+    color: #221915 !important;
+    border-color: #D6C7B6 !important;
   }
 
   .code-panel pre {
@@ -91,7 +91,7 @@
   }
 
   a {
-    color: #141332 !important;
+    color: #221915 !important;
     text-decoration: underline !important;
   }
 

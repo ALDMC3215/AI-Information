@@ -53,20 +53,20 @@ const firstLessonHref = withBase(`learn/${firstLesson.chapter.slug}/${firstLesso
 ---
 
 <BookLayout
-  title="AI Information | آکادمی ساخت محصول با هوش مصنوعی"
-  description="راهنمای عملی، تصویری و گام‌به‌گام از ایده تا محصول واقعی و امن با هوش مصنوعی در ۵ ماژول و ۶۸ درس مستقل، ویژه مدیران و سازندگان بدون سابقه برنامه‌نویسی."
+  title="AI Information | از ایده تا محصول واقعی با هوش مصنوعی"
+  description="مسیر آموزشی تصویری و گام‌به‌گام ساخت محصول با هوش مصنوعی در ۵ ماژول و ۶۸ درس مستقل، ویژه مدیران و سازندگان بدون سابقه برنامه‌نویسی."
   activeNav="home"
   showSidebar={false}
 >
-  <!-- Centered Deep-Indigo & Gold Mesh Hero -->
+  <!-- Calm Warm Espresso & Copper Hero -->
   <section class="academy-hero" aria-label="معرفی آکادمی AI Information">
     <div class="academy-hero-art" aria-hidden="true">
       <HomeHeroArt client:idle />
     </div>
 
     <div class="academy-hero-content">
-      <p class="academy-eyebrow">
-        راهنمای عملی و تصویری ساخت محصول · ویژه مدیران و غیربرنامه‌نویس‌ها
+      <p class="academy-eyebrow num-fa">
+        ۵ ماژول · {toFaDigits(totalLessons)} درس کوتاه و کاربردی · علی فرقانی
       </p>
 
       <h1>
@@ -75,7 +75,7 @@ const firstLessonHref = withBase(`learn/${firstLesson.chapter.slug}/${firstLesso
       </h1>
 
       <p class="academy-hero-lead">
-        اگر هیچ پیش‌زمینه‌ای از کدنویسی ندارید، جای درستی آمدید. اینجا قدم‌به‌قدم یاد می‌گیرید ایده کسب‌وکارتان را روشن تعریف کنید، کار ابزارهای هوش مصنوعی را بسنجید و پیش از انتشار، جلوی خطاهای پرهزینه و امنیتی را بگیرید.
+        مسیر گام‌به‌گام و بدون کدنویسی برای مدیران؛ ایده کسب‌وکارتان را دقیق تعریف کنید، خروجی ابزارهای AI را بسنجید و پیش از انتشار جلوی خطاهای پرهزینه را بگیرید.
       </p>
 
       <HomeHeroCta
@@ -85,68 +85,73 @@ const firstLessonHref = withBase(`learn/${firstLesson.chapter.slug}/${firstLesso
         finalOverviewHref={withBase('modules/part-5/')}
         client:load
       />
-
-      <p class="academy-hero-meta">
-        علی فرقانی · ۵ ماژول و {toFaDigits(totalLessons)} درس مستقل · کاملاً رایگان و بدون نیاز به نصب ابزار یا ساخت حساب
-      </p>
     </div>
   </section>
 
-  <!-- Crisp 3-Stat Overview Strip -->
-  <div class="topstats" aria-label="خلاصه ساختار دوره">
+  <!-- Minimal Divided Metric Strip (No Stacked Heavy Boxes) -->
+  <div class="topstats" aria-label="ساختار دوره">
     <div class="stat">
       <strong class="num-fa">۵</strong>
       <span>ماژول پیوسته</span>
-      <small>از شناخت وب تا کنترل انتشار</small>
     </div>
     <div class="stat">
       <strong class="num-fa">{toFaDigits(totalLessons)}</strong>
-      <span>درس کوتاه و مستقل</span>
-      <small>در ۱۹ فصل همراه با ۱۳۶ پرسش تمرینی</small>
+      <span>درس مستقل در ۱۹ فصل</span>
     </div>
     <div class="stat">
       <strong class="num-fa">۲۲</strong>
-      <span>دموی تعاملی امن</span>
-      <small>به همراه کتابخانه ۹۴ منبع</small>
+      <span>دموی امن بدون کدنویسی</span>
     </div>
   </div>
 
-  <!-- How This Platform Works -->
+  <!-- Airy 4-Step Learning Rhythm (Connected Line Flow Instead of Box Grid) -->
   <section class="academy-section" aria-labelledby="method-title">
     <div class="section-heading">
-      <h2 id="method-title">اینجا چطور یاد می‌گیرید؟</h2>
-      <p>هر درس به‌جای اصطلاح‌های خشک برنامه‌نویسی، از دل کار روزانه و مثال کارخانه شروع می‌شود.</p>
+      <h2 id="method-title">ساختار ثابت هر درس در ۴ گام</h2>
+      <p>هر درس کوتاه و خودکفا است و با مثال روزمره کارخانه جلو می‌رود.</p>
     </div>
 
-    <div class="steps-grid">
-      <div class="step-card">
-        <strong>۱. مثال واقعی کارخانه</strong>
-        <small>شروع هر درس با یک مسئله ملموس</small>
-      </div>
-      <div class="step-card">
-        <strong>۲. تشبیه پیش از تعریف فنی</strong>
-        <small>تصور ذهنی روشن قبل از واژه‌ها</small>
-      </div>
-      <div class="step-card">
-        <strong>۳. دموی بدون ریسک</strong>
-        <small>آزمایش امن در مرورگر و دیدن چرا</small>
-      </div>
-      <div class="step-card">
-        <strong>۴. ۲ سؤال و گام بعدی</strong>
-        <small>تثبیت یادگیری و ذخیره خودکار مسیر</small>
-      </div>
-    </div>
+    <ol class="method-steps-rail">
+      <li class="method-step-item">
+        <span class="method-step-badge num-fa">۰۱</span>
+        <div>
+          <strong>موقعیت کاری</strong>
+          <small>مسئله ملموس از کارخانه</small>
+        </div>
+      </li>
+      <li class="method-step-item">
+        <span class="method-step-badge num-fa">۰۲</span>
+        <div>
+          <strong>تشبیه و اصل فنی</strong>
+          <small>درک روشن پیش از اصطلاح</small>
+        </div>
+      </li>
+      <li class="method-step-item">
+        <span class="method-step-badge num-fa">۰۳</span>
+        <div>
+          <strong>نمودار و دموی امن</strong>
+          <small>آزمایش کلیک‌پذیر در مرورگر</small>
+        </div>
+      </li>
+      <li class="method-step-item">
+        <span class="method-step-badge num-fa">۰۴</span>
+        <div>
+          <strong>۲ پرسش و ثبت گام</strong>
+          <small>ذخیره پیشرفت واقعی مسیر</small>
+        </div>
+      </li>
+    </ol>
 
-    <div class="note-box" style="margin-top: 16px;">
-      <b>خیالتان از ترتیب مسیر راحت باشد:</b> برای استفاده از این آکادمی نیازی به حفظ دستورات ندارید. هر درس پیشرفت واقعی را فقط پس از پاسخ به دو پرسش کوتاه ذخیره می‌کند، ولی همیشه می‌توانید آزادانه بین فصل‌ها جابه‌جا شوید. فصل‌های پیشرفته (پایگاه داده و ایجنت در ماژول ۴) کاملاً اختیاری مشخص شده‌اند.
-    </div>
+    <p class="method-reassurance">
+      دسترسی به تمام فصل‌ها از ابتدا آزاد است؛ ثبت «تکمیل‌شده» تنها پس از پاسخ به دو پرسش کوتاه پایان هر درس انجام می‌شود.
+    </p>
   </section>
 
-  <!-- Visual 5-Module Course Roadmap -->
+  <!-- Progressive Interactive 5-Module Timeline -->
   <section id="course-roadmap" class="academy-section" aria-labelledby="roadmap-title">
     <div class="section-heading">
-      <h2 id="roadmap-title">نقشه مسیر: از کجا شروع کنیم و به کجا می‌رسیم؟</h2>
-      <p>ترتیب منطقی یادگیری از «ماژول ۱» شروع می‌شود؛ ماژول فعلی شما همیشه با رنگ شاخص متمایز است.</p>
+      <h2 id="roadmap-title">نقشه ۵ گام دوره</h2>
+      <p>روی هر ماژول بزنید تا فصل‌هایش باز شوند؛ ماژول فعال شما همیشه آماده ادامه است.</p>
     </div>
 
     <HomeCourseRoadmap
@@ -157,11 +162,11 @@ const firstLessonHref = withBase(`learn/${firstLesson.chapter.slug}/${firstLesso
     />
   </section>
 
-  <!-- Warm Closing Utilities Section -->
+  <!-- Calm Closing Utility Links -->
   <section class="closing-band" aria-labelledby="utilities-title">
-    <div style="text-align: center; max-width: 700px; margin-inline: auto;">
-      <h2 id="utilities-title" style="font-size: clamp(1.35rem, 2.2vw, 1.75rem);">اگر دنبال منبع، واژه یا مرور سریع هستید:</h2>
-      <p style="margin-top: 6px;">در کنار مسیر درس‌ها، این سه ابزار کمکی همیشه در دسترس شما هستند تا هر زمان سراغ کار واقعی رفتید، سریع‌تر تصمیم بگیرید.</p>
+    <div class="closing-head">
+      <h2 id="utilities-title">ابزارهای همراه مسیر</h2>
+      <p>برای جستجوی ابزارها، مرور اصطلاح‌ها یا جمع‌بندی سریع مدیریتی.</p>
     </div>
 
     <div class="secondary-tools-grid">
@@ -169,7 +174,7 @@ const firstLessonHref = withBase(`learn/${firstLesson.chapter.slug}/${firstLesso
         <Icon name="layers" size={18} />
         <div>
           <strong>کتابخانه {toFaDigits(resourcesCount)} منبع ابزار</strong>
-          <span>ابزارهای دسته‌بندی‌شده AI، طراحی و موشن</span>
+          <span>دسته‌بندی‌شده برای AI، طراحی و موشن</span>
         </div>
         <span aria-hidden="true" class="utility-link-arrow">←</span>
       </a>
@@ -177,8 +182,8 @@ const firstLessonHref = withBase(`learn/${firstLesson.chapter.slug}/${firstLesso
       <a href={withBase('glossary/')} class="utility-link-row card-lift">
         <Icon name="book" size={18} />
         <div>
-          <strong>واژه‌نامه دوزبانه ({toFaDigits(GLOSSARY_ENTRIES.length)} واژه)</strong>
-          <span>معنی ساده اصطلاح‌ها + لینک به فصل مرتبط</span>
+          <strong>واژه‌نامه ({toFaDigits(GLOSSARY_ENTRIES.length)} واژه)</strong>
+          <span>تعریف ساده + لینک مستقیم به درس</span>
         </div>
         <span aria-hidden="true" class="utility-link-arrow">←</span>
       </a>
@@ -186,8 +191,8 @@ const firstLessonHref = withBase(`learn/${firstLesson.chapter.slug}/${firstLesso
       <a href={withBase('executive-review/')} class="utility-link-row card-lift">
         <Icon name="compass" size={18} />
         <div>
-          <strong>مرور مدیریتی و ۵ قالب پرامپت</strong>
-          <span>چیت‌شیت ۱۰ گام، چک‌لیست QA و قالب کپی</span>
+          <strong>مرور مدیریتی و ۵ قالب</strong>
+          <span>چیت‌شیت ۱۰ گام، چک‌لیست و قالب پرامپت</span>
         </div>
         <span aria-hidden="true" class="utility-link-arrow">←</span>
       </a>

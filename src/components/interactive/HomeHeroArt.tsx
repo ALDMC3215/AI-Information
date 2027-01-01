@@ -38,8 +38,8 @@ export default function HomeHeroArt() {
     <DotGrid
       dotSize={4}
       gap={24}
-      baseColor="#5B599C"
-      activeColor="#FFDC5A"
+      baseColor="#9B5A42"
+      activeColor="#F4B85A"
       proximity={130}
       strength={0.4}
       bounce={0.55}

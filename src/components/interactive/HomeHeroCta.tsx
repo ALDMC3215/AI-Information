@@ -48,14 +48,14 @@ export default function HomeHeroCta({
       : firstLessonHref;
 
   return (
-    <div style={{ display: 'grid', justifyItems: 'center', gap: '10px', width: '100%' }}>
+    <div style={{ display: 'grid', justifyItems: 'center', gap: '12px', width: '100%' }}>
       {rec.hasProgress && (
         <div className="hero-progress-glass" role="status" aria-live="polite">
           <span className="hero-progress-pill num-fa">
-            {toFaDigits(rec.completedCount)} از {toFaDigits(rec.totalCount)} درس تکمیل‌شده
+            {toFaDigits(rec.completedCount)} از {toFaDigits(rec.totalCount)} درس ({toFaDigits(rec.percent)}٪)
           </span>
           <span>
-            پیشرفت واقعی دوره: <strong className="num-fa" style={{ color: '#FFFFFF' }}>{toFaDigits(rec.percent)}٪</strong>
+            گام فعلی: <strong style={{ color: '#FFFFFF' }}>{rec.targetLesson.title}</strong>
           </span>
         </div>
       )}
@@ -68,15 +68,15 @@ export default function HomeHeroCta({
         >
           <span>
             {rec.isAllComplete
-              ? 'مشاهده جمع‌بندی و پروژه‌های بعدی ←'
+              ? 'مشاهده جمع‌بندی دوره ←'
               : rec.hasProgress
-                ? `ادامه از درس ${rec.targetLesson.number}: ${rec.targetLesson.title} ←`
+                ? `ادامه از درس ${rec.targetLesson.number} ←`
                 : 'شروع یادگیری (درس ۰.۱) ←'}
           </span>
         </a>
 
         <a href="#course-roadmap" className="hero-secondary-link">
-          <span>دیدن نقشه ۵ ماژول</span>
+          <span>مشاهده نقشه ۵ ماژول</span>
         </a>
       </div>
     </div>
